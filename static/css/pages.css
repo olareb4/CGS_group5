@@ -1,0 +1,78 @@
+/* Grey dashed box for parts that will be filled in later */
+.panel-note {
+  background: var(--haar);
+  border: 1px dashed #b9c3bf;
+  border-radius: var(--radius-sm);
+  padding: 0.75rem 0.9rem;
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+
+/* Navbar dropdown (council "Indicators") */
+.site-header .dropdown-menu { border-radius: 12px; border-color: var(--line); padding: 0.4rem; }
+.site-header .dropdown-item { border-radius: var(--radius-sm); font-weight: 700; padding: 0.45rem 0.75rem; }
+.site-header .dropdown-item:hover { background: var(--haar); color: var(--primary); }
+.site-header .dropdown-item.active { background: var(--primary-tint); color: var(--primary); }
+
+/* Walking time buttons: 5 / 10 / 20 min */
+.walk-toggle { display: flex; gap: 0.4rem; }
+.walk-toggle .btn {
+  flex: 1;
+  border: 2px solid var(--line);
+  background: var(--white);
+  color: var(--basalt);
+  padding: 0.5rem 0;
+}
+.walk-toggle .btn-check:checked + .btn { border-color: var(--primary); background: var(--primary); color: var(--white); }
+.walk-toggle .btn-check:focus-visible + .btn { outline: 3px solid var(--gorse); outline-offset: 2px; }
+
+.walk-key { display: flex; gap: 1rem; flex-wrap: wrap; font-size: 0.9rem; color: var(--muted); margin-top: 0.6rem; }
+.walk-key span { display: inline-flex; align-items: center; gap: 0.35rem; }
+.walk-key i { width: 14px; height: 14px; border-radius: 50%; border: 2px solid; display: inline-block; }
+
+/* Nearby parks list */
+.park-list { list-style: none; padding: 0; margin: 0; }
+.park-item {
+  padding: 0.9rem 0;
+  border-bottom: 1px solid var(--line);
+}
+.park-item:last-child { border-bottom: 0; }
+.park-head { display: flex; justify-content: space-between; align-items: baseline; gap: 0.75rem; }
+.park-name {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.1rem;
+  border: 0;
+  background: none;
+  padding: 0;
+  text-align: left;
+  color: var(--basalt);
+}
+.park-name:hover { color: var(--primary); text-decoration: underline; }
+.park-time { white-space: nowrap; color: var(--muted); font-size: 0.9rem; }
+
+.score-line { display: flex; align-items: center; gap: 0.6rem; margin: 0.5rem 0; }
+.score-badge {
+  min-width: 3rem;
+  text-align: center;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.25rem;
+  color: var(--white);
+  background: var(--primary);
+  border-radius: var(--radius-sm);
+  padding: 0.1rem 0.4rem;
+}
+.score-label { font-size: 0.9rem; color: var(--muted); }
+
+.subscores { display: grid; grid-template-columns: auto 1fr; gap: 0.25rem 0.75rem; align-items: center; margin: 0; font-size: 0.9rem; }
+.subscores dt { font-weight: 400; color: var(--muted); }
+.subscores dd { margin: 0; }
+.bar { height: 8px; border-radius: 4px; background: var(--haar); overflow: hidden; }
+.bar span { display: block; height: 100%; background: var(--primary); border-radius: 4px; }
+
+/* Community home: what you can do */
+.feature-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 1.75rem; }
+.feature-list li { display: grid; grid-template-columns: 3rem 1fr; gap: 1rem; align-items: start; }
+.feature-list h3 { font-size: 1.25rem; margin-bottom: 0.25rem; }
+.feature-list p { color: var(--muted); margin: 0; }

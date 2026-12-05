@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="What the green score for each park means and how it is worked out." />
+  <title>How the green scores work | Capital Greenspace</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,500..800&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="../static/css/style.css" />
+  <link rel="icon" href="../static/img/logo.svg" type="image/svg+xml" />
+  <style>
+    /* Styles used only on the community pages */
+    .placeholder-box {
+      background: var(--haar);
+      border: 1px dashed #b9c3bf;
+      border-radius: var(--radius-sm);
+      padding: 0.9rem 1rem;
+      color: var(--muted);
+    }
+    .feature-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 1.75rem; }
+    .feature-list li { display: grid; grid-template-columns: 3rem 1fr; gap: 1rem; align-items: start; }
+    .feature-list h3 { font-size: 1.25rem; margin-bottom: 0.25rem; }
+    .feature-list p { color: var(--muted); margin: 0; }
+    .walk-toggle { display: flex; gap: 0.4rem; }
+    .walk-toggle .btn { flex: 1; border: 2px solid var(--line); background: var(--white); color: var(--basalt); padding: 0.5rem 0; }
+    .walk-toggle .btn-check:checked + .btn { border-color: var(--primary); background: var(--primary); color: var(--white); }
+    .walk-toggle .btn-check:focus-visible + .btn { outline: 3px solid var(--gorse); outline-offset: 2px; }
+  </style>
+</head>
+<body data-site="community" data-page="scores" data-root="../">
+  <div id="site-header"></div>
+
+  <main id="main">
+    <div class="container pb-5">
+      <div class="page-head">
+        <h1>How the green scores work</h1>
+        <p class="measure">Every park gets a green score. A higher score means the park is better for nature: more healthy plants, more wildlife, and better links to other green spaces.</p>
+      </div>
+
+      <!-- <div class="row g-5">
+        <div class="col-lg-8 prose">
+          <h2>What goes into the score</h2>
+          <ul class="feature-list mt-3">
+            <li>
+              <span class="theme-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19c0-8 5-14 15-15-1 10-7 15-15 15Z"/><path d="M5 19 13 11"/></svg></span>
+              <div>
+                <h3>Plants</h3>
+                <p>How green and healthy the vegetation is, and how tall it grows. Trees and dense planting score higher than mown grass. Measured from satellite images.</p>
+              </div>
+            </li>
+            <li>
+              <span class="theme-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13c3 0 5-2 7-5 1 3 3 5 6 5l5-2-3 5c-2 3-6 4-10 3-2-1-4-3-5-6Z"/><circle cx="16" cy="10" r=".6"/></svg></span>
+              <div>
+                <h3>Wildlife</h3>
+                <p>How many different kinds of insects, birds and trees have been recorded in and around the park.</p>
+              </div>
+            </li>
+            <li>
+              <span class="theme-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="12" r="2.5"/><circle cx="19" cy="6" r="2.5"/><circle cx="19" cy="18" r="2.5"/><path d="m7.3 11 9.4-4M7.3 13l9.4 4"/></svg></span>
+              <div>
+                <h3>Links</h3>
+                <p>How well the park connects to other green spaces nearby. Connected parks let wildlife move around the city.</p>
+              </div>
+            </li>
+          </ul>
+
+          <h2>How they're combined</h2>
+          <p>[Explain in one or two plain sentences how the three parts make the overall score, for example "each part counts for a third".]</p>
+
+          <h2>Good to know</h2>
+          <ul>
+            <li>A low score doesn't mean a park isn't worth visiting. It may be great for sport, play or meeting people, just less rich for nature.</li>
+            <li>Wildlife counts depend on where people have recorded sightings, so some parks may score lower simply because fewer surveys have been done there.</li>
+            <li>Walking times follow paths and streets, so they can be longer than the distance on the map suggests.</li>
+          </ul>
+        </div>
+
+        <div class="col-lg-4">
+          <section class="panel mb-4" aria-labelledby="tryTitle">
+            <h2 id="tryTitle">See the scores near you</h2>
+            <p>Enter your postcode to see nearby parks and their green scores.</p>
+            <a class="btn btn-primary" href="nearby.html">Find parks near me</a>
+          </section>
+          <section class="panel" aria-labelledby="detailTitle">
+            <h2 id="detailTitle">Want the detail?</h2>
+            <p class="mb-2">The council view explains the data and methods behind every score.</p>
+            <a href="../council/methods.html">Data and methods</a>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main> -->
+
+  <div id="site-footer"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="../static/js/config.js"></script>
+  <script src="../static/js/layout.js"></script>
+  <script src="../static/js/map.js"></script>
+</body>
+</html>

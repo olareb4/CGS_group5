@@ -1,0 +1,24 @@
+# Practical 3 files (not part of the project)
+practical_index.html
+map.html
+mypage1.html
+worldmap.gif
+dynamic
+
+# Test files
+test.cgi
+
+# Secrets (for later, when the database is connected)
+*.env
+db_config.json
+
+# Python / editor clutter
+__pycache__/
+*.pyc
+.vscode/
+
+# Practical files moved into their own folder
+practical_ignore/
+
+# Practical scripts (may contain the Oracle login)
+cgi-bin/sad*
