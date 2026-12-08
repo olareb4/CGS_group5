@@ -1,10 +1,9 @@
-// ===== Shared map + postcode search =====
-// Needs: config.js (API_BASE, EDINBURGH_BOUNDS), Leaflet, Bootstrap, layout.js
+// shared maps + postcodes
 
 let appMap = null;     // the Leaflet map, if this page has <div id="map">
 let areaLayer = null;  // the current postcode marker
 
-// ---------- 1. Create the map ----------
+// creates map
 if (document.getElementById("map")) {
   appMap = L.map("map", {
     maxBounds: EDINBURGH_BOUNDS.pad(0.05),
@@ -15,14 +14,14 @@ if (document.getElementById("map")) {
 
   L.control.zoom({ position: "topright" }).addTo(appMap);
 
-  // Placeholder base map: standard OpenStreetMap
+  // Pplaceholder for the features
   L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
     maxZoom: 19,
     attribution: "&copy; OpenStreetMap contributors"
   }).addTo(appMap);
 }
 
-// ---------- 2. Postcode -> point (postcodes.io) ----------
+// uses postcodes from postcodes.io
 async function lookupPostcode(postcode) {
   const clean = postcode.trim().replace(/\s+/g, "");
   if (!clean) { throw new Error("Enter a postcode, for example EH8 8AS."); }
@@ -45,7 +44,7 @@ async function lookupPostcode(postcode) {
   return result;
 }
 
-// ---------- 3. Show a postcode on the map ----------
+// shows postcode on map
 async function showPostcodeOnMap(postcode) {
   const pc = await lookupPostcode(postcode);
 
@@ -53,7 +52,6 @@ async function showPostcodeOnMap(postcode) {
   areaLayer = L.marker([pc.lat, pc.lon]).addTo(appMap);
   areaLayer.bindPopup("<h3>" + pc.postcode + "</h3><p class='mb-0'>Your search location</p>", { maxWidth: 320 });
 
-  // A page can take over what happens next (e.g. draw walking areas); otherwise just zoom in
   if (typeof window.onPostcodeFound === "function") {
     try { await window.onPostcodeFound(pc); } catch (err) { console.error(err); }
   } else {
@@ -61,13 +59,11 @@ async function showPostcodeOnMap(postcode) {
     areaLayer.openPopup();
   }
 
-  // Remember it, so the map opens on the same place next time
   try { sessionStorage.setItem("lastPostcode", pc.postcode); } catch (err) {}
   showCurrentArea(pc.postcode);
   return pc;
 }
 
-// Small "Showing EH8 8AS" note under the search box, with a way to clear it
 function showCurrentArea(postcode) {
   const panelSearch = document.querySelector(".map-panel .js-postcode-search");
   if (!panelSearch) { return; }
@@ -88,9 +84,7 @@ function showCurrentArea(postcode) {
   });
 }
 
-// ---------- 4. Search forms ----------
-// Any form with class "js-postcode-search": on a map page it zooms the map,
-// on a page without a map it goes to the map page with the postcode.
+// search form
 document.querySelectorAll(".js-postcode-search").forEach(function (form) {
   form.addEventListener("submit", async function (e) {
     e.preventDefault();
@@ -111,8 +105,6 @@ document.querySelectorAll(".js-postcode-search").forEach(function (form) {
   });
 });
 
-// ---------- 5. On a map page: search the postcode passed from another page ----------
-// e.g. access.html?postcode=EH8%208AS (community and council), or one remembered from earlier
 let startPostcode = null;
 if (appMap) {
   let remembered = null;
@@ -129,7 +121,7 @@ if (appMap) {
   }
 }
 
-// ---------- 6. The postcode pop-up (community pages only) ----------
+
 const modalEl = document.getElementById("postcodeModal");
 if (modalEl) {
   const modal = bootstrap.Modal.getOrCreateInstance(modalEl);
@@ -160,7 +152,7 @@ if (modalEl) {
     if (appMap) { appMap.invalidateSize(); }
   });
 
-  // Open the pop-up once per visit, unless a postcode is already being shown
+  // opens popups once per visit
   if (!startPostcode) {
     let alreadyAsked = false;
     try { alreadyAsked = sessionStorage.getItem("postcodeAsked") === "yes"; } catch (err) {}

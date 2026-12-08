@@ -75,7 +75,6 @@ h1, h2, h3, h4, .display-title {
 }
 .skip-link:focus { top: 1rem; }
 
-/* ===== Buttons ===== */
 .btn { font-weight: 700; border-radius: var(--radius-sm); padding: 0.6rem 1.1rem; }
 
 .btn-primary {
@@ -113,7 +112,7 @@ h1, h2, h3, h4, .display-title {
 .form-control:focus, .form-select:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(242, 194, 48, 0.55); }
 .form-label { font-weight: 700; }
 
-/* ===== Header ===== */
+
 .site-header {
   position: sticky;
   top: 0;
@@ -152,7 +151,7 @@ h1, h2, h3, h4, .display-title {
 
 .header-actions { display: flex; align-items: center; gap: 0.5rem; }
 
-/* ===== Footer ===== */
+
 .site-footer {
   background: var(--basalt);
   color: #dfe5e2;
@@ -162,7 +161,7 @@ h1, h2, h3, h4, .display-title {
 .site-footer a { color: #fff; }
 .site-footer .footer-credits { color: #b8c2be; font-size: 0.85rem; }
 
-/* ===== Welcome page ===== */
+
 .welcome {
   position: relative;
   min-height: 100vh;
@@ -202,12 +201,12 @@ h1, h2, h3, h4, .display-title {
 .choice-council .choice-cta { --bs-btn-bg: var(--forth); --bs-btn-border-color: var(--forth); --bs-btn-hover-bg: var(--forth-dark); --bs-btn-hover-border-color: var(--forth-dark); }
 .choice-mark { width: 44px; height: 6px; border-radius: 3px; margin-bottom: 1.25rem; }
 
-/* ===== Page headings ===== */
+
 .page-head { padding: 2.5rem 0 1.5rem; }
 .page-head h1 { font-size: clamp(2rem, 4vw, 3rem); font-weight: 800; letter-spacing: -0.03em; }
 .page-head p { color: var(--muted); font-size: 1.15rem; }
 
-/* ===== Community home ===== */
+
 .home-hero {
   position: relative;
   padding: 4rem 0 3.5rem;
@@ -244,7 +243,7 @@ h1, h2, h3, h4, .display-title {
 .theme-desc { color: var(--muted); }
 .theme-go { color: var(--primary); }
 
-/* ===== Map pages ===== */
+
 .map-layout {
   position: relative;
   height: calc(100vh - var(--header-h));
@@ -300,7 +299,7 @@ details.howto[open] summary { margin-bottom: 0.5rem; }
 .legend-row { display: flex; align-items: center; gap: 0.5rem; }
 .legend-swatch { width: 14px; height: 14px; border-radius: 3px; flex: none; }
 
-/* ===== Council dashboard ===== */
+
 .kpi-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
@@ -338,7 +337,7 @@ details.howto[open] summary { margin-bottom: 0.5rem; }
 .prose h2 { font-size: 1.5rem; margin-top: 2rem; }
 .prose p, .prose li { max-width: 68ch; }
 
-/* ===== Downloads ===== */
+
 .download-list { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--line); }
 .download-item {
   display: grid;
@@ -365,7 +364,6 @@ details.howto[open] summary { margin-bottom: 0.5rem; }
 .btn[aria-disabled="true"] { opacity: 0.55; pointer-events: none; }
 @media (max-width: 575.98px) { .download-item { grid-template-columns: 1fr; } }
 
-/* ===== Joining the site together ===== */
 .view-switch {
   display: inline-flex;
   padding: 3px;
@@ -408,3 +406,118 @@ details.howto[open] summary { margin-bottom: 0.5rem; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
 }
+ 
+
+/* dyslexia font */
+@font-face {
+  font-family: "OpenDyslexic";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(https://cdn.jsdelivr.net/fontsource/fonts/opendyslexic@5.3.0/latin-400-normal.woff2) format("woff2"),
+       url(https://cdn.jsdelivr.net/fontsource/fonts/opendyslexic@5.3.0/latin-400-normal.woff) format("woff");
+}
+@font-face {
+  font-family: "OpenDyslexic";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(https://cdn.jsdelivr.net/fontsource/fonts/opendyslexic@5.3.0/latin-700-normal.woff2) format("woff2"),
+       url(https://cdn.jsdelivr.net/fontsource/fonts/opendyslexic@5.3.0/latin-700-normal.woff) format("woff");
+}
+
+html.dyslexic-font {
+  --font-body: "OpenDyslexic", sans-serif;
+  --font-display: "OpenDyslexic", sans-serif;
+  --bs-body-font-family: "OpenDyslexic", sans-serif;
+}
+html.dyslexic-font body {
+  line-height: 1.8;
+  letter-spacing: 0.03em;
+  word-spacing: 0.12em;
+}
+html.dyslexic-font h1,
+html.dyslexic-font h2,
+html.dyslexic-font h3,
+html.dyslexic-font .brand-name,
+html.dyslexic-font .theme-title,
+html.dyslexic-font .tool-title {
+  letter-spacing: 0;
+  line-height: 1.3;
+}
+html.dyslexic-font .leaflet-container { font-family: "OpenDyslexic", sans-serif; }
+
+/* switch button for dislexyc font */
+.font-toggle {
+  border: 1px solid var(--line);
+  background: var(--white);
+  color: var(--basalt);
+  font-weight: 700;
+  white-space: nowrap;
+}
+.font-toggle:hover { border-color: var(--primary); color: var(--primary); }
+.font-toggle[aria-pressed="true"] {
+  background: var(--primary-tint);
+  border-color: var(--primary);
+  color: var(--primary);
+}
+ 
+
+/* high contrast accessibility feature */
+html.high-contrast body {
+  background: #000 !important;
+  color: #fff !important;
+}
+html.high-contrast body *:not(.leaflet-container):not(.leaflet-container *) {
+  background-color: #000 !important;
+  background-image: none !important;
+  color: #fff !important;
+  border-color: #fff !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+}
+
+
+html.high-contrast a:not(.leaflet-container *) {
+  color: #ffeb3b !important;
+  text-decoration: underline !important;
+}
+
+
+html.high-contrast .btn {
+  background-color: #000 !important;
+  color: #ffeb3b !important;
+  border: 2px solid #ffeb3b !important;
+}
+
+
+html.high-contrast .btn[aria-pressed="true"],
+html.high-contrast .nav-link.active,
+html.high-contrast .view-switch a[aria-current],
+html.high-contrast .btn-check:checked + .btn {
+  background-color: #ffeb3b !important;
+  color: #000 !important;
+  text-decoration: none !important;
+}
+
+
+html.high-contrast .form-control,
+html.high-contrast .form-select {
+  border: 2px solid #fff !important;
+}
+html.high-contrast .form-control::placeholder { color: #ccc !important; }
+
+
+html.high-contrast .navbar-toggler-icon,
+html.high-contrast .btn-close {
+  filter: invert(1);
+}
+
+
+html.high-contrast :focus-visible {
+  outline: 3px solid #ffeb3b !important;
+  outline-offset: 2px;
+}
+
+
+html.high-contrast .modal-backdrop.show { opacity: 0.8; }

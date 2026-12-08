@@ -1,12 +1,9 @@
-// Web address of the folder holding the Python data scripts, with no slash at the end.
+// connects the python scripts
 const API_BASE = "/~s3021018/cgi-bin";
 
-// Area the maps are limited to: [south-west corner], [north-east corner]
 const EDINBURGH_BOUNDS = L.latLngBounds([55.81, -3.46], [56.02, -3.06]);
 
-// ===== Welcome page first =====
-// If the visitor hasn't chosen Community or Council on the welcome page yet,
-// send them there before showing anything else.
+// lets user choose which persona they want
 (function () {
   try {
     if (sessionStorage.getItem("viewChosen") !== "yes") {

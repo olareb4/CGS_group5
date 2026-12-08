@@ -1,10 +1,4 @@
-// ===== Shared header, footer and postcode pop-up =====
-// Each page's <body> says which part of the site it is in, e.g.
-//   <body data-site="community" data-page="nearby" data-root="../">
-// and has <div id="site-header"></div> and <div id="site-footer"></div>.
-// This script fills those in, so the navbar lives in one place.
-//
-// Each link is ["key", "Label", "file.html"]. The key matches data-page on the page.
+// shared header, footer, postcode popup
 
 const SITES = {
   community: {
@@ -23,12 +17,39 @@ const SITES = {
       ["home", "Overview", "index.html"],
       ["access", "Postcode access", "access.html"],
       ["analysis", "Score analysis", "analysis.html"],
-      ["compare", "Compare green spaces", "compare.html"],
+      ["compare", "Compare neighbourhoods", "compare.html"],
       ["downloads", "Downloads", "downloads.html"]
     ],
     postcodeSearch: false
   }
 };
+
+// accessibility switches
+const ACCESS_TOGGLES = [
+  { id: "fontToggle", label: "Dyslexia-friendly font", className: "dyslexic-font", storageKey: "dyslexicFont" },
+  { id: "contrastToggle", label: "High contrast", className: "high-contrast", storageKey: "highContrast" }
+];
+
+function applySavedToggle(t) {
+  let on = false;
+  try { on = localStorage.getItem(t.storageKey) === "on"; } catch (err) {}
+  document.documentElement.classList.toggle(t.className, on);
+  return on;
+}
+
+function toggleButton(t) {
+  const on = applySavedToggle(t);
+  return '<button type="button" class="btn btn-sm font-toggle" id="' + t.id + '" aria-pressed="' + on + '">' + t.label + "</button>";
+}
+
+function wireToggle(t) {
+  document.getElementById(t.id).addEventListener("click", function () {
+    const on = !document.documentElement.classList.contains(t.className);
+    document.documentElement.classList.toggle(t.className, on);
+    this.setAttribute("aria-pressed", String(on));
+    try { localStorage.setItem(t.storageKey, on ? "on" : "off"); } catch (err) {}
+  });
+}
 
 (function buildLayout() {
   const body = document.body;
@@ -38,13 +59,14 @@ const SITES = {
   const root = body.dataset.root || "";
   if (!site) { return; }
 
-  // ----- Header -----
   function navLink(l) {
     const active = l[0] === page;
     return '<li class="nav-item"><a class="nav-link' + (active ? " active" : "") + '" href="' + l[2] + '"' +
       (active ? ' aria-current="page"' : "") + ">" + l[1] + "</a></li>";
   }
   const links = site.links.map(navLink).join("");
+
+  const accessButtons = ACCESS_TOGGLES.map(toggleButton).join("");
 
   const searchButton = site.postcodeSearch
     ? '<button type="button" class="btn btn-gorse btn-sm" data-bs-toggle="modal" data-bs-target="#postcodeModal">Search a postcode</button>'
@@ -66,6 +88,7 @@ const SITES = {
           '<div class="collapse navbar-collapse" id="mainNav">' +
             '<ul class="navbar-nav mx-xl-auto my-2 my-xl-0">' + links + "</ul>" +
             '<div class="header-actions pb-2 pb-xl-0">' +
+              accessButtons +
               searchButton +
               '<div class="view-switch" role="group" aria-label="Choose a view">' +
                 '<a href="' + root + 'community/index.html"' + (siteKey === "community" ? ' aria-current="true"' : "") + ">Community</a>" +
@@ -77,7 +100,8 @@ const SITES = {
       "</nav>" +
     "</header>";
 
-  // ----- Footer: sitemap of the whole website -----
+  ACCESS_TOGGLES.forEach(wireToggle);
+
   function footerColumn(key) {
     const items = SITES[key].links.map(function (l) {
       return '<li><a href="' + root + key + "/" + l[2] + '">' + l[1] + "</a></li>";
@@ -103,7 +127,6 @@ const SITES = {
       "</div>" +
     "</footer>";
 
-  // ----- Postcode pop-up (community pages only) -----
   if (site.postcodeSearch) {
     const modal = document.createElement("div");
     modal.innerHTML =

@@ -56,7 +56,7 @@
   </div>
 
   <script>
-    // Remember that a choice was made, so the other pages let the visitor in
+    //remeber choices made
     document.querySelectorAll(".choice").forEach(function (link) {
       link.addEventListener("click", function () {
         try { sessionStorage.setItem("viewChosen", "yes"); } catch (err) {}
