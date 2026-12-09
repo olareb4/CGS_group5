@@ -24,8 +24,9 @@ pfs_ai2.html
 pout.png
 worldmap.gif
 cgstrials.html
-public_html/SADpracticals
-public_html/pfs_ai_images
+pfs_ai_images/
+SADpracticals/
+
 
 # Test files
 test.cgi
