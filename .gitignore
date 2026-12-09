@@ -4,6 +4,10 @@ map.html
 mypage1.html
 worldmap.gif
 dynamic
+alumni.html
+pout.png
+worldmap.gif
+edinrivers.zip
 
 # Test files
 test.cgi
@@ -22,3 +26,16 @@ practical_ignore/
 
 # Practical scripts (may contain the Oracle login)
 cgi-bin/sad*
+
+
+cgi-bin/Switzerland4ever.py
+cgi-bin/bufferweb.py
+cgi-bin/edinrivers.zip
+cgi-bin/mytest.py
+cgi-bin/mytest2.py
+cgi-bin/mytest3.py
+cgi-bin/mytest4.py
+cgi-bin/mytest6.py
+cgi-bin/scotland.py
+cgi-bin/switzerland4ever.py
+cgi-bin/Switzerland4ever.py
