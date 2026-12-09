@@ -8,6 +8,21 @@ alumni.html
 pout.png
 worldmap.gif
 edinrivers.zip
+detected_water_only_img_apr27.jpg
+detected_water_only_img_jan3.jpg
+detected_water_only_img_mar10.jpg
+detected_water_only_img_mar28.jpg
+img_apr27.jpg
+img_jan3.jpg
+img_mar10.jpg
+img_mar28.jpg
+map.html
+mypage.html
+mypage2.html
+pfs_ai.html
+pfs_ai2.html
+pout.png
+worldmap.gif
 
 # Test files
 test.cgi
@@ -39,3 +54,8 @@ cgi-bin/mytest6.py
 cgi-bin/scotland.py
 cgi-bin/switzerland4ever.py
 cgi-bin/Switzerland4ever.py
+cgi-bin/sad2.py
+cgi-bin/sad3.py
+cgi-bin/sad4.py
+cgi-bin/sad5.py
+cgi-bin/sad6.py
