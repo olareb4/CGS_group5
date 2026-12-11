@@ -6,6 +6,7 @@ let appMap = null;     // the Leaflet map, if this page has <div id="map">
 let areaLayer = null;  // the current postcode marker
 let parksLayer = null;
 let neighbourhoodsLayer = null;
+let boundaryLayer = null;
 
 
 // creates map
@@ -371,20 +372,60 @@ async function loadMapLayers() {
 
     await Promise.all([
         loadParks(),
-        loadNeighbourhoods()
+        loadNeighbourhoods(),
+        loadBoundary()
     ]);
 
-    if (parksLayer && neighbourhoodsLayer) {
+    if (parksLayer && neighbourhoodsLayer && boundaryLayer) {
 
         neighbourhoodsLayer.bringToBack();
         parksLayer.bringToFront();
+        boundaryLayer.bringToFront();
 
         L.control.layers(null, {
             "Parks": parksLayer,
-            "Neighbourhoods": neighbourhoodsLayer
+            "Neighbourhoods": neighbourhoodsLayer,
+            "Edinburgh urban area": boundaryLayer
         }).addTo(appMap);
 
     } else {
         console.error("One or more layers failed to load");
+    }
+}
+
+
+async function loadBoundary() {
+
+    try {
+
+        const response = await fetch(
+            "../../cgi-bin/get_edi_boundary.py"
+        );
+
+        if (!response.ok) {
+            throw new Error("Failed to load boundary");
+        }
+
+        const data = await response.json();
+
+        boundaryLayer = L.geoJSON(data, {
+
+            style: {
+                color: "#444444",
+                weight: 2,
+                dashArray: "6, 4",
+                fill: false
+            },
+
+            interactive: false
+
+        }).addTo(appMap);
+
+    
+
+    } catch (err) {
+
+        console.error("Error loading boundary:", err);
+
     }
 }
