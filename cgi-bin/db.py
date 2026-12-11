@@ -7,6 +7,7 @@ import oracledb
 TABLE_OWNER = "S3041506" #needs to be fraser's UUN
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+#I haven't edited this path.join
 CREDENTIALS = os.path.join(HERE, "..", "..", "credentials.txt")
 
 oracledb.defaults.fetch_lobs = False
@@ -14,13 +15,18 @@ oracledb.defaults.fetch_lobs = False
 def connect():
     # connection open
     credentials = open(CREDENTIALS).read().strip()
-    return oracledb.connect(credentials, config_dir="/etc/")
-
-
-def table(name):
     
-    return TABLE_OWNER + "." + name
+    
+    return oracledb.connect(credentials, config_dir="/etc/")) #change the below line, when Nicola is running
+     #oracledb.connect(user = 's3041506',password='!', dsn="ora-geoslrn-kb1live.is.ed.ac.uk:1842/GLRNLIVE_PRMY.is.ed.ac.uk")
 
+
+#updated to include optional column name
+def table(name,column = None):
+    if column == None:
+        return TABLE_OWNER + "." + name
+    else:
+        return TABLE_OWNER +"."+name+'."'+column+'"' #note the speech marks - important for the column name!
 
 def get_param(name, default=None):
     

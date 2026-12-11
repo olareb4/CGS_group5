@@ -76,3 +76,4 @@
 .feature-list li { display: grid; grid-template-columns: 3rem 1fr; gap: 1rem; align-items: start; }
 .feature-list h3 { font-size: 1.25rem; margin-bottom: 0.25rem; }
 .feature-list p { color: var(--muted); margin: 0; }
+
