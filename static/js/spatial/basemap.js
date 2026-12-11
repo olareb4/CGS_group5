@@ -1,0 +1,26 @@
+let appMap = null;     // the Leaflet map, if this page has <div id="map">
+
+let layerControl = null;
+
+
+function initialiseMap() {
+
+appMap = L.map("map", {
+    maxBounds: EDINBURGH_BOUNDS.pad(0.05),
+    maxBoundsViscosity: 1.0,
+    minZoom: 11,
+    zoomControl: false
+  }).fitBounds(EDINBURGH_BOUNDS);
+
+  L.control.zoom({ position: "topright" }).addTo(appMap);
+
+  // Pplaceholder for the features
+  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    maxZoom: 19,
+    attribution: "&copy; OpenStreetMap contributors"
+  }).addTo(appMap);
+  
+   //loadParks();//here we load the parks
+   //loadNeighbourhoods();
+   //loadMapLayers(); //load both layers and add the layer control
+}
