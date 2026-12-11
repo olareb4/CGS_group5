@@ -17,7 +17,7 @@ def connect():
     credentials = open(CREDENTIALS).read().strip()
     
     
-    return oracledb.connect(credentials, config_dir="/etc/")) #change the below line, when Nicola is running
+    return oracledb.connect(credentials, config_dir="/etc/") #change the below line, when Nicola is running
      #oracledb.connect(user = 's3041506',password='!', dsn="ora-geoslrn-kb1live.is.ed.ac.uk:1842/GLRNLIVE_PRMY.is.ed.ac.uk")
 
 

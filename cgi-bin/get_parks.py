@@ -46,7 +46,7 @@ with connect() as conn:
             --WHERE  {table(PARK_TABLE_NAME,"ugs_id")} = '6f315d1'
         """)
         features = []
-        print("DONE")
+        
         #these columns you pull, have to match the number you return in the above SQL command
         for ugs_id,name,canopyscor,veghealth,canopycove,sp_count,mean_conne,WKT_COL in cursor: #GEOMETRY,fid,ugs_id,pan65,name,area_m2,canopyscor,veghealth,canopycove,sp_count,mean_conne,WKT_COL,GEOJSON_COL in cursor:
             features.append({
