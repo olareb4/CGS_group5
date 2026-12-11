@@ -4,7 +4,8 @@ import json
 import sys
 from db import connect, table, send_json, send_error
 
-PARK_TABLE_NAME = "FB_20261210_UGS_SCORES"
+PARK_TABLE_NAME =    "FB_20261210_UGS_SCORES"
+POLYGON_TABLE_NAME = "FB_20261112_UGS_POLYGONS"
 
 SCORE_COLUMNS = [
     "canopyscor",
@@ -35,23 +36,34 @@ with connect() as conn:
                 "min": minimum,
                 "max": maximum
             }
-    
+        
     #next, we actually upload all the parks
+    #here wejoin polygons to ugs ids
         cursor.execute(f"""
-           SELECT {table(PARK_TABLE_NAME,'ugs_id')},{table(PARK_TABLE_NAME,'name')},{table(PARK_TABLE_NAME,'canopyscor')},
-           {table(PARK_TABLE_NAME,'veghealth')},{table(PARK_TABLE_NAME,'canopycove')},{table(PARK_TABLE_NAME,'sp_count')},
-           {table(PARK_TABLE_NAME,'mean_conne')},{table(PARK_TABLE_NAME,'WKT_COL')}
-            FROM {table(PARK_TABLE_NAME)}
-            WHERE WKT_COL NOT LIKE '%MULTIPOLYGON ((%'
-            --WHERE  {table(PARK_TABLE_NAME,"ugs_id")} = '6f315d1'
+            
+           
+            SELECT
+                p."ugs_id",
+                p."name",
+                p."canopyscor",
+                p."veghealth",
+                p."canopycove",
+                p."sp_count",
+                p."mean_conne",
+                g.GEOJSON
+            FROM {table(PARK_TABLE_NAME)} p 
+            JOIN {table(POLYGON_TABLE_NAME)} g
+            
+            ON p."ugs_id" = g.UGS_ID
+            WHERE g.GEOJSON IS NOT NULL
         """)
         features = []
         
         #these columns you pull, have to match the number you return in the above SQL command
-        for ugs_id,name,canopyscor,veghealth,canopycove,sp_count,mean_conne,WKT_COL in cursor: #GEOMETRY,fid,ugs_id,pan65,name,area_m2,canopyscor,veghealth,canopycove,sp_count,mean_conne,WKT_COL,GEOJSON_COL in cursor:
+        for ugs_id,name,canopyscor,veghealth,canopycove,sp_count,mean_conne,GEOJSON in cursor: #GEOMETRY,fid,ugs_id,pan65,name,area_m2,canopyscor,veghealth,canopycove,sp_count,mean_conne,WKT_COL,GEOJSON_COL in cursor:
             features.append({
                 "type": "Feature",
-                "geometry": json.loads(WKT_COL),
+                "geometry": json.loads(GEOJSON),
                 "properties": {
                     "id": ugs_id,
                     "name": name,
