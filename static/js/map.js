@@ -5,6 +5,7 @@
 let appMap = null;     // the Leaflet map, if this page has <div id="map">
 let areaLayer = null;  // the current postcode marker
 let parksLayer = null;
+let neighbourhoodsLayer = null;
 
 
 // creates map
@@ -24,7 +25,9 @@ if (document.getElementById("map")) {
     attribution: "&copy; OpenStreetMap contributors"
   }).addTo(appMap);
   
-   loadParks();//here we load the parks
+   //loadParks();//here we load the parks
+   //loadNeighbourhoods();
+   loadMapLayers(); //load both layers and add the layer control
 }
 
 // uses postcodes from postcodes.io
@@ -318,4 +321,70 @@ function createParkPopup(properties, ranges) {
     }
 
     return popup;
+}
+
+async function loadNeighbourhoods() {
+
+    try {
+
+        const response = await fetch(
+            "../../cgi-bin/get_neighbourhoods.py"
+        );
+
+        if (!response.ok) {
+            throw new Error("Failed to load neighbourhoods");
+        }
+
+        const data = await response.json();
+
+        neighbourhoodsLayer = L.geoJSON(data, {
+
+            style: {
+                color: "#4575b4",
+                weight: 2,
+                fillColor: "#91bfdb",
+                fillOpacity: 0.1,
+                dashArray: "5, 5"
+            },
+
+            onEachFeature: function (feature, layer) {
+
+                const label = document.createElement("span");
+                label.textContent = feature.properties.name;
+
+                layer.bindTooltip(label);
+
+            }
+
+        }).addTo(appMap);
+
+        neighbourhoodsLayer.bringToBack();
+
+    } catch (err) {
+
+        console.error("Error loading neighbourhoods:", err);
+
+    }
+}
+
+async function loadMapLayers() {
+
+    await Promise.all([
+        loadParks(),
+        loadNeighbourhoods()
+    ]);
+
+    if (parksLayer && neighbourhoodsLayer) {
+
+        neighbourhoodsLayer.bringToBack();
+        parksLayer.bringToFront();
+
+        L.control.layers(null, {
+            "Parks": parksLayer,
+            "Neighbourhoods": neighbourhoodsLayer
+        }).addTo(appMap);
+
+    } else {
+        console.error("One or more layers failed to load");
+    }
 }
