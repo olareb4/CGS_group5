@@ -548,5 +548,28 @@ html.high-contrast :focus-visible {
   outline-offset: 2px;
 }
 
+/*Selection mode*/
+.leaflet-container.selection-mode,
+.leaflet-container.selection-mode .leaflet-interactive {
+
+    cursor: crosshair !important;
+    touch-action: none;
+    user-select: none;
+
+}
+
+#selection-table th {
+
+    white-space: nowrap;
+    vertical-align: middle;
+
+}
+
+#selection-table td {
+
+    vertical-align: middle;
+
+}
+
 
 html.high-contrast .modal-backdrop.show { opacity: 0.8; }

@@ -1,0 +1,316 @@
+let selectionMode = false;
+let isDrawing = false;
+let selectionBusy = false;
+
+let drawnAreas = null;
+let previewLine = null;
+
+let drawingCoordinates = [];
+let lastPoint = null;
+let activePointer = null;
+
+function initialiseSelection(queryFunction) {
+
+    drawnAreas = L.featureGroup().addTo(appMap);
+
+    const container = appMap.getContainer();
+
+    container.addEventListener("pointerdown", startDrawing);
+    container.addEventListener("pointermove", continueDrawing);
+    container.addEventListener("pointerup", finishDrawing);
+    container.addEventListener("pointercancel", cancelDrawing);
+
+    document.getElementById("start-selection")
+        .addEventListener("click", startSelection);
+
+    document.getElementById("finish-selection")
+        .addEventListener("click", async function () {
+
+            if (isDrawing || selectionBusy ||
+                drawnAreas.getLayers().length === 0) {
+                return;
+            }
+
+            stopSelection();
+
+            selectionBusy = true;
+            updateSelectionStatus();
+
+            try {
+
+                const selection = drawnAreas.toGeoJSON();
+
+                await queryFunction(selection);
+
+            } catch (err) {
+
+                console.error("Selection failed:", err);
+
+                document.getElementById("selection-status")
+                    .textContent = "Unable to query selection.";
+
+            } finally {
+
+                selectionBusy = false;
+                updateSelectionButtons();
+
+            }
+
+        });
+
+    document.getElementById("undo-selection")
+        .addEventListener("click", undoLastArea);
+
+    document.getElementById("clear-selection")
+        .addEventListener("click", clearSelection);
+
+    updateSelectionStatus();
+
+}
+
+function startSelection() {
+
+    selectionMode = true;
+
+    appMap.dragging.disable();
+    appMap.doubleClickZoom.disable();
+    appMap.scrollWheelZoom.disable();
+
+    appMap.getContainer().classList.add("selection-mode");
+
+    updateSelectionStatus();
+
+}
+
+
+function stopSelection() {
+
+    selectionMode = false;
+
+    cancelDrawing();
+
+    appMap.dragging.enable();
+    appMap.doubleClickZoom.enable();
+    appMap.scrollWheelZoom.enable();
+
+    appMap.getContainer().classList.remove("selection-mode");
+
+}
+
+function startDrawing(event) {
+
+    if (!selectionMode || isDrawing || event.button !== 0) {
+        return;
+    }
+
+    // Ignore clicks on map controls
+
+    if (event.target.closest(".leaflet-control")) {
+        return;
+    }
+
+    event.preventDefault();
+
+    isDrawing = true;
+
+    activePointer = event.pointerId;
+
+    appMap.getContainer().setPointerCapture(activePointer);
+
+    drawingCoordinates = [];
+
+    lastPoint = appMap.mouseEventToContainerPoint(event);
+
+    const latlng = appMap.mouseEventToLatLng(event);
+
+    drawingCoordinates.push(latlng);
+
+    previewLine = L.polyline(drawingCoordinates, {
+
+        color: "#d97706",
+        weight: 3,
+        interactive: false
+
+    }).addTo(appMap);
+
+    updateSelectionButtons();
+
+}
+
+function continueDrawing(event) {
+
+    if (!isDrawing || event.pointerId !== activePointer) {
+        return;
+    }
+
+    const point = appMap.mouseEventToContainerPoint(event);
+
+    // Only record a point every 5 pixels
+
+    if (point.distanceTo(lastPoint) < 5) {
+        return;
+    }
+
+    lastPoint = point;
+
+    const latlng = appMap.mouseEventToLatLng(event);
+
+    drawingCoordinates.push(latlng);
+
+    previewLine.setLatLngs(drawingCoordinates);
+
+}
+
+function finishDrawing(event) {
+
+    if (!isDrawing || event.pointerId !== activePointer) {
+        return;
+    }
+
+    const coordinates = drawingCoordinates.slice();
+
+    cancelDrawing();
+
+    if (coordinates.length < 3) {
+        updateSelectionStatus();
+        return;
+    }
+
+    const polygon = L.polygon(coordinates, {
+
+        color: "#d97706",
+        fillColor: "#fbbf24",
+        fillOpacity: 0.2,
+        weight: 2,
+        interactive: false
+
+    });
+
+    drawnAreas.addLayer(polygon);
+
+    appMap.fire("selection:changed");
+
+    updateSelectionStatus();
+
+}
+
+function getSelectedFeatureIds(
+    selection,
+    geojsonLayer,
+    idColumn
+) {
+
+    const selectedIds = new Set();
+
+    geojsonLayer.eachLayer(function (layer) {
+
+        const feature = layer.feature;
+
+        for (const area of selection.features) {
+
+            if (turf.booleanIntersects(feature, area)) {
+
+                selectedIds.add(
+                    feature.properties[idColumn]
+                );
+
+                break;
+
+            }
+
+        }
+
+    });
+
+    return Array.from(selectedIds);
+
+}
+
+function cancelDrawing() {
+
+    isDrawing = false;
+
+    if (previewLine) {
+
+        appMap.removeLayer(previewLine);
+
+        previewLine = null;
+
+    }
+
+    const container = appMap.getContainer();
+
+    if (activePointer !== null &&
+        container.hasPointerCapture(activePointer)) {
+
+        container.releasePointerCapture(activePointer);
+
+    }
+
+    activePointer = null;
+    drawingCoordinates = [];
+    lastPoint = null;
+
+    updateSelectionButtons();
+
+}
+
+function undoLastArea() {
+
+    const layers = drawnAreas.getLayers();
+
+    if (layers.length > 0) {
+
+        drawnAreas.removeLayer(layers[layers.length - 1]);
+
+    }
+
+    appMap.fire("selection:changed");
+
+    updateSelectionStatus();
+
+}
+
+
+function clearSelection() {
+
+    cancelDrawing();
+
+    drawnAreas.clearLayers();
+
+    appMap.fire("selection:changed");
+
+    updateSelectionStatus();
+
+}
+
+function updateSelectionButtons() {
+
+    const count = drawnAreas.getLayers().length;
+
+    document.getElementById("start-selection").disabled =
+        selectionMode || selectionBusy;
+
+    document.getElementById("finish-selection").disabled =
+        !selectionMode || count === 0 ||
+        isDrawing || selectionBusy;
+
+    document.getElementById("undo-selection").disabled =
+        count === 0 || isDrawing || selectionBusy;
+
+    document.getElementById("clear-selection").disabled =
+        selectionBusy;
+
+}
+
+
+function updateSelectionStatus() {
+
+    const count = drawnAreas.getLayers().length;
+
+    document.getElementById("selection-status").textContent =
+        count + " areas drawn.";
+
+    updateSelectionButtons();
+
+}

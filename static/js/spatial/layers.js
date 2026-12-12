@@ -6,8 +6,7 @@ let boundaryLayer = null;
 
 //here we add the Parks Layer
 async function loadParks(popupFunction = null) {
-    console.log(popupFunction);
-    console.trace();
+    
 
 
     try {
@@ -177,4 +176,33 @@ async function loadBoundary() {
         console.error("Error loading boundary:", err);
 
     }
+}
+
+function highlightFeatures(geojsonLayer, idColumn, selectedIds) {
+
+    const ids = new Set(selectedIds);
+
+    geojsonLayer.eachLayer(function (layer) {
+
+        const id = layer.feature.properties[idColumn];
+
+        if (ids.has(id)) {
+
+            layer.setStyle({
+
+                color: "#15803d",
+                fillColor: "#22c55e",
+                fillOpacity: 0.4,
+                weight: 3
+
+            });
+
+        } else {
+
+            geojsonLayer.resetStyle(layer);
+
+        }
+
+    });
+
 }

@@ -1,9 +1,15 @@
+console.log("basemap.js loaded");
+
 let appMap = null;     // the Leaflet map, if this page has <div id="map">
 
 let layerControl = null;
 
 
 function initialiseMap() {
+
+  console.log("Initialising map");
+  console.trace()
+  
 
 appMap = L.map("map", {
     maxBounds: EDINBURGH_BOUNDS.pad(0.05),
