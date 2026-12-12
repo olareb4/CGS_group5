@@ -2,17 +2,24 @@ let parksLayer = null;
 let neighbourhoodsLayer = null;
 let boundaryLayer = null;
 
+
+
 //here we add the Parks Layer
-async function loadParks() {
+async function loadParks(popupFunction = null) {
+    console.log(popupFunction);
+    console.trace();
+
 
     try {
-        const response = await fetch("../../cgi-bin/get_parks.py");
+        const response = await fetch("../cgi-bin/get_parks.py");
 
         if (!response.ok) {
             throw new Error("Failed to load parks");
         }
 
         const data = await response.json();
+
+        
 		
 		/*updated to include score bar*/
         parksLayer = L.geoJSON(data, {
@@ -26,7 +33,24 @@ async function loadParks() {
 
 			onEachFeature: function (feature, layer) {
 
-				const popup = createParkPopup(
+                 if (popupFunction) {
+
+                    layer.bindPopup(() => {
+
+                        return popupFunction(
+                            feature.properties,
+                            data.score_ranges
+                        );
+
+                    }, {
+                        minWidth: 260,
+                        maxWidth: 340,
+                        className: "park-score-popup"
+                    });
+
+                }
+
+				/*const popup = createParkPopup(
 					feature.properties,
 					data.score_ranges
 				);
@@ -35,7 +59,7 @@ async function loadParks() {
 					minWidth: 260,
 					maxWidth: 340,
 					className: "park-score-popup"
-				});
+				});*/
 
 				const label = document.createElement("span");
 				label.textContent = feature.properties.name;
@@ -56,12 +80,12 @@ async function loadParks() {
 
 
 
-async function loadNeighbourhoods() {
+async function loadNeighbourhoods(popupFunction = null) {
 
     try {
 
         const response = await fetch(
-            "../../cgi-bin/get_neighbourhoods.py"
+            "../cgi-bin/get_neighbourhoods.py"
         );
 
         if (!response.ok) {
@@ -82,11 +106,30 @@ async function loadNeighbourhoods() {
 
             onEachFeature: function (feature, layer) {
 
+                if (popupFunction) {
+
+                    layer.bindPopup(() => {
+
+                        return popupFunction(
+                            feature.properties,
+                            data.score_ranges
+                        );
+
+                    }, {
+                        minWidth: 260,
+                        maxWidth: 340,
+                        className: "park-score-popup"
+                    });
+
+                }
+
                 const label = document.createElement("span");
                 label.textContent = feature.properties.name;
 
-                layer.bindTooltip(label);
-
+                layer.bindTooltip(label, {
+                    direction: "center",
+                    permanent: false
+                });
             }
 
         }).addTo(appMap);
@@ -100,7 +143,8 @@ async function loadNeighbourhoods() {
     }
 }
 
-async function loadMapLayers() {
+//do i need this one still??
+/*async function loadMapLayers() {
 
     await Promise.all([
         loadParks(),
@@ -123,7 +167,7 @@ async function loadMapLayers() {
     } else {
         console.error("One or more layers failed to load");
     }
-}
+}*/
 
 
 async function loadBoundary() {
@@ -131,7 +175,7 @@ async function loadBoundary() {
     try {
 
         const response = await fetch(
-            "../../cgi-bin/get_edi_boundary.py"
+            "../../../cgi-bin/get_edi_boundary.py"
         );
 
         if (!response.ok) {
@@ -143,9 +187,9 @@ async function loadBoundary() {
         boundaryLayer = L.geoJSON(data, {
 
             style: {
-                color: "#444444",
+                color: "#8a0101",
                 weight: 2,
-                dashArray: "6, 4",
+                //dashArray: "6, 4",
                 fill: false
             },
 

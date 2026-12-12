@@ -68,11 +68,56 @@ function createParkPopup(properties, ranges) {
         mean_conne: "Mean connectivity"
     };
 
+    return createScorePopup(
+        properties,
+        ranges,
+        metrics,
+        "Unnamed park"
+    );
+}
+
+function createNeighbourhoodPopup(properties, ranges) {
+
+    const metrics = {
+        canopyscor: "Canopy score",
+        veghealth: "Vegetation health",
+        canopycove: "Canopy coverage",
+        sp_count: "Species count",
+        mean_conne: "Mean connectivity"
+    };
+
+    const popup = createScorePopup(
+        properties,
+        ranges,
+        metrics,
+        "Unnamed neighbourhood"
+    );
+
+    // Add SIMD information
+    const simdHeading = document.createElement("p");
+    simdHeading.className = "park-subtitle";
+    simdHeading.textContent = "Socioeconomic context";
+    popup.appendChild(simdHeading);
+
+    const simd = document.createElement("p");
+
+    simd.textContent = properties.simd_decile == null
+        ? "SIMD: No data"
+        : "SIMD decile: " + properties.simd_decile + " / 10";
+
+    popup.appendChild(simd);
+
+    return popup;
+}
+
+
+function createScorePopup(properties, ranges, metrics, fallbackName) {
+
     const popup = document.createElement("div");
     popup.className = "park-popup";
 
     const heading = document.createElement("h3");
-    heading.textContent = properties.name || "Unnamed park";
+    heading.textContent = properties.name || fallbackName;
     popup.appendChild(heading);
 
     const subtitle = document.createElement("p");
@@ -87,11 +132,10 @@ function createParkPopup(properties, ranges) {
             createScoreBar(
                 label,
                 properties[key],
-                ranges[key].min,
-                ranges[key].max
+                ranges?.[key]?.min,
+                ranges?.[key]?.max
             )
         );
-
     }
 
     return popup;
