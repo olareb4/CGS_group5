@@ -602,5 +602,17 @@ html.high-contrast :focus-visible {
 
 }
 
+/* Clickable table rows */
+
+.clickable-row {
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+}
+
+#selection-table .active-row > td {
+    background-color: #fef3c7;
+    --bs-table-bg-state: #fef3c7;
+}
+
 
 html.high-contrast .modal-backdrop.show { opacity: 0.8; }

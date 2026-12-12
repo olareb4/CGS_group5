@@ -206,3 +206,33 @@ function highlightFeatures(geojsonLayer, idColumn, selectedIds) {
     });
 
 }
+
+function focusFeature(geojsonLayer, idColumn, selectedId) {
+
+    geojsonLayer.eachLayer(function (layer) {
+
+        const id = layer.feature.properties[idColumn];
+
+        if (id === selectedId) {
+
+            layer.setStyle({
+
+                color: "#d97706",
+                fillColor: "#fbbf24",
+                fillOpacity: 0.6,
+                weight: 4
+
+            });
+
+            appMap.flyToBounds(layer.getBounds(), {
+                padding: [30, 30],
+                maxZoom: 15
+            });
+
+            layer.bringToFront();
+
+        }
+
+    });
+
+}

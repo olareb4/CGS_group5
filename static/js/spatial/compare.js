@@ -97,9 +97,33 @@ async function queryNeighbourhoods(selection) {
     // Generate the table
 
     renderTable(
+
         "selection-table",
+
         data.columns,
-        data.rows
+
+        data.rows,
+
+        function (row) {
+
+            // Restore the original selection colours
+
+            highlightFeatures(
+                neighbourhoodsLayer,
+                "datazone",
+                selectedIds
+            );
+
+            // Highlight the clicked neighbourhood
+
+            focusFeature(
+                neighbourhoodsLayer,
+                "datazone",
+                row.datazone
+            );
+
+        }
+
     );
 
 
@@ -107,6 +131,31 @@ async function queryNeighbourhoods(selection) {
 
     document.getElementById("selection-status").textContent =
         data.rows.length + " neighbourhoods selected.";
+
+}
+
+function focusFeature(geojsonLayer, idColumn, selectedId) {
+
+    geojsonLayer.eachLayer(function (layer) {
+
+        const id = layer.feature.properties[idColumn];
+
+        if (id === selectedId) {
+
+            layer.setStyle({
+
+                color: "#d97706",
+                fillColor: "#fbbf24",
+                fillOpacity: 0.6,
+                weight: 4
+
+            });
+
+            layer.bringToFront();
+
+        }
+
+    });
 
 }
 

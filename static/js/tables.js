@@ -1,6 +1,6 @@
 //creating HTML table
 
-function renderTable(tableId, columns, rows) {
+function renderTable(tableId, columns, rows,clickFunction = null) {
 
     const table = document.getElementById(tableId);
 
@@ -44,8 +44,31 @@ function renderTable(tableId, columns, rows) {
 
         }
 
-        tbody.appendChild(tr);
+        if (clickFunction) {
+
+        tr.classList.add("clickable-row");
+
+        tr.addEventListener("click", function () {
+
+            // Remove previous row highlighting
+
+            tbody.querySelectorAll("tr").forEach(function (r) {
+
+                r.classList.remove("active-row");
+
+            });
+
+            // Highlight the clicked row
+
+            tr.classList.add("active-row");
+
+            clickFunction(row);
+
+        });
 
     }
 
+    tbody.appendChild(tr);
+
+}
 }
