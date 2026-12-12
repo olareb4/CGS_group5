@@ -26,8 +26,33 @@
       </div>
       <div class="map-layout">
       <div id="map" role="region" aria-label="Map of 5-minute walking access"></div>
-      
-    </div>
+      <!-- Added Selection Buttons -->
+   
+      <div id="selection-controls">
+
+          <button id="start-selection" class="btn btn-primary">
+              Start selection
+          </button>
+
+          <button id="finish-selection" class="btn btn-success" disabled>
+              Done
+          </button>
+
+          <button id="undo-selection" class="btn btn-outline-secondary" disabled>
+              Undo last area
+          </button>
+
+          <button id="clear-selection" class="btn btn-outline-secondary">
+              Clear selection
+          </button>
+
+          <p id="selection-status" aria-live="polite">
+            No areas selected.
+        </p>
+
+      </div>
+      </div>
+    
     </div>
   </main>
 
@@ -47,28 +72,7 @@
 
 </div>
 
-  <!-- Added Selection Buttons -->
-   
-  <div class="d-flex gap-2 mb-3">
-
-      <button id="start-selection" class="btn btn-primary">
-          Start selection
-      </button>
-
-      <button id="finish-selection" class="btn btn-success" disabled>
-          Done
-      </button>
-
-      <button id="undo-selection" class="btn btn-outline-secondary" disabled>
-          Undo last area
-      </button>
-
-      <button id="clear-selection" class="btn btn-outline-secondary">
-          Clear selection
-      </button>
-
-  </div>
-
+  
   <p id="selection-status" aria-live="polite">
     No areas selected.
 </p>

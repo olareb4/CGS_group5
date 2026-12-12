@@ -277,6 +277,7 @@ h1, h2, h3, h4, .display-title {
   position: relative;
   height: calc(100vh - var(--header-h));
   min-height: 560px;
+  z-index:1;
 }
 #map { position: absolute; inset: 0; background: #dde3e0; }
 
@@ -557,7 +558,37 @@ html.high-contrast :focus-visible {
     user-select: none;
 
 }
+/*Selection toolbar*/
 
+#selection-controls {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    z-index: 1000;
+
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    background-color: white;
+    padding: 12px;
+    border-radius: 8px;
+
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+#selection-controls .btn {
+    width: 100%;
+    text-align: left;
+    
+}
+
+#selection-controls #selection-status {
+    font-size: 0.8rem;
+    margin: 4px 0 0;
+   
+}
+/*Selection Table */
 #selection-table th {
 
     white-space: nowrap;
