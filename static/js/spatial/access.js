@@ -1,7 +1,7 @@
 function createAccessParkPopup(properties, ranges) {
 
     const metrics = {
-        canopyscor: "Canopy score",
+        //canopyscor: "Canopy score",
         veghealth: "Vegetation health",
         canopycove: "Canopy coverage",
         sp_count: "Species count",
@@ -16,9 +16,31 @@ function createAccessParkPopup(properties, ranges) {
     );
 }
 
+function createNeighbourhoodPopup(properties, ranges) {
+
+    const metrics = {
+        //canopyscor: "Canopy score",
+        veghealth: "Vegetation health",
+        canopycove: "Canopy coverage",
+        sp_count: "Species count",
+        mean_conne: "Mean connectivity"
+    };
+
+    return createScorePopup(
+        properties,
+        ranges,
+        metrics,
+        "Unnamed park"
+    );
+}
+
+
 initialiseMap();
 
-loadParks(createAccessParkPopup);
-loadNeighbourhoods();
+
+loadNeighbourhoods(createNeighbourhoodPopup);
 loadBoundary();
+
+
 initialisePostcodes();
+loadParks(createAccessParkPopup);

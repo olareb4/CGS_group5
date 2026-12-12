@@ -143,39 +143,12 @@ async function loadNeighbourhoods(popupFunction = null) {
     }
 }
 
-//do i need this one still??
-/*async function loadMapLayers() {
-
-    await Promise.all([
-        loadParks(),
-        loadNeighbourhoods(),
-        loadBoundary()
-    ]);
-
-    if (parksLayer && neighbourhoodsLayer && boundaryLayer) {
-
-        neighbourhoodsLayer.bringToBack();
-        parksLayer.bringToFront();
-        boundaryLayer.bringToFront();
-
-        L.control.layers(null, {
-            "Parks": parksLayer,
-            "Neighbourhoods": neighbourhoodsLayer,
-            "Edinburgh urban area": boundaryLayer
-        }).addTo(appMap);
-
-    } else {
-        console.error("One or more layers failed to load");
-    }
-}*/
-
-
 async function loadBoundary() {
 
     try {
 
         const response = await fetch(
-            "../../../cgi-bin/get_edi_boundary.py"
+            "../cgi-bin/get_edi_boundary.py"
         );
 
         if (!response.ok) {
