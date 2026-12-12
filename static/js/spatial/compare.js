@@ -1,5 +1,6 @@
 
-
+let currentColumns = {};
+let currentRows = [];
 
 initialiseComparePage();
 loadParks();
@@ -91,6 +92,13 @@ async function queryNeighbourhoods(selection) {
 
     const data = await response.json();
 
+    currentColumns = data.columns;
+
+    currentRows = data.rows;
+
+    document.getElementById("download-selection").disabled =
+        currentRows.length === 0;
+
     console.log("Oracle response:", data);
 
 
@@ -180,6 +188,12 @@ async function initialiseComparePage() {
 
     appMap.on("selection:changed", function () {
 
+        currentColumns = {};
+
+        currentRows = [];
+
+        document.getElementById("download-selection").disabled = true;
+
         highlightFeatures(
             neighbourhoodsLayer,
             "datazone",
@@ -190,6 +204,17 @@ async function initialiseComparePage() {
             "selection-table",
             {},
             []
+        );
+
+    });
+
+    document.getElementById("download-selection")
+    .addEventListener("click", function () {
+
+        downloadCSV(
+            currentColumns,
+            currentRows,
+            "selected_neighbourhoods.csv"
         );
 
     });

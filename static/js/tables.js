@@ -72,3 +72,87 @@ function renderTable(tableId, columns, rows,clickFunction = null) {
 
 }
 }
+
+function downloadCSV(columns, rows, filename = "results.csv") {
+
+    const keys = Object.keys(columns);
+
+    const csvRows = [];
+
+
+    // Add the column headings
+
+    csvRows.push(
+
+        keys.map(key => escapeCSV(columns[key])).join(",")
+
+    );
+
+
+    // Add the data rows
+
+    for (const row of rows) {
+
+        const values = keys.map(function (key) {
+
+            return escapeCSV(row[key]);
+
+        });
+
+        csvRows.push(values.join(","));
+
+    }
+
+
+    // Combine the rows into CSV text
+
+    const csv = csvRows.join("\r\n");
+
+
+    // Create the downloadable file
+
+    const blob = new Blob(
+        ["\uFEFF", csv],
+        { type: "text/csv;charset=utf-8;" }
+    );
+
+    const url = URL.createObjectURL(blob);
+
+
+    // Create a temporary download link
+
+    const link = document.createElement("a");
+
+    link.href = url;
+
+    link.download = filename;
+
+    document.body.appendChild(link);
+
+    link.click();
+
+    link.remove();
+
+    setTimeout(function () {
+        URL.revokeObjectURL(url);
+    }, 1000);
+
+}
+
+
+function escapeCSV(value) {
+
+    let text = String(value ?? "");
+
+    // Prevent spreadsheet formula interpretation
+
+    if (typeof value === "string" &&
+        /^[\s]*[=+\-@]|^[\t\r\n]/.test(text)) {
+
+        text = "'" + text;
+
+    }
+
+    return '"' + text.replace(/"/g, '""') + '"';
+
+}
