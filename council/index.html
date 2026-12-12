@@ -35,59 +35,116 @@
 
   <main id="main">
 
-    <!-- 1. Headline + postcode search (goes to Postcode access) -->
+    <!-- 1. Headline ) -->
     <section class="home-hero">
       <div class="container">
-        <h1>Capital Greenspace Ecological Dashboard</h1>
-        <p class="lead mt-3">This tool was created to aid Edinburgh City Council in reaching its goals supporting the Central Scotland Green Network to address Environmental Deprivation in the city. </p>
-        <p class="lead mt-3"> Through assessing different ecological variables, we can identify areas which require action and funding to address Environmental Deprivation. </p>
+        <h1>Capital Greenspace Ecological Dashboard</h>
         </div>
       </div>
     </section>
 
-    <!-- 2. The four tools -->
-    <section class="py-5">
-      <div class="container">
-        <div class="row g-5">
-          <div class="col-lg-4">
-            <h2 class="h1">How to use this website</h2>
-            <p class="text-muted-strong">Dig deeper into Edinburgh’s greenspaces and their ecological qualities </p>
-          </div>
-          <div class="col-lg-8">
-            <ul class="tool-list">
-               <li>
-                <a class="tool-link" href="analysis.html">
-                  <span class="theme-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>
-                  <span><span class="tool-title">Score analysis</span><span class="tool-desc">Understand the science behind the different scores</span></span>
-                  <span class="theme-go"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></span>
-                </a>
-              </li>
-              <li>
-                <a class="tool-link" href="access.html">
-                  <span class="theme-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
-                  <span><span class="tool-title">Greenspace access</span><span class="tool-desc">Which greenspaces do different neightbourhoods have access to, and do they hit the recommended size and distance thresholds?</span></span>
-                  <span class="theme-go"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></span>
-                </a>
-              </li>
-              <li>
-                <a class="tool-link" href="compare.html">
-                  <span class="theme-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="7" height="16" rx="1.5"/><rect x="14" y="4" width="7" height="16" rx="1.5"/></svg></span>
-                  <span><span class="tool-title">Compare neighbourhoods</span><span class="tool-desc">Put two green spaces side by side and compare their scores.</span></span>
-                  <span class="theme-go"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></span>
-                </a>
-              </li>
-              <li>
-                <a class="tool-link" href="downloads.html">
-                  <span class="theme-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M4 20h16"/></svg></span>
-                  <span><span class="tool-title">Downloads</span><span class="tool-desc">Analysis data from the project database as Excel files.</span></span>
-                  <span class="theme-go"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></span>
-                </a>
-              </li>
-            </ul>
+    <!-- 2. How the scores work, AI used to help with alignment of elements -->
+
+<section class="py-5">
+  <div class="container">
+    <div class="row g-5 align-items-start">
+      
+      <!-- Left Column: Intro -->
+      <div class="col-lg-4">
+        <h2 class="h1 mb-3">Understanding the ecological scores</h2>
+        <p class="text-muted-strong">Dig deeper into Edinburgh's greenspaces and their ecological qualities</p>
+      </div>
+
+      <!-- Right Column: The Four Items -->
+      <div class="col-lg-8">
+        
+        <!-- Item 1 -->
+        <div class="d-flex align-items-start pb-4 mb-4" style="border-bottom: 1px solid #e0e0e0;">
+          <!-- Placeholder to keep text alignment consistent -->
+          <div style="width: 48px; flex-shrink: 0;"></div>
+          
+          <div>
+            <h3 class="h5 mb-1 fw-bold">Species Richness</h3>
+            <p class="text-muted mb-0">We incorporated species richness as a proxy for park biodiversity. 
+              Species richness is among the most common metrics for assessing biodiversity in urban ecosystems, 
+              as the number of ecological connections, niches, and interactions increases with the number of species 
+              (Beninde, Veith, & Hochkirch, 2015). We used bird, insect, and tree species due to the ease of observation 
+              and the availability of observation data on these taxa. For bird and insect species, we conducted a bulk 
+              download from the Global Biodiversity Information Facility (GBIF), an open access, standardized database that 
+              contains observation data from citizen science sites such as eBird and INaturalist as well as data from 
+              published studies (https://www.gbif.org/what-is-gbif). Tree data was sourced from an Edinburgh City Council 
+              dataset (https://data.edinburghcouncilmaps.info/datasets). For animals we used data from 2021 through 2025 and 
+              for trees 2024. When conducting species richness estimates, it is best to use large quantities of data to 
+              account for observer bias, but due to the nonmotile and long-lived nature of trees, one high-quality count of 
+              the city’s trees was sufficient, and the years for animal data were chosen to bound this period (Li et al 2019).
+               As also recommended by Li et al, we set a floor of 5 observations for species count to exclude accidental, 
+               vagrant, and low-occurrence ornamental species. </p>
           </div>
         </div>
+
+        <!-- Item 2 -->
+        <div class="d-flex align-items-start pb-4 mb-4" style="border-bottom: 1px solid #e0e0e0;">
+          <!-- Placeholder to keep text alignment consistent -->
+          <div style="width: 48px; flex-shrink: 0;"></div>
+
+          <div>
+            <h3 class="h5 mb-1 fw-bold">NDVI</h3>
+            <p class="text-muted mb-0">Which greenspaces have the best NDVI scores?</p>
+          </div>
+        </div>
+
+        <!-- Item 3 -->
+        <div class="d-flex align-items-start pb-4 mb-4" style="border-bottom: 1px solid #e0e0e0;">
+          <!-- Placeholder to keep text alignment consistent -->
+          <div style="width: 48px; flex-shrink: 0;"></div>
+
+          <div>
+            <h3 class="h5 mb-1 fw-bold">Canopy Cover</h3>
+            <p class="text-muted mb-0">Put two green spaces side by side and compare their scores.</p>
+          </div>
+        </div>
+
+        <!-- Item 4 (No bottom border) -->
+       <div class="d-flex align-items-start pb-4 mb-4" style="border-bottom: 1px solid #e0e0e0;">
+          <!-- Placeholder to keep text alignment consistent -->
+          <div style="width: 48px; flex-shrink: 0;"></div>
+
+          <div>
+            <h3 class="h5 mb-1 fw-bold">Extent</h3>
+            <p class="text-muted mb-0">Greenspace extent or patch area is an essential component of biodiversity. 
+              Larger parks offer more space for habitats and animal territories, allowing for more complex food 
+              chains and ecological interactions (Beninde, Veith, & Hochkirch, 2015).  We used Ordnance Survey data 
+              to ascertain the area of each included greenspace. </p>
+          </div>
+        </div>
+
+        <!-- Item 5 -->
+        <div class="d-flex align-items-start pb-4 mb-4" style="border-bottom: 1px solid #e0e0e0;">
+          <!-- Placeholder to keep text alignment consistent -->
+          <div style="width: 48px; flex-shrink: 0;"></div>
+
+          <div>
+            <h3 class="h5 mb-1 fw-bold">Connectivity</h3>
+            <p class="text-muted mb-0">We accessed Connectivity using Circuitscape. To run circuitscape, we needed 
+              resistance map and core habitat nodes.  A buffer of ≥ 20% of the study area width was used while doing the 
+              whole analysis (Koen et al., 2014). A land cover map was created using following methodology similar to 
+              (Grafius et al., 2017) where NDVI and CHM were used to differentiate vegetated and non-vegetated surfaces 
+              and find the height of the vegetation respectively. Topography data from Ordnance Survey was used to extract 
+              buildings, roadways and water bodies. A final landcover map having seven different categories was created to 
+              which resistance values were assigned based on the justification provided by (Grafius et al., 2017). Focal 
+              nodes were selected based on the selection criteria such as patch size, location, structure and contiguity on 
+              local biodiversity sites provided by the City of Edinburgh Council Mapping. To remove the high current produced
+               near the nodes, the resistance value of the selected nodes was assigned zero.  Circuit map was produced using 
+               the ASCII version of the prepared resistance and focal nodes. The final value of connectivity scores was given
+               based on the mean of pixels within the extent of greenspace vector. </p>
+          </div>
+        </div>
+
       </div>
-    </section>
+    </div>
+  </div>
+</section>
+
 
     <!-- 3. Link across to the community view -->
     <section class="pb-5">
@@ -110,8 +167,6 @@
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="../static/js/config.js"></script>
   <script src="../static/js/layout.js"></script>
-  <!-- NOT SURE WE NEED THESE <script src="../static/js/spatial/postcodes.js"></script>
-  <script src="../static/js/spatial/index.js"></script>
-  <script src="../static/js/spatial/basemap.js"></script>-->
+  <script src="../static/js/map.js"></script>
 </body>
 </html>
