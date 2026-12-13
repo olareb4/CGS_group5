@@ -60,6 +60,8 @@ function showCurrentArea(postcode) {
     try { sessionStorage.removeItem("lastPostcode"); } catch (err) {}
     if (areaLayer) { appMap.removeLayer(areaLayer); areaLayer = null; }
     if (typeof window.onPostcodeCleared === "function") { window.onPostcodeCleared(); }
+    
+    clearAccessibility();
     appMap.fitBounds(EDINBURGH_BOUNDS);
     note.remove();
   });

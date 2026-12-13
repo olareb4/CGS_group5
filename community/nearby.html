@@ -54,29 +54,100 @@
           <div class="js-search-message small mt-2" role="status"></div>
         </div>
 
-        <!-- Walking time (network analysis goes here later) -->
-        <div class="panel-section">
+        <!-- Walking time -->
+      <div class="panel-section">
+
           <h2 id="walkTitle">Walking time</h2>
-          <div class="walk-toggle" role="radiogroup" aria-labelledby="walkTitle">
-            <input type="radio" class="btn-check" name="walkTime" id="walk5" value="5" />
-            <label class="btn" for="walk5">5 min</label>
-            <input type="radio" class="btn-check" name="walkTime" id="walk10" value="10" checked />
-            <label class="btn" for="walk10">10 min</label>
-            <input type="radio" class="btn-check" name="walkTime" id="walk20" value="20" />
-            <label class="btn" for="walk20">20 min</label>
+
+          <h3>
+              <span id="walking-time-value">15</span> minutes
+          </h3>
+
+          <input type="range"
+                id="walking-time"
+                class="form-range"
+                aria-labelledby="walkTitle"
+                min="5"
+                max="30"
+                step="5"
+                value="15">
+
+          <div class="d-flex justify-content-between">
+
+              <span>5</span>
+              <span>10</span>
+              <span>15</span>
+              <span>20</span>
+              <span>25</span>
+              <span>30</span>
+
           </div>
-          <p id="walkStatus" class="placeholder-box small mt-3 mb-0">Your walking area will appear on the map once the network analysis is added.</p>
-        </div>
+
+          <button type="button"
+                  id="clear-access"
+                  class="btn btn-outline-secondary mt-3">
+
+              Clear selection
+
+          </button>
+
+          <p id="access-status"
+            class="small mt-3 mb-0"
+            aria-live="polite">
+
+              Enter your postcode to find nearby greenspaces.
+
+          </p>
+
+      </div>
 
         <!-- Park scores (park data goes here later) -->
+        <!-- Ecological scores -->
         <div class="panel-section">
-          <h2>Parks nearby</h2>
-          <div id="parkScores">
-            <p class="placeholder-box small mb-0">The parks within your walking time, and their green scores, will be listed here once the park data is added.</p>
-          </div>
-          <p class="small mt-2 mb-0"><a href="scores.html">How the green scores work</a></p>
+
+            <div id="access-averages" hidden></div>
+
+            <p class="small mt-2 mb-0">
+
+                <a href="scores.html">
+                    How the green scores work
+                </a>
+
+            </p>
+
         </div>
       </aside>
+      <div class="container pb-5">
+
+          <div class="d-flex justify-content-between
+                      align-items-center mt-4 mb-3">
+
+              <h3>Nearby greenspaces</h3>
+
+              <!--<button type="button"
+                      id="download-access"
+                      class="btn btn-outline-primary"
+                      disabled>
+
+                  Download CSV
+
+              </button>-->
+
+          </div>
+
+          <div class="table-responsive">
+
+              <table id="access-table"
+                    class="table table-striped table-hover">
+
+                  <thead></thead>
+                  <tbody></tbody>
+
+              </table>
+
+          </div>
+
+      </div>
     </div>
   </main>
 
@@ -93,6 +164,10 @@
 <script defer src="../static/js/spatial/basemap.js"></script>
 <script defer src="../static/js/spatial/postcodes.js"></script>
 <script defer src="../static/js/spatial/popups.js"></script>
+<script defer src="../static/js/tables.js"></script>
+
+<script defer src="../static/js/statistics.js"></script>
+
 <script defer src="../static/js/spatial/layers.js"></script>
 
 <script defer src="../static/js/spatial/nearby.js"></script>

@@ -316,9 +316,10 @@ function showAccessibilityAverages() {
     panel.innerHTML = "";
     panel.hidden = false;
 
-    const averages = calculateMeans(
-        filteredParks,
-        Object.keys(ACCESS_METRICS)
+    const averages = calculateWeightedMeans(
+    filteredParks,
+    Object.keys(ACCESS_METRICS),
+    walkingTime
     );
 
     const heading = document.createElement("h3");
