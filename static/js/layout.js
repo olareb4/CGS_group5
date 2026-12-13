@@ -1,4 +1,10 @@
-// shared header, footer, postcode popup
+// ===== Shared header, footer and postcode pop-up =====
+// Each page's <body> says which part of the site it is in, e.g.
+//   <body data-site="community" data-page="nearby" data-root="../">
+// and has <div id="site-header"></div> and <div id="site-footer"></div>.
+// This script fills those in, so the navbar lives in one place.
+//
+// Each link is ["key", "Label", "file.html"]. The key matches data-page on the page.
 
 const SITES = {
   community: {
@@ -15,21 +21,22 @@ const SITES = {
     label: "Council",
     links: [
       ["home", "Overview", "index.html"],
-      ["access", "Postcode access", "access.html"],
-      ["analysis", "Score analysis", "analysis.html"],
+      ["access", "Neighbourhood access", "access.html"],
       ["compare", "Compare neighbourhoods", "compare.html"],
-      ["downloads", "Downloads", "downloads.html"]
+      ["analysis", "Analysis &amp; Statistics", "analysis.html"]
     ],
     postcodeSearch: false
   }
 };
 
-// accessibility switches
+// ===== Accessibility switches (dyslexia font, high contrast) =====
+// Each switch adds a class to <html> and remembers the choice in the browser.
 const ACCESS_TOGGLES = [
   { id: "fontToggle", label: "Dyslexia-friendly font", className: "dyslexic-font", storageKey: "dyslexicFont" },
   { id: "contrastToggle", label: "High contrast", className: "high-contrast", storageKey: "highContrast" }
 ];
 
+// Apply a saved choice and return true/false
 function applySavedToggle(t) {
   let on = false;
   try { on = localStorage.getItem(t.storageKey) === "on"; } catch (err) {}
@@ -37,11 +44,13 @@ function applySavedToggle(t) {
   return on;
 }
 
+// Build the button HTML for one switch
 function toggleButton(t) {
   const on = applySavedToggle(t);
   return '<button type="button" class="btn btn-sm font-toggle" id="' + t.id + '" aria-pressed="' + on + '">' + t.label + "</button>";
 }
 
+// Make one switch clickable
 function wireToggle(t) {
   document.getElementById(t.id).addEventListener("click", function () {
     const on = !document.documentElement.classList.contains(t.className);
@@ -59,6 +68,7 @@ function wireToggle(t) {
   const root = body.dataset.root || "";
   if (!site) { return; }
 
+  // ----- Header -----
   function navLink(l) {
     const active = l[0] === page;
     return '<li class="nav-item"><a class="nav-link' + (active ? " active" : "") + '" href="' + l[2] + '"' +
@@ -100,8 +110,10 @@ function wireToggle(t) {
       "</nav>" +
     "</header>";
 
+  // Make the accessibility switches clickable
   ACCESS_TOGGLES.forEach(wireToggle);
 
+  // ----- Footer: sitemap of the whole website -----
   function footerColumn(key) {
     const items = SITES[key].links.map(function (l) {
       return '<li><a href="' + root + key + "/" + l[2] + '">' + l[1] + "</a></li>";
@@ -127,6 +139,7 @@ function wireToggle(t) {
       "</div>" +
     "</footer>";
 
+  // ----- Postcode pop-up (community pages only) -----
   if (site.postcodeSearch) {
     const modal = document.createElement("div");
     modal.innerHTML =

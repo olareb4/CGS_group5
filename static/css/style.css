@@ -549,7 +549,7 @@ html.high-contrast :focus-visible {
   outline-offset: 2px;
 }
 
-/*Selection mode*/
+
 .leaflet-container.selection-mode,
 .leaflet-container.selection-mode .leaflet-interactive {
 
@@ -558,7 +558,7 @@ html.high-contrast :focus-visible {
     user-select: none;
 
 }
-/*Selection toolbar*/
+
 
 #selection-controls {
     position: absolute;
@@ -588,7 +588,7 @@ html.high-contrast :focus-visible {
     margin: 4px 0 0;
    
 }
-/*Selection Table */
+
 #selection-table th {
 
     white-space: nowrap;
@@ -602,8 +602,6 @@ html.high-contrast :focus-visible {
 
 }
 
-/* Clickable table rows */
-
 .clickable-row {
     cursor: pointer;
     transition: background-color 0.15s ease;
@@ -616,3 +614,56 @@ html.high-contrast :focus-visible {
 
 
 html.high-contrast .modal-backdrop.show { opacity: 0.8; }
+
+/* adapting the dyslexia font to be smaller on the smaller screens */
+html.dyslexic-font h1,
+html.dyslexic-font h2,
+html.dyslexic-font h3,
+html.dyslexic-font p,
+html.dyslexic-font li,
+html.dyslexic-font a,
+html.dyslexic-font label,
+html.dyslexic-font .btn {
+  overflow-wrap: break-word;
+}
+
+@media (max-width: 767.98px) {
+  
+  html.dyslexic-font { font-size: 90%; }
+  html.dyslexic-font body {
+    line-height: 1.7;
+    letter-spacing: 0.02em;
+    word-spacing: 0.08em;
+  }
+
+ 
+  html.dyslexic-font .font-toggle,
+  html.dyslexic-font .brand-name { white-space: normal; }
+
+  
+  html.dyslexic-font .form-control { font-size: 16px; }
+}
+
+html.dyslexic-font .site-header,
+html.dyslexic-font .site-header * {
+  letter-spacing: 0 !important;
+  word-spacing: normal !important;
+}
+
+
+html.dyslexic-font .site-header .nav-link,
+html.dyslexic-font .site-header .font-toggle,
+html.dyslexic-font .site-header .view-switch a,
+html.dyslexic-font .site-header .brand-site {
+  font-size: 0.85rem;
+}
+html.dyslexic-font .site-header .brand-name { font-size: 1.05rem; }
+
+@media (min-width: 1200px) {
+  html.dyslexic-font .site-header .nav-link,
+  html.dyslexic-font .site-header .font-toggle,
+  html.dyslexic-font .site-header .view-switch a,
+  html.dyslexic-font .site-header .brand-name {
+    white-space: nowrap;
+  }
+}
