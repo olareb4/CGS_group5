@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Neighbourhood access | Capital Greenspace</title>
+  <title>Compare neighbourhoods spaces | Capital Greenspace</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,500..800&display=swap" rel="stylesheet" />
@@ -15,46 +15,181 @@
     .placeholder-box { background: var(--haar); border: 1px dashed #b9c3bf; border-radius: var(--radius-sm); padding: 0.9rem 1rem; color: var(--muted); }
   </style>
 </head>
-<body data-site="council" data-page="access" data-root="../">
+<body data-site="council" data-page="compare" data-root="../">
   <div id="site-header"></div>
 
   <main id="main">
-    <div class="map-layout">
-      <div id="map" role="region" aria-label="Map of 5-minute walking access"></div>
-      <aside class="map-panel" aria-labelledby="pageTitle">
-        <h1 id="pageTitle">Neighbourhood access</h1>
-        <p class="intro">Green spaces within a 5-minute walk of each postcode.</p>
-        <div class="panel-section">
-          <h2>Postcode</h2>
-          <form class="search-inline js-postcode-search" role="search">
-            <label for="panelPostcode" class="visually-hidden">Postcode</label>
-            <input type="text" id="panelPostcode" class="form-control" placeholder="e.g. EH8 8AS" autocomplete="postal-code" required />
-            <button type="submit" class="btn btn-primary">Search</button>
-          </form>
-          <div class="js-search-message small mt-2" role="status"></div>
+
+    <div class="container pb-5">
+
+        <div class="page-head">
+
+            <h1>Neighbourhood greenspace accessibility</h1>
+
+            <p class="measure">
+                Select a neighbourhood and walking time
+                to explore accessible greenspaces and
+                their ecological quality.
+            </p>
+
         </div>
-        <div class="panel-section">
-          <h2>Green spaces within 5 minutes</h2>
-          <div id="accessResults">
-            <p class="placeholder-box small mb-0">The 5-minute walking area and its green spaces will appear here once the network analysis is added.</p>
-          </div>
+
+        <div class="map-layout">
+
+            <div id="map"
+                 role="region"
+                 aria-label="Greenspace accessibility map">
+            </div>
+
+            <!-- Floating toolbar -->
+
+            <div id="access-controls">
+
+                <label for="walking-time">
+                    Walking time
+                </label>
+
+                <h3>
+                    <span id="walking-time-value">15</span>
+                    minutes
+                </h3>
+
+                <input type="range"
+                       id="walking-time"
+                       class="form-range"
+                       min="5"
+                       max="30"
+                       step="5"
+                       value="15">
+
+                <div class="d-flex justify-content-between">
+                    <span>5</span>
+                    <span>10</span>
+                    <span>15</span>
+                    <span>20</span>
+                    <span>25</span>
+                    <span>30</span>
+                </div>
+
+                <label for="neighbourhood-select">
+                    Neighbourhood
+                </label>
+
+                <select id="neighbourhood-select"
+                        class="form-select">
+
+                    <option value="">
+                        Choose a neighbourhood
+                    </option>
+
+                </select>
+
+                <button id="show-averages"
+                        class="btn btn-outline-primary"
+                        disabled>
+                    Show average scores
+                </button>
+
+                <button id="clear-access"
+                        class="btn btn-outline-secondary">
+                    Clear selection
+                </button>
+
+                <p id="access-status" aria-live="polite">
+                    Select a neighbourhood.
+                </p>
+
+            </div>
+
         </div>
-      </aside>
+
+        <!-- Results table -->
+
+        <div class="d-flex justify-content-between
+                    align-items-center mt-4 mb-3">
+
+            <h3>Accessible greenspaces</h3>
+
+            <button id="download-access"
+                    class="btn btn-outline-primary"
+                    disabled>
+                Download CSV
+            </button>
+
+        </div>
+
+        <div class="table-responsive">
+
+            <table id="access-table"
+                   class="table table-striped table-hover">
+
+                <thead></thead>
+                <tbody></tbody>
+
+            </table>
+
+        </div>
+
     </div>
-  </main>
+
+</main>
+
+  <!-- Adding selection Table -->
+
+  <div class="d-flex justify-content-between align-items-center mb-3">
+
+    <h3>Selected neighbourhoods</h3>
+
+    <button id="download-selection"
+            class="btn btn-outline-primary"
+            disabled>
+
+        Download CSV
+
+    </button>
+
+</div>
+
+<div class="table-responsive">
+
+    <table id="selection-table"
+           class="table table-striped table-hover">
+
+        <thead></thead>
+        <tbody></tbody>
+
+    </table>
+
+</div>
+
+  
+  <p id="selection-status" aria-live="polite">
+    No areas selected.
+</p>
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+
+    
+
+</div>
 
   <div id="site-footer"></div>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@turf/turf@7.2.0/turf.min.js"></script>
   <script src="../static/js/config.js"></script>
   <script src="../static/js/layout.js"></script>
-  
   <script defer src="../static/js/spatial/basemap.js"></script>
-<script defer src="../static/js/spatial/popups.js"></script>
-<script defer src="../static/js/spatial/layers.js"></script>
-<script defer src="../static/js/spatial/postcodes.js"></script>
 
-<script defer src="../static/js/spatial/access.js"></script>
+  <script defer src="../static/js/spatial/popups.js"></script>
+<script defer src="../static/js/spatial/layers.js"></script>
+<script defer src="../static/js/tables.js"></script>
+<script defer src="../static/js/statistics.js"></script>
+
+<script defer src="../static/js/spatial/accessibility.js"></script>
+
+
+
 </body>
 </html>

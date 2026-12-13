@@ -2,6 +2,8 @@ let parksLayer = null;
 let neighbourhoodsLayer = null;
 let boundaryLayer = null;
 
+let parkScoreRanges = {};
+
 
 
 //here we add the Parks Layer
@@ -18,7 +20,7 @@ async function loadParks(popupFunction = null) {
 
         const data = await response.json();
 
-        
+        parkScoreRanges = data.score_ranges;
 		
 		/*updated to include score bar*/
         parksLayer = L.geoJSON(data, {
@@ -79,7 +81,10 @@ async function loadParks(popupFunction = null) {
 
 
 
-async function loadNeighbourhoods(popupFunction = null) {
+async function loadNeighbourhoods(
+    popupFunction = null,
+    clickFunction = null
+) {
 
     try {
 
@@ -104,6 +109,16 @@ async function loadNeighbourhoods(popupFunction = null) {
             },
 
             onEachFeature: function (feature, layer) {
+
+                if (clickFunction) {
+
+                    layer.on("click", function () {
+
+                        clickFunction(feature, layer);
+
+                    });
+
+                }
 
                 if (popupFunction) {
 
