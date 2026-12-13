@@ -98,11 +98,7 @@ window.onPostcodeFound = async function (pc) {
             selectedNeighbourhood
         );
 
-        highlightFeatures(
-            neighbourhoodsLayer,
-            "datazone",
-            [selectedNeighbourhood]
-        );
+        
 
         await getAccessibleParks(selectedNeighbourhood);
 
@@ -314,11 +310,7 @@ function clearAccessibility() {
     filteredParks = [];
     accessColumns = {};
 
-    highlightFeatures(
-        neighbourhoodsLayer,
-        "datazone",
-        []
-    );
+
 
     parksLayer.eachLayer(function (layer) {
 
@@ -351,7 +343,7 @@ async function initialiseAccessPage() {
 
     await loadParks(createAccessParkPopup);
 
-    await loadNeighbourhoods();
+    
 
     loadBoundary();
 
