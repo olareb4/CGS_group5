@@ -614,55 +614,51 @@ html.high-contrast :focus-visible {
     --bs-table-bg-state: #fef3c7;
 }
 
-/*Accessibility html*/
-
 /* Accessibility toolbar */
 
-#access-controls {
+#access-toolbar {
     position: absolute;
     top: 15px;
     left: 15px;
     z-index: 1000;
 
+    width: 260px;
+    max-width: calc(100% - 65px);
+    max-height: calc(100% - 30px);
+
     display: flex;
     flex-direction: column;
     gap: 10px;
 
-    width: 260px;
-    max-width: calc(100% - 65px);
+    overflow-y: auto;
+}
 
-    background-color: white;
+#access-controls,
+#access-averages {
+    background: white;
     padding: 15px;
     border-radius: 8px;
-
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
 }
 
-#access-controls h3 {
-    margin: 0;
+#access-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
 }
 
-#access-controls label {
-    font-weight: bold;
+#access-averages h3 {
+    font-size: 16px;
+    margin-bottom: 8px;
 }
 
-#access-controls .form-range {
-    margin: 0;
+#access-averages p {
+    font-size: 13px;
+    margin-bottom: 10px;
 }
 
-#access-controls #access-status {
-    font-size: 0.85rem;
-    margin: 4px 0 0;
+#access-averages[hidden] {
+    display: none;
 }
-
-#access-controls .btn {
-    width: 100%;
-}
-
-#access-table .active-row > td {
-    background-color: #fef3c7;
-    --bs-table-bg-state: #fef3c7;
-}
-
 
 html.high-contrast .modal-backdrop.show { opacity: 0.8; }

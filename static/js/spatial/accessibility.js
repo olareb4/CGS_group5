@@ -96,8 +96,7 @@ async function selectNeighbourhood(datazone) {
     filteredParks = [];
     accessColumns = {};
 
-    closeAccessPopup();
-
+   
     renderTable("access-table", {}, []);
 
     highlightAccessibleParks([]);
@@ -105,11 +104,6 @@ async function selectNeighbourhood(datazone) {
     document.getElementById(
         "download-access"
     ).disabled = true;
-
-    document.getElementById(
-        "show-averages"
-    ).disabled = true;
-
 
     // Highlight selected neighbourhood
 
@@ -262,18 +256,7 @@ function updateAccessibility() {
         "download-access"
     ).disabled = filteredParks.length === 0;
 
-
-    // Update popup button
-
-    document.getElementById(
-        "show-averages"
-    ).disabled = false;
-
-
-    // Display average ecological scores
-
-    showAccessibilityPopup();
-
+    showAccessibilityAverages();
 }
 
 function highlightAccessibleParks(selectedIds) {
@@ -324,71 +307,32 @@ function highlightAccessibleParks(selectedIds) {
 
 }
 
-function showAccessibilityPopup() {
+function showAccessibilityAverages() {
 
-    if (!selectedNeighbourhood) {
+    if (!selectedNeighbourhood) return;
 
-        return;
+    const panel = document.getElementById("access-averages");
 
-    }
-
-    let selectedLayer = null;
-
-    neighbourhoodsLayer.eachLayer(function (layer) {
-
-        if (
-            layer.feature.properties.datazone ===
-            selectedNeighbourhood
-        ) {
-
-            selectedLayer = layer;
-
-        }
-
-    });
-
-    if (!selectedLayer) {
-
-        return;
-
-    }
-
-
-    // Calculate average ecological scores
+    panel.innerHTML = "";
+    panel.hidden = false;
 
     const averages = calculateMeans(
-
         filteredParks,
-
         Object.keys(ACCESS_METRICS)
-
     );
 
-
-    // Create popup content
-
-    const content = document.createElement("div");
-
-    content.className = "park-popup";
-
     const heading = document.createElement("h3");
+    heading.textContent = "Average ecological scores";
+    panel.appendChild(heading);
 
-    heading.textContent =
-        selectedLayer.feature.properties.name;
-
-    content.appendChild(heading);
-
+    const dropdown = document.getElementById("neighbourhood-select");
 
     const subtitle = document.createElement("p");
 
     subtitle.textContent =
-        filteredParks.length +
-        " greenspaces within " +
-        walkingTime +
-        " minutes";
+        dropdown.options[dropdown.selectedIndex].text;
 
-    content.appendChild(subtitle);
-
+    panel.appendChild(subtitle);
 
     if (filteredParks.length === 0) {
 
@@ -397,84 +341,53 @@ function showAccessibilityPopup() {
         message.textContent =
             "No accessible greenspaces at this walking time.";
 
-        content.appendChild(message);
+        panel.appendChild(message);
 
-    } else {
+        return;
 
-        for (const key in ACCESS_METRICS) {
+    }
 
-            const value = averages[key];
+    for (const key in ACCESS_METRICS) {
 
-            const min = parkScoreRanges?.[key]?.min;
+        const value = averages[key];
 
-            const max = parkScoreRanges?.[key]?.max;
+        const min = parkScoreRanges?.[key]?.min;
+        const max = parkScoreRanges?.[key]?.max;
 
-            if (value === null) {
+        if (value === null) {
 
-                const missing = document.createElement("p");
+            const missing = document.createElement("p");
 
-                missing.textContent =
-                    ACCESS_METRICS[key] + ": No data";
+            missing.textContent =
+                ACCESS_METRICS[key] + ": No data";
 
-                content.appendChild(missing);
+            panel.appendChild(missing);
 
-            } else {
+        } else {
 
-                const scoreContainer =
-                    document.createElement("div");
+            const scoreContainer = document.createElement("div");
 
-                scoreContainer.innerHTML = createScoreBar(
+            scoreContainer.innerHTML = createScoreBar(
+                ACCESS_METRICS[key],
+                value,
+                min,
+                max
+            );
 
-                    ACCESS_METRICS[key],
-
-                    value,
-
-                    min,
-
-                    max
-
-                );
-
-                content.appendChild(scoreContainer);
-
-            }
+            panel.appendChild(scoreContainer);
 
         }
 
     }
 
-
-    // Create or update Leaflet popup
-
-    if (!accessPopup) {
-
-        accessPopup = L.popup({
-
-            minWidth: 260,
-            maxWidth: 340,
-            autoPan: false,
-            className: "park-score-popup"
-
-        });
-
-    }
-
-    accessPopup
-        .setLatLng(selectedLayer.getBounds().getCenter())
-        .setContent(content)
-        .openOn(appMap);
-
 }
 
-function closeAccessPopup() {
+function hideAccessibilityAverages() {
 
-    if (accessPopup) {
+    const panel = document.getElementById("access-averages");
 
-        appMap.closePopup(accessPopup);
-
-        accessPopup = null;
-
-    }
+    panel.innerHTML = "";
+    panel.hidden = true;
 
 }
 
@@ -506,16 +419,10 @@ function clearAccessibility() {
 
     });
 
-    closeAccessPopup();
-
     renderTable("access-table", {}, []);
 
     document.getElementById(
         "download-access"
-    ).disabled = true;
-
-    document.getElementById(
-        "show-averages"
     ).disabled = true;
 
     document.getElementById(
@@ -610,12 +517,6 @@ async function initialiseAccessibilityPage() {
         "clear-access"
     ).addEventListener("click", clearAccessibility);
 
-
-    // Reopen ecological score popup
-
-    document.getElementById(
-        "show-averages"
-    ).addEventListener("click", showAccessibilityPopup);
 
 }
 initialiseAccessibilityPage().catch(console.error);
