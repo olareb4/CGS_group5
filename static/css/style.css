@@ -612,6 +612,52 @@ html.high-contrast :focus-visible {
     --bs-table-bg-state: #fef3c7;
 }
 
+/* Accessibility toolbar */
+
+#access-toolbar {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    z-index: 1000;
+
+    width: 260px;
+    max-width: calc(100% - 65px);
+    max-height: calc(100% - 30px);
+
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+    overflow-y: auto;
+}
+
+#access-controls,
+#access-averages {
+    background: white;
+    padding: 15px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+#access-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+#access-averages h3 {
+    font-size: 16px;
+    margin-bottom: 8px;
+}
+
+#access-averages p {
+    font-size: 13px;
+    margin-bottom: 10px;
+}
+
+#access-averages[hidden] {
+    display: none;
+}
 
 html.high-contrast .modal-backdrop.show { opacity: 0.8; }
 

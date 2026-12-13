@@ -1,0 +1,129 @@
+#!/usr/bin/env python3
+
+import json
+import os
+import sys
+
+from db import table, connect
+
+MATRIX_TABLE_NAME = "FB_20261210_UGS_NEIGHB_DIST_MATRIX"
+PARK_TABLE_NAME = "FB_20261210_UGS_SCORES"
+
+COLUMNS = {
+    "ugs_id": "Greenspace ID",
+    "name": "Greenspace",
+    "walking_minutes": "Walking time (min)",
+    "area_m2": "Area (m²)",
+    "canopyscor": "Canopy score",
+    "veghealth": "Vegetation health",
+    "canopycove": "Canopy coverage",
+    "sp_count": "Species count",
+    "mean_conne": "Mean connectivity"
+}
+
+
+# Receive selected neighbourhood
+
+def read_selection():
+
+    content_length = int(
+        os.environ.get("CONTENT_LENGTH", 0)
+    )
+
+    print(content_length, file=sys.stderr)
+
+    if content_length <= 0 or content_length > 10000:
+        raise ValueError("Invalid request size")
+
+    request_body = sys.stdin.buffer.read(content_length)
+
+    selection = json.loads(request_body)
+
+    datazone = selection.get("datazone")
+
+
+    return datazone
+
+
+# Query accessible greenspaces
+
+def query_accessible_parks(cursor, datazone):
+
+    sql = f"""
+        SELECT
+            p."ugs_id",
+            p."name",
+            m.walking_minutes,
+            p."area_m2",
+            p."canopyscor",
+            p."veghealth",
+            p."canopycove",
+            p."sp_count",
+            p."mean_conne"
+
+        FROM (
+            SELECT
+                "greenspace_id",
+                MIN(TO_NUMBER("time_m")) AS walking_minutes
+
+            FROM {table(MATRIX_TABLE_NAME)}
+
+            WHERE "neighbourhood_id" = :datazone --this :datazone is pulled from selection
+
+            GROUP BY "greenspace_id"
+        ) m
+
+        JOIN {table(PARK_TABLE_NAME)} p
+            ON m."greenspace_id" = p."ugs_id"
+
+        WHERE m.walking_minutes <= 30
+
+        ORDER BY m.walking_minutes
+    """
+
+    cursor.execute(sql, datazone=datazone)
+
+    rows = []
+
+    for row in cursor:
+
+        rows.append({
+            "ugs_id": row[0],
+            "name": row[1],
+            "walking_minutes": row[2],
+            "area_m2": row[3],
+            "canopyscor": row[4],
+            "veghealth": row[5],
+            "canopycove": row[6],
+            "sp_count": row[7],
+            "mean_conne": row[8]
+        })
+
+    return rows
+
+
+# Return JSON
+
+def send_response(data, status="200 OK"):
+
+    body = json.dumps(data)
+
+    print("Status: " + status)
+    print("Content-Type: application/json")
+    print()
+    print(body)
+
+
+# Execute script
+
+with connect() as conn:
+    with conn.cursor() as cursor:
+
+        datazone = read_selection() #'S01008581' # Example datazone for testing
+
+        rows = query_accessible_parks(cursor, datazone)
+
+        send_response({
+            "columns": COLUMNS,
+            "rows": rows
+        })
