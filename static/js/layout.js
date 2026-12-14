@@ -11,8 +11,8 @@ const SITES = {
     label: "Community",
     links: [
       ["home", "Home", "index.html"],
-      ["nearby", "Parks near me", "nearby.html"],
-      ["scores", "How the scores work", "scores.html"]
+      ["nearby", "Greenspaces Near Me", "nearby.html"],
+      ["scores", "How the Scores Work", "scores.html"]
     ],
     postcodeSearch: true,
     searchPage: "nearby.html"
@@ -21,8 +21,8 @@ const SITES = {
     label: "Council",
     links: [
       ["home", "Overview", "index.html"],
-      ["access", "Neighbourhood access", "access.html"],
-      ["compare", "Compare neighbourhoods", "compare.html"],
+      ["access", "Neighbourhood Access", "access.html"],
+      ["compare", "Compare Neighbourhoods", "compare.html"],
       ["analysis", "Analysis &amp; Statistics", "analysis.html"]
     ],
     postcodeSearch: false
