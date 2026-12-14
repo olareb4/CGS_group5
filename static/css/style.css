@@ -735,12 +735,14 @@ html.dyslexic-font .site-header .brand-name { font-size: 1.05rem; }
 
 
 
+
+
+/* Analysis page */
+
 body[data-page="analysis"] main {
   padding-left: clamp(1rem, 4vw, 3rem);
   padding-right: clamp(1rem, 4vw, 3rem);
 }
-
-/* Analysis page */
 
 .analysis-intro {
   max-width: 75ch;
@@ -778,6 +780,9 @@ body[data-page="analysis"] main {
   margin-bottom: 1.5rem;
 }
 
+
+
+
 /* Indicator cards */
 
 .indicator-grid,
@@ -802,6 +807,11 @@ body[data-page="analysis"] main {
   flex-direction: column;
 }
 
+
+.indicator-card-wide {
+  grid-column: 1 / -1;
+}
+
 .indicator-number,
 .process-number {
   color: var(--primary);
@@ -809,28 +819,14 @@ body[data-page="analysis"] main {
   font-size: 1.3rem;
 }
 
-/* Ecological indicator cards */
-
-.indicator-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1rem;
+.indicator-number,
+.process-number-wide {
+   grid-column: 1 / -1;
 }
 
-/* Fifth card spans both columns */
-.indicator-card-wide {
-  grid-column: 1 / -1;
-}
 
-/* Keep methodology link directly below the description */
-.method-details {
-  margin-top: 1rem;
-  padding-top: 0.8rem;
-  border-top: 1px solid var(--line);
-}
 
 /* Expandable methodology */
-
 .method-details {
   border-top: 1px solid var(--line);
   padding-top: 0.8rem;
@@ -858,8 +854,9 @@ body[data-page="analysis"] main {
   margin-top: 1rem;
 }
 
-/* Network analysis */
 
+
+/* Network analysis */
 .method-callout {
   background: var(--primary-tint);
   border-left: 4px solid var(--primary);
