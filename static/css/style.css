@@ -659,6 +659,22 @@ html.high-contrast :focus-visible {
     display: none;
 }
 
+/*Community - table*/
+#access-table {
+    width: 100%;
+    vertical-align: middle;
+}
+
+#access-table th,
+#access-table td {
+    white-space: nowrap;
+    padding: 12px;
+}
+
+.table-responsive {
+    overflow-x: auto;
+}
+
 html.high-contrast .modal-backdrop.show { opacity: 0.8; }
 
 /* adapting the dyslexia font to be smaller on the smaller screens */

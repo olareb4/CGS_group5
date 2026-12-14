@@ -4,14 +4,10 @@ let accessibleParks = [];
 let filteredParks = [];
 let accessColumns = {};
 
-let walkingTime = 15;
+let walkingTime = 15; //this is our default
 
-const ACCESS_METRICS = {
-    veghealth: "Vegetation health",
-    canopycove: "Canopy coverage",
-    sp_count: "Species count",
-    mean_conne: "Mean connectivity"
-};
+let selectedPostcode = null;
+
 
 async function getPostcodeNeighbourhood(postcode) {
     
@@ -76,6 +72,7 @@ async function getAccessibleParks(datazone) {
     accessibleParks = data.rows;
     accessColumns = data.columns;
     
+    delete accessColumns.ugs_id; //because we dont want to show ID in the table
 
     
 }
@@ -83,6 +80,8 @@ async function getAccessibleParks(datazone) {
 window.onPostcodeFound = async function (pc) {
 
     clearAccessibility();
+
+    selectedPostcode = pc.postcode;
 
     document.getElementById(
         "access-status"
@@ -142,6 +141,7 @@ function updateAccessibility() {
     });
 
     highlightAccessibleParks(selectedParkIds);
+    
 
     renderTable(
         "access-table",
@@ -168,11 +168,11 @@ function updateAccessibility() {
         walkingTime +
         " minutes.";
 
-    /*document.getElementById(
+    document.getElementById(
         "download-access"
-    ).disabled = filteredParks.length === 0;*/
+    ).disabled = filteredParks.length === 0;
 
-    showAccessibilityAverages();
+    
 
 }
 
@@ -237,70 +237,7 @@ function highlightAccessibleParks(selectedIds) {
 
 }
 
-function showAccessibilityAverages() {
 
-    const panel = document.getElementById(
-        "access-averages"
-    );
-
-    panel.innerHTML = "";
-    panel.hidden = false;
-
-    const averages = calculateWeightedMeans(
-        filteredParks,
-        Object.keys(ACCESS_METRICS),
-        walkingTime
-    );
-
-    const heading = document.createElement("h3");
-
-    heading.textContent = "Ecological scores";
-
-    panel.appendChild(heading);
-
-    if (filteredParks.length === 0) {
-
-        const message = document.createElement("p");
-
-        message.textContent =
-            "No accessible greenspaces at this walking time.";
-
-        panel.appendChild(message);
-
-        return;
-
-    }
-
-    for (const key in ACCESS_METRICS) {
-
-        const value = averages[key];
-
-        const min = parkScoreRanges?.[key]?.min;
-        const max = parkScoreRanges?.[key]?.max;
-
-        const scoreContainer = document.createElement("div");
-
-        if (value === null) {
-
-            scoreContainer.textContent =
-                ACCESS_METRICS[key] + ": No data";
-
-        } else {
-
-            scoreContainer.innerHTML = createScoreBar(
-                ACCESS_METRICS[key],
-                value,
-                min,
-                max
-            );
-
-        }
-
-        panel.appendChild(scoreContainer);
-
-    }
-
-}
 
 function clearAccessibility() {
 
@@ -318,18 +255,14 @@ function clearAccessibility() {
 
     });
 
-    const panel = document.getElementById(
-        "access-averages"
-    );
 
-    panel.innerHTML = "";
-    panel.hidden = true;
+
 
     renderTable("access-table", {}, []);
 
-    /*document.getElementById(
+    document.getElementById(
         "download-access"
-    ).disabled = true;*/
+    ).disabled = true;
 
     document.getElementById(
         "access-status"
@@ -343,8 +276,6 @@ async function initialiseAccessPage() {
 
     await loadParks(createAccessParkPopup);
 
-    
-
     loadBoundary();
 
     const slider = document.getElementById(
@@ -352,6 +283,8 @@ async function initialiseAccessPage() {
     );
 
     walkingTime = Number(slider.value);
+
+    
 
     slider.addEventListener("input", function () {
 
@@ -369,23 +302,20 @@ async function initialiseAccessPage() {
         "clear-access"
     ).addEventListener("click", clearAccessibility);
 
-    /*document.getElementById(
-        "download-access"
-    ).addEventListener("click", function () {
+    document.getElementById("download-access")
+    .addEventListener("click", function () {
 
         downloadCSV(
             accessColumns,
             filteredParks,
-            "nearby_greenspaces_" +
-            walkingTime +
-            "min.csv"
+            `${selectedPostcode}_accessible_parks_${walkingTime}min.csv`
         );
 
-    });*/
+    });
 
     initialisePostcodes();
 
-}
 
+}
 
 initialiseAccessPage().catch(console.error);
