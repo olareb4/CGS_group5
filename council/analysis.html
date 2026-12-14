@@ -9,7 +9,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,500..800&display=swap" rel="stylesheet" />
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-  <link rel="stylesheet" href="../static/css/style.css" />
+  <link rel="stylesheet" href="../static/css/style.css" /> 
+ <!--  <link rel="stylesheet" href="/Users/solenevonovier/Desktop/pages.css" /> -->
   <link rel="icon" href="../static/img/logo.svg" type="image/svg+xml" />
   <style>
     .placeholder-box { background: var(--haar); border: 1px dashed #b9c3bf; border-radius: var(--radius-sm); padding: 0.9rem 1rem; color: var(--muted); }
@@ -19,26 +20,647 @@
   <div id="site-header"></div>
 
   <main id="main">
-    <div class="container pb-5">
+
       <div class="page-head">
         <h1>Analysis &amp; Statistics</h1>
-        <p class="measure">Understanding how ecological values were calculated.</p>
+
+        <p class="measure">
+          Understanding how ecological values were calculated.
+        </p>
       </div>
-      <div>
-        <h2> Vegetation Health </h2>
-        <p>Vegetation health was calculated using the Normalised Difference Vegetation Index by .... </p>
-        <h2> Connectivity </h2>
-        <p>Connectivity - Circuitscape </p>
-        <h2> Extent </h2>
-        <p> Extent is the size of the park.... </p>
-        <h2> Canopy Cover </h2>
-        <p> Canopy cover calculated by DSM - DTM ... etc etc </p>
-        <h2> Species Richness </h2>
-        <p> Species richness is the total number of different species observed in the park ... etc etc</p>
+
+      <div class="analysis-intro">
+
+        <p>
+          Each publicly accessible greenspace was assessed using five
+          ecological proxies: canopy cover, connectivity, extent,
+          species richness and vegetation health.
+        </p>
+
+        <p>
+          These indicators were used to explore the ecological
+          characteristics of individual greenspaces and investigate
+          neighbourhood-level ecological scores across Edinburgh.
+        </p>
+
       </div>
-      <p class="placeholder-box mb-0">The Analysis &amp; Statistics will appear here once the data is added. PERHAPS STATS GO HERE</p>
+
+
+      <nav class="analysis-nav" aria-label="Analysis sections">
+
+        <a href="#scores">Ecological Scores</a>
+
+        <a href="#network">Network Analysis</a>
+
+        <a href="#statistics">Statistical Analysis</a>
+
+        <a href="#data">Data Sources</a>
+
+        <a href="#references">References</a>
+
+      </nav>
+
+
+      <!--ECOLOGICAL SCORES -->
+
+      <section id="scores" class="analysis-section">
+
+        <h2>1. Ecological Scores</h2>
+
+        <p class="section-subtitle">
+          Five ecological indicators were used to assess different
+          aspects of greenspace ecology. Expand each section to
+          explore its methodology.
+        </p>
+
+
+        <div class="indicator-grid">
+
+
+          <!-- VEG HEALTH -->
+
+          <article class="indicator-card">
+
+            <div class="indicator-content">
+
+              <span class="indicator-number">01</span>
+
+              <h3>Vegetation Health</h3>
+
+              <p>
+                Vegetation health was assessed using satellite imagery
+                and the Normalised Difference Vegetation Index (NDVI).
+              </p>
+
+              <span class="indicator-tag">Vegetation condition</span>
+
+            </div>
+
+            <div class="method-details">
+
+              <details>
+
+                <summary>View methodology</summary>
+
+                <div class="method-body">
+
+                  <h4>Scientific context</h4>
+
+                  <p>Add</p>
+
+                  <h4>Data and sources</h4>
+
+                  <p>Add</p>
+
+                  <h4>Method</h4>
+
+                  <p>Add</p>
+
+                  <h4>Output</h4>
+
+                  <p>Add</p>
+
+                </div>
+
+              </details>
+
+            </div>
+
+          </article>
+
+
+          <!-- CONNECTIVITY -->
+
+          <article class="indicator-card">
+
+            <div class="indicator-content">
+
+              <span class="indicator-number">02</span>
+
+              <h3>Connectivity</h3>
+
+              <p>
+                Connectivity describes how well a greenspace is
+                connected to the wider nature network.
+              </p>
+
+              <span class="indicator-tag">Landscape connectivity</span>
+
+            </div>
+
+            <div class="method-details">
+
+              <details>
+
+                <summary>View methodology</summary>
+
+                <div class="method-body">
+
+                  <h4>Scientific context</h4>
+
+                  <p>Add</p>
+
+                  <h4>Data and sources</h4>
+
+                  <p>Add</p>
+
+                  <h4>Method</h4>
+
+                  <p>Add</p>
+
+                  <h4>Output</h4>
+
+                  <p>Add</p>
+
+                </div>
+
+              </details>
+
+            </div>
+
+          </article>
+
+
+          <!-- EXTENT -->
+
+          <article class="indicator-card">
+
+            <div class="indicator-content">
+
+              <span class="indicator-number">03</span>
+
+              <h3>Extent</h3>
+
+              <p>
+                Extent represents the total area of each greenspace
+                and the amount of space available for wildlife.
+              </p>
+
+              <span class="indicator-tag">Habitat area</span>
+
+            </div>
+
+            <div class="method-details">
+
+              <details>
+
+                <summary>View methodology</summary>
+
+                <div class="method-body">
+
+                  <h4>Scientific context</h4>
+
+                  <p>Add</p>
+
+                  <h4>Data and sources</h4>
+
+                  <p>Add</p>
+
+                  <h4>Method</h4>
+
+                  <p>Add</p>
+
+                  <h4>Output</h4>
+
+                  <p>Add</p>
+
+                </div>
+
+              </details>
+
+            </div>
+
+          </article>
+
+
+          <!-- CANOPY COVER -->
+
+          <article class="indicator-card">
+
+            <div class="indicator-content">
+
+              <span class="indicator-number">04</span>
+
+              <h3>Canopy Cover</h3>
+
+              <p>
+                Canopy cover measures the proportion of a greenspace
+                covered by trees and other vegetation.
+              </p>
+
+              <span class="indicator-tag">Vegetation structure</span>
+
+            </div>
+
+            <div class="method-details">
+
+              <details>
+
+                <summary>View methodology</summary>
+
+                <div class="method-body">
+
+                  <h4>Scientific context</h4>
+
+                  <p>Add</p>
+
+                  <h4>Data and sources</h4>
+
+                  <p>Add</p>
+
+                  <h4>Method</h4>
+
+                  <p>Add</p>
+
+                  <h4>Output</h4>
+
+                  <p>ADd</p>
+
+                </div>
+
+              </details>
+
+            </div>
+
+          </article>
+
+
+          <!-- SPECIES RICHNESS -->
+
+          <article class="indicator-card">
+
+            <div class="indicator-content">
+
+              <span class="indicator-number">05</span>
+
+              <h3>Species Richness</h3>
+
+              <p>
+                Species richness represents the number of different
+                birds, insects and trees species recorded within each greenspace.
+              </p>
+
+              <span class="indicator-tag">Biodiversity</span>
+
+            </div>
+
+            <div class="method-details">
+
+              <details>
+
+                <summary>View methodology</summary>
+
+                <div class="method-body">
+
+                  <h4>Scientific context</h4>
+
+                  <p>Add</p>
+
+                  <h4>Data and sources</h4>
+
+                  <p>Add</p>
+
+                  <h4>Method</h4>
+
+                  <p>Add</p>
+
+                  <h4>Output</h4>
+
+                  <p>Add</p>
+
+                </div>
+
+              </details>
+
+            </div>
+
+          </article>
+
+
+        </div>
+
+      </section>
+
+
+      <!--NETWORK ANALYSIS -->
+
+      <section id="network" class="analysis-section">
+
+        <h2>2. Neighbourhood Ecological Analysis</h2>
+
+        <p class="section-subtitle">
+          Individual greenspace scores were combined through
+          road network to neighbourhoods to explore the ecological
+          environment experienced by residents across Edinburgh.
+        </p>
+
+
+        <div class="method-callout">
+
+          <h3>Selection of greenspaces</h3>
+
+          <p class="mb-0">
+            Only publicly accessible greenspaces were included
+            in the analysis. Add golf courses etc here?
+          </p>
+
+        </div>
+
+
+        <h3 class="process-heading">How were neighbourhood scores calculated?</h3>
+
+
+        <div class="process-list">
+
+
+          <!-- STEP 1 -->
+
+          <article class="process-card">
+
+            <span class="process-number">STEP 01</span>
+
+            <h3>Greenspace access points</h3>
+
+            <p>
+              Accessibility was measured using greenspace access
+              points or centroids rather than polygon boundaries.
+            </p>
+
+            <details class="method-details">
+
+              <summary>View technical methodology</summary>
+
+              <div class="method-body">
+
+                <p>Add additional technical information here.</p>
+
+              </div>
+
+            </details>
+
+          </article>
+
+
+          <!-- STEP 2 -->
+
+          <article class="process-card">
+
+            <span class="process-number">STEP 02</span>
+
+            <h3>Walking distance</h3>
+
+            <p>
+              Walking-time thresholds of 5 and 10 minutes were used to identify
+              greenspaces accessible to residents.
+            </p>
+
+            <details class="method-details">
+
+              <summary>View technical methodology</summary>
+
+              <div class="method-body">
+
+                <p>Add additional technical information here.</p>
+
+              </div>
+
+            </details>
+
+          </article>
+
+
+          <!-- STEP 3 -->
+
+          <article class="process-card">
+
+            <span class="process-number">STEP 03</span>
+
+            <h3>Weighted-Mean Neighbourhood Scores</h3>
+
+            <p>
+              Each ecological scores from greenspaces
+              were combined to calculate an overall
+              neighbourhood ecological score.
+            </p>
+
+            <details class="method-details">
+
+              <summary>View technical methodology</summary>
+
+              <div class="method-body">
+
+                <p>Add</p>
+
+              </div>
+
+            </details>
+
+          </article>
+
+
+        </div>
+
+      </section>
+
+
+      <!-- SECTION 3: STATISTICAL ANALYSIS -->
+
+      <section id="statistics" class="analysis-section">
+
+        <h2>3. Statistical Analysis</h2>
+
+        <p class="section-subtitle">
+          Statistical methods were used to investigate relationships
+          between neighbourhood ecological scores, deprivation
+          and the spatial distribution of ecological characteristics.
+        </p>
+
+
+        <div class="indicator-grid">
+
+
+          <article class="indicator-card">
+
+            <div class="indicator-content">
+
+              <span class="indicator-number">ANALYSIS 01</span>
+
+              <h3>Correlation Analysis</h3>
+
+              <p>
+                Examining relationships between neighbourhood ecological
+                scores and deprivation.
+              </p>
+
+            </div>
+
+            <div class="method-details">
+
+              <details>
+
+                <summary>View methodology</summary>
+
+                <div class="method-body">
+
+                  <h4>Method</h4>
+
+                  <p>Add stats results, graph etc.</p>
+
+                </div>
+
+              </details>
+
+            </div>
+
+          </article>
+
+
+          <article class="indicator-card">
+
+            <div class="indicator-content">
+
+              <span class="indicator-number">ANALYSIS 02</span>
+
+              <h3>Spatial Autocorrelation</h3>
+
+              <p>
+                Investigating whether ecological characteristics
+                are spatially clustered across neighbourhoods.
+              </p>
+
+            </div>
+
+            <div class="method-details">
+
+              <details>
+
+                <summary>View methodology</summary>
+
+                <div class="method-body">
+
+                  <h4>Method</h4>
+
+                  <p>Add</p>
+
+                  <h4>Results</h4>
+
+                  <p>Add graphs and all</p>
+
+                </div>
+
+              </details>
+
+            </div>
+
+          </article>
+
+
+        </div>
+
+      </section>
+
+
+      <!-- SECTION 4: DATA SOURCES -->
+
+      <section id="data" class="analysis-section">
+
+        <h2>4. Data Sources &amp; Considerations</h2>
+
+        <p class="section-subtitle">
+          The analysis brought together multiple datasets
+          from different sources and collection periods.
+        </p>
+
+
+        <div class="source-card">
+
+          <details>
+
+            <summary>View key datasets and sources</summary>
+
+            <div class="method-body mt-3">
+
+              <ul>
+                <li>Greenspace boundaries and extent: Ordnance Survey.</li>
+                <li>Public accessibility: Edinburgh Open Space Audit.</li>
+                <li>Canopy cover (DSM and DTM): Scottish LiDAR dataset.</li>
+                <li>Vegetation health (B4 and B8): Sentinel-2 satellite imagery.</li>
+                <li>Birds and insects observations: GBIF.</li>
+                <li>Tree records: Edinburgh City Council.</li>
+                <li>Neighbourhood deprivation: Scottish Index of Multiple Deprivation.</li>
+                <li>Habitat connectivity: Circuitscape and land cover datasets.</li>
+                <li></li>
+                <li>But change that as a table with url as well maybe?</li>
+              </ul>
+
+            </div>
+
+          </details>
+
+        </div>
+
+
+        <div class="source-card">
+
+          <details>
+
+            <summary>Limitations and considerations</summary>
+
+            <div class="method-body mt-3">
+
+              <p>talk about limitations here? </p>
+
+            </div>
+
+          </details>
+
+        </div>
+
+      </section>
+
+
+      <!-- REFERENCES -->
+
+      <section id="references" class="analysis-section">
+
+        <h2>5. References</h2>
+
+        <p class="section-subtitle">
+          Academic literature and datasets informing the methodology.
+        </p>
+
+        <div class="source-card">
+
+          <details>
+
+            <summary>View academic references</summary>
+
+            <div class="method-body mt-3">
+
+              <ul>
+                <li>Beninde, J., Veith, M. and Hochkirch, A. (2015).</li>
+                <li>Casalegno et al. (2017).</li>
+                <li>Grafius et al. (2017).</li>
+                <li>King and Eckersley (2019).</li>
+                <li>Koen et al. (2014).</li>
+                <li>Li et al. (2019).</li>
+                <li>Pettorelli et al. (2005).</li>
+                <li>Rouse et al. (1974).</li>
+              </ul>
+
+            </div>
+
+          </details>
+
+        </div>
+
+      </section>
+
+
     </div>
+
   </main>
+
 
   <div id="site-footer"></div>
 
