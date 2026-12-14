@@ -57,108 +57,124 @@
       </div>
 
       <!-- Right Column: The Four Items -->
-      <div class="col-lg-8">
-        
-        <!-- Item 1 -->
-        <div class="d-flex align-items-start pb-4 mb-4" style="border-bottom: 1px solid #e0e0e0;">
-          <!-- Placeholder to keep text alignment consistent -->
-          <div style="width: 48px; flex-shrink: 0;"></div>
-          
-          <div>
-            <h3 class="h5 mb-1 fw-bold">Species Richness</h3>
-            <p class="text-muted mb-0">We incorporated species richness as a proxy for park biodiversity. 
-              Species richness is among the most common metrics for assessing biodiversity in urban ecosystems, 
-              as the number of ecological connections, niches, and interactions increases with the number of species 
-              (Beninde, Veith, & Hochkirch, 2015). We used bird, insect, and tree species due to the ease of observation 
-              and the availability of observation data on these taxa. For bird and insect species, we conducted a bulk 
-              download from the Global Biodiversity Information Facility (GBIF), an open access, standardized database that 
-              contains observation data from citizen science sites such as eBird and INaturalist as well as data from 
-              published studies (https://www.gbif.org/what-is-gbif). Tree data was sourced from an Edinburgh City Council 
-              dataset (https://data.edinburghcouncilmaps.info/datasets). For animals we used data from 2021 through 2025 and 
-              for trees 2024. When conducting species richness estimates, it is best to use large quantities of data to 
-              account for observer bias, but due to the nonmotile and long-lived nature of trees, one high-quality count of 
-              the city’s trees was sufficient, and the years for animal data were chosen to bound this period (Li et al 2019).
-               As also recommended by Li et al, we set a floor of 5 observations for species count to exclude accidental, 
-               vagrant, and low-occurrence ornamental species. </p>
-          </div>
-        </div>
+      
+<!-- Right Column: Ecological Indicator Cards -->
+<div class="col-lg-8">
 
-        <!-- Item 2 -->
-        <div class="d-flex align-items-start pb-4 mb-4" style="border-bottom: 1px solid #e0e0e0;">
-          <!-- Placeholder to keep text alignment consistent -->
-          <div style="width: 48px; flex-shrink: 0;"></div>
+  <div class="indicator-grid">
 
-          <div>
-            <h3 class="h5 mb-1 fw-bold">NDVI</h3>
-            <p class="text-muted mb-0">To assess vegetation health, we used the mean NDVI values of each greenspace as 
-              proxies. Toe used Sentinel-2 data between 2023 and 2025 to align with the core years of our species count 
-              data. We selected band 4 and band 8 and applied the NDVI equation (Rouse et al., 1974). We applied a 30% 
-              cloud cover max and applied SCL cloud mask for 3 (cloud shadows), 8 (cloud medium probability), 9 (cloud 
-              high probability), 10 (thin cirrus) and 11 (snow). </p> 
-            <p class="text-muted mb-0"> This resulted in a large number of layers. A new layer was then created from 
-              the mean of all these layers, creating the base layer for NDVI. We applied the mean to represent the most 
-              accurate representation of the greenness. This NDVI layer was then clipped to each individual greenspace 
-              vector. For each greenspace, we then extracted the mean NDVI value giving us the vegetation health score 
-              for each greenspace.  </p>
-          </div>
-        </div>
-
-        <!-- Item 3 -->
-        <div class="d-flex align-items-start pb-4 mb-4" style="border-bottom: 1px solid #e0e0e0;">
-          <!-- Placeholder to keep text alignment consistent -->
-          <div style="width: 48px; flex-shrink: 0;"></div>
-
-          <div>
-            <h3 class="h5 mb-1 fw-bold">Canopy Cover</h3>
-            <p class="text-muted mb-0">Canopy Cover: For each greenspace, we assessed the percentage of the park covered by 
-              canopy cover. We downloaded Digital Surface Model (DSM) and Digital Terrain Model (DTM) rasters from the 
-              Scottish LiDAR Remote Sensing Dataset Phase V (2021-2022) and generated a Canopy Height Model (CHM) by 
-              subtracting the DTM from the DSM. Because we were looking at the canopy of shrubs and trees, we set a 
-              threshold of 0.5 meters, based on Casalegno et al. (2017), . We then used QGIS to count the number of 
-              pixels above this threshold and extracted percentage canopy cover by dividing this number by the total 
-              number of pixels.  </p>
-          </div>
-        </div>
-
-        <!-- Item 4 (No bottom border) -->
-       <div class="d-flex align-items-start pb-4 mb-4" style="border-bottom: 1px solid #e0e0e0;">
-          <!-- Placeholder to keep text alignment consistent -->
-          <div style="width: 48px; flex-shrink: 0;"></div>
-
-          <div>
-            <h3 class="h5 mb-1 fw-bold">Extent</h3>
-            <p class="text-muted mb-0">Greenspace extent or patch area is an essential component of biodiversity. 
-              Larger parks offer more space for habitats and animal territories, allowing for more complex food 
-              chains and ecological interactions (Beninde, Veith, & Hochkirch, 2015).  We used Ordnance Survey data 
-              to ascertain the area of each included greenspace. </p>
-          </div>
-        </div>
-
-        <!-- Item 5 -->
-        <div class="d-flex align-items-start pb-4 mb-4" style="border-bottom: 1px solid #e0e0e0;">
-          <!-- Placeholder to keep text alignment consistent -->
-          <div style="width: 48px; flex-shrink: 0;"></div>
-
-          <div>
-            <h3 class="h5 mb-1 fw-bold">Connectivity</h3>
-            <p class="text-muted mb-0">We accessed Connectivity using Circuitscape. To run circuitscape, we needed 
-              resistance map and core habitat nodes.  A buffer of ≥ 20% of the study area width was used while doing the 
-              whole analysis (Koen et al., 2014). A land cover map was created using following methodology similar to 
-              (Grafius et al., 2017) where NDVI and CHM were used to differentiate vegetated and non-vegetated surfaces 
-              and find the height of the vegetation respectively. Topography data from Ordnance Survey was used to extract 
-              buildings, roadways and water bodies. A final landcover map having seven different categories was created to 
-              which resistance values were assigned based on the justification provided by (Grafius et al., 2017). Focal 
-              nodes were selected based on the selection criteria such as patch size, location, structure and contiguity on 
-              local biodiversity sites provided by the City of Edinburgh Council Mapping. To remove the high current produced
-               near the nodes, the resistance value of the selected nodes was assigned zero.  Circuit map was produced using 
-               the ASCII version of the prepared resistance and focal nodes. The final value of connectivity scores was given
-               based on the mean of pixels within the extent of greenspace vector. </p>
-          </div>
-        </div>
-
+    <!-- VEGETATION HEALTH -->
+    <article class="indicator-card">
+      <div class="indicator-content">
+        <span class="indicator-number">01</span>
+        <h3>Vegetation Health</h3>
+        <p>Vegetation health was assessed using satellite imagery and the Normalised Difference Vegetation Index (NDVI).</p>
       </div>
-    </div>
+
+      <div class="method-details">
+        <details>
+          <summary>View methodology</summary>
+          <div class="method-body">
+            <p>To assess vegetation health, we used the mean NDVI values of each greenspace as a proxy. We used Sentinel-2 data between 2023 and 2025 to align with the core years of our species count data. We selected Band 4 and Band 8 and applied the NDVI equation (Rouse et al., 1974). We applied a maximum cloud cover of 30% and used the SCL cloud mask to remove cloud shadows, medium and high probability clouds, thin cirrus and snow.</p>
+
+            <p>This resulted in a large number of layers. A new layer was then created from the mean of all these layers, creating the base layer for NDVI. We applied the mean to represent the most accurate representation of greenness. This NDVI layer was then clipped to each individual greenspace boundary. For each greenspace, we extracted the mean NDVI value to give a vegetation health score.</p>
+          </div>
+        </details>
+      </div>
+    </article>
+
+    <!-- CONNECTIVITY -->
+    <article class="indicator-card">
+      <div class="indicator-content">
+        <span class="indicator-number">02</span>
+        <h3>Connectivity</h3>
+        <p>Connectivity describes how well a greenspace is connected to the wider nature network.</p>
+      </div>
+
+      <div class="method-details">
+        <details>
+          <summary>View methodology</summary>
+          <div class="method-body">
+            <p>We assessed connectivity using Circuitscape. To run Circuitscape, we needed a resistance map and core habitat nodes. A buffer of at least 20% of the study area width was used throughout the analysis (Koen et al., 2014).</p>
+
+            <p>A land cover map was created using a methodology similar to Grafius et al. (2017), where NDVI and Canopy Height Models (CHM) were used to differentiate vegetated and non-vegetated surfaces and identify vegetation height. Topography data from Ordnance Survey was used to extract buildings, roadways and water bodies.</p>
+
+            <p>A final land cover map containing seven categories was created, and resistance values were assigned based on the approach described by Grafius et al. (2017). Core habitat nodes were selected using criteria including patch size, location, structure and contiguity, based on Local Biodiversity Sites mapping provided by the City of Edinburgh Council.</p>
+
+            <p>To remove the high current produced near the nodes, the resistance value of the selected nodes was set to zero. Circuit maps were produced using the ASCII versions of the prepared resistance and focal node maps. The final connectivity score was calculated using the mean of the pixels within each greenspace boundary.</p>
+          </div>
+        </details>
+      </div>
+    </article>
+
+    <!-- EXTENT -->
+    <article class="indicator-card">
+      <div class="indicator-content">
+        <span class="indicator-number">03</span>
+        <h3>Extent</h3>
+        <p>Extent represents the total area of each greenspace and the amount of space available for wildlife.</p>
+      </div>
+
+      <div class="method-details">
+        <details>
+          <summary>View methodology</summary>
+          <div class="method-body">
+            <p>Greenspace extent, or patch area, is an essential component of biodiversity. Larger parks offer more space for habitats and animal territories, allowing for more complex food chains and ecological interactions (Beninde, Veith, &amp; Hochkirch, 2015).</p>
+
+            <p>We used Ordnance Survey data to establish the area of each included greenspace.</p>
+          </div>
+        </details>
+      </div>
+    </article>
+
+    <!-- CANOPY COVER -->
+    <article class="indicator-card">
+      <div class="indicator-content">
+        <span class="indicator-number">04</span>
+        <h3>Canopy Cover</h3>
+        <p>Canopy cover measures the proportion of a greenspace covered by trees and other vegetation.</p>
+      </div>
+
+      <div class="method-details">
+        <details>
+          <summary>View methodology</summary>
+          <div class="method-body">
+            <p>For each greenspace, we assessed the percentage of the area covered by canopy. We downloaded Digital Surface Model (DSM) and Digital Terrain Model (DTM) rasters from the Scottish LiDAR Remote Sensing Dataset Phase V (2021–2022).</p>
+
+            <p>We generated a Canopy Height Model (CHM) by subtracting the DTM from the DSM. As we were interested in the canopy of shrubs and trees, we set a height threshold of 0.5 metres, based on Casalegno et al. (2017).</p>
+
+            <p>We then used QGIS to count the number of pixels above this threshold and calculated percentage canopy cover by dividing this number by the total number of pixels within each greenspace.</p>
+          </div>
+        </details>
+      </div>
+    </article>
+
+    <!-- SPECIES RICHNESS -->
+    <article class="indicator-card indicator-card-wide">
+      <div class="indicator-content">
+        <span class="indicator-number">05</span>
+        <h3>Species Richness</h3>
+        <p>Species richness represents the number of different bird, insect and tree species recorded within each greenspace.</p>
+      </div>
+
+      <div class="method-details">
+        <details>
+          <summary>View methodology</summary>
+          <div class="method-body">
+            <p>We incorporated species richness as a proxy for park biodiversity. Species richness is among the most common metrics for assessing biodiversity in urban ecosystems, as the number of ecological connections, niches and interactions increases with the number of species (Beninde, Veith, &amp; Hochkirch, 2015).</p>
+
+            <p>We used bird, insect and tree species due to the ease of observation and the availability of observation data for these groups. For bird and insect species, we conducted a bulk download from the Global Biodiversity Information Facility (GBIF), an open-access, standardised database containing observations from citizen science sites such as eBird and iNaturalist, as well as published studies. Tree data was sourced from an Edinburgh City Council dataset.</p>
+
+            <p>For animals, we used data from 2021 through 2025, and for trees we used data from 2024. Although large quantities of data are generally preferable for species richness estimates to account for observer bias, one high-quality count of the city's trees was considered sufficient due to their non-motile and long-lived nature. The years for animal data were chosen to cover this period (Li et al., 2019).</p>
+
+            <p>Following the recommendation of Li et al. (2019), we set a minimum threshold of five observations for a species to be included in the count. This helped exclude accidental, vagrant and low-occurrence ornamental species.</p>
+          </div>
+        </details>
+      </div>
+    </article>
+
   </div>
+</div>
 </section>
 
 

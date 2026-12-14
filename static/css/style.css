@@ -735,6 +735,11 @@ html.dyslexic-font .site-header .brand-name { font-size: 1.05rem; }
 
 
 
+body[data-page="analysis"] main {
+  padding-left: clamp(1rem, 4vw, 3rem);
+  padding-right: clamp(1rem, 4vw, 3rem);
+}
+
 /* Analysis page */
 
 .analysis-intro {
@@ -804,14 +809,24 @@ html.dyslexic-font .site-header .brand-name { font-size: 1.05rem; }
   font-size: 1.3rem;
 }
 
-.indicator-tag {
-  display: inline-block;
-  background: var(--primary-tint);
-  color: var(--primary);
-  border-radius: 999px;
-  padding: 0.2rem 0.7rem;
-  font-size: 0.85rem;
-  font-weight: 700;
+/* Ecological indicator cards */
+
+.indicator-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+/* Fifth card spans both columns */
+.indicator-card-wide {
+  grid-column: 1 / -1;
+}
+
+/* Keep methodology link directly below the description */
+.method-details {
+  margin-top: 1rem;
+  padding-top: 0.8rem;
+  border-top: 1px solid var(--line);
 }
 
 /* Expandable methodology */
