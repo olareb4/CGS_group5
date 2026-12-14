@@ -90,7 +90,16 @@
 
           <div>
             <h3 class="h5 mb-1 fw-bold">NDVI</h3>
-            <p class="text-muted mb-0">Which greenspaces have the best NDVI scores?</p>
+            <p class="text-muted mb-0">To assess vegetation health, we used the mean NDVI values of each greenspace as 
+              proxies. Toe used Sentinel-2 data between 2023 and 2025 to align with the core years of our species count 
+              data. We selected band 4 and band 8 and applied the NDVI equation (Rouse et al., 1974). We applied a 30% 
+              cloud cover max and applied SCL cloud mask for 3 (cloud shadows), 8 (cloud medium probability), 9 (cloud 
+              high probability), 10 (thin cirrus) and 11 (snow). </p> 
+            <p class="text-muted mb-0"> This resulted in a large number of layers. A new layer was then created from 
+              the mean of all these layers, creating the base layer for NDVI. We applied the mean to represent the most 
+              accurate representation of the greenness. This NDVI layer was then clipped to each individual greenspace 
+              vector. For each greenspace, we then extracted the mean NDVI value giving us the vegetation health score 
+              for each greenspace.  </p>
           </div>
         </div>
 
@@ -101,7 +110,13 @@
 
           <div>
             <h3 class="h5 mb-1 fw-bold">Canopy Cover</h3>
-            <p class="text-muted mb-0">Put two green spaces side by side and compare their scores.</p>
+            <p class="text-muted mb-0">Canopy Cover: For each greenspace, we assessed the percentage of the park covered by 
+              canopy cover. We downloaded Digital Surface Model (DSM) and Digital Terrain Model (DTM) rasters from the 
+              Scottish LiDAR Remote Sensing Dataset Phase V (2021-2022) and generated a Canopy Height Model (CHM) by 
+              subtracting the DTM from the DSM. Because we were looking at the canopy of shrubs and trees, we set a 
+              threshold of 0.5 meters, based on Casalegno et al. (2017), . We then used QGIS to count the number of 
+              pixels above this threshold and extracted percentage canopy cover by dividing this number by the total 
+              number of pixels.  </p>
           </div>
         </div>
 

@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="What the green score for each park means and how it is worked out." />
-  <title>How the green scores work | Capital Greenspace</title>
+  <title>How the eco-scores work | Capital Greenspace</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,500..800&display=swap" rel="stylesheet" />
@@ -33,42 +33,69 @@
 <body data-site="community" data-page="scores" data-root="../">
   <div id="site-header"></div>
 
-  <main id="main">
+
+    <main id="main">
     <div class="container pb-5">
+      
       <div class="page-head">
-        <h1>How the green scores work</h1>
-        <p class="measure">Every park gets a green score. A higher score means the park is better for nature: more healthy plants, more wildlife, and better links to other green spaces.</p>
+        <h1>How the eco-scores work</h1>
+        <p class="measure"><br>Every greenspace gets 5 eco-scores. A mix of ranks, percentages and measures. Find what interests you the most down below.</p>
       </div>
 
-      <!-- <div class="row g-5">
+    
+      <div class="row g-5"> 
+        
         <div class="col-lg-8 prose">
-          <h2>What goes into the score</h2>
+          <h2>What do the eco-scores mean?</h2>
           <ul class="feature-list mt-3">
             <li>
               <span class="theme-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19c0-8 5-14 15-15-1 10-7 15-15 15Z"/><path d="M5 19 13 11"/></svg></span>
               <div>
-                <h3>Plants</h3>
-                <p>How green and healthy the vegetation is, and how tall it grows. Trees and dense planting score higher than mown grass. Measured from satellite images.</p>
+                <h3>Vegetation Health</h3>
+                <p>Vegetation health can affect the quality of habitats and the ability of plants to support wider ecosystems. The analysis measured how green the vegetation appeared, using 
+                  satellite imagery. We calculated an average score for each greenspace, with higher values generally indicating healthier, greener vegetation.</p>
+                <p><br><i>See how your greenspaces vegetation health ranks with this score.</i></p>
               </div>
             </li>
             <li>
               <span class="theme-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13c3 0 5-2 7-5 1 3 3 5 6 5l5-2-3 5c-2 3-6 4-10 3-2-1-4-3-5-6Z"/><circle cx="16" cy="10" r=".6"/></svg></span>
               <div>
-                <h3>Wildlife</h3>
-                <p>How many different kinds of insects, birds and trees have been recorded in and around the park.</p>
+                <h3>Canopy Coverage</h3>
+                <p> Canopy cover can influence biodiversity by providing habitats, food and shelter for wildlife, as well as creating shade and influencing local environmental conditions. 
+                  For each greenspace, we measured how much of the area is covered by trees and shrubs </p>
+                <p><i><br>Looking for lots of coverage from the sun, or wide open space? This score is for you.</i></p>
               </div>
             </li>
             <li>
               <span class="theme-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="12" r="2.5"/><circle cx="19" cy="6" r="2.5"/><circle cx="19" cy="18" r="2.5"/><path d="m7.3 11 9.4-4M7.3 13l9.4 4"/></svg></span>
               <div>
-                <h3>Links</h3>
-                <p>How well the park connects to other green spaces nearby. Connected parks let wildlife move around the city.</p>
+                <h3>Species Count</h3>
+                <p>The species rank shows how many different kinds of insects, birds and trees have been recorded in the greenspace.</p>
+                <p><br><i>Heading out bird watching, or maybe even insect spotting? Check out this rank.</i></p>
+              </div>
+            </li>
+            <li>
+              <span class="theme-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="12" r="2.5"/><circle cx="19" cy="6" r="2.5"/><circle cx="19" cy="18" r="2.5"/><path d="m7.3 11 9.4-4M7.3 13l9.4 4"/></svg></span>
+              <div>
+                <h3>Average Connectivity</h3>
+                <p>The connectivity rank shows how well-connected a green space is to the rest of Edinburgh’s nature network. Using mapping data to identify natural pathways (like woodlands and short 
+                  grassland) and urban barriers (like roads and buildings), we simulated how easily wildlife can travel between key local habitats. 
+                  A high connectivity rank means a green space acts as a vital stepping stone or corridor, making it easy for wildlife to move safely across the urban landscape. A low rank means the area is 
+                  cut off by surrounding roads or buildings, making it harder for nature to thrive there.</p>
+                <p><br><i>Interesed in how your greenspace supports nature? Check out this rank.</i></p></p>
+              </div>
+            </li>
+            <li>
+              <span class="theme-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="12" r="2.5"/><circle cx="19" cy="6" r="2.5"/><circle cx="19" cy="18" r="2.5"/><path d="m7.3 11 9.4-4M7.3 13l9.4 4"/></svg></span>
+              <div>
+                <h3>Extent</h3>
+                <p>The extent represents the area of each greenspace. The size of a greenspace can largely influence the variety of 
+                  wildlife and habitats it supports.</p>
+                <p><br><i>Looking for a smaller or larger greenspace? Check out this rank.</i></p>
               </div>
             </li>
           </ul>
 
-          <h2>How they're combined</h2>
-          <p>[Explain in one or two plain sentences how the three parts make the overall score, for example "each part counts for a third".]</p>
 
           <h2>Good to know</h2>
           <ul>
@@ -90,9 +117,12 @@
             <a href="../council/methods.html">Data and methods</a>
           </section>
         </div>
-      </div>
-    </div>
-  </main> -->
+      
+      </div> 
+      
+    </div> 
+  </main>
+
 
   <div id="site-footer"></div>
 
