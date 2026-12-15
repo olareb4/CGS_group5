@@ -74,7 +74,7 @@ def query_selection(cursor, ids):
     sql = f"""
         SELECT
             n.DATAZONE,
-            n.NAME,
+            n.NEIGHBOURHOOD_NAME,
             n.SIMD,
             n.MEAN_5MIN_VEGHEALTH,
             n.MEAN_5MIN_CANOPY,
@@ -85,7 +85,7 @@ def query_selection(cursor, ids):
 
         WHERE n.DATAZONE IN ({bind_values})
 
-        ORDER BY n.NAME
+        ORDER BY n.NEIGHBOURHOOD_NAME
     """
 
     print("SQL:", sql, file=sys.stderr)
@@ -128,7 +128,7 @@ def send_response(data, status="200 OK"):
 #try:
 
 ids = read_selection()
-
+#ids = ['S01008775']  #TEST
 with connect() as conn:
     with conn.cursor() as cursor:
         rows = query_selection(cursor, ids)

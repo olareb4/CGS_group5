@@ -213,6 +213,8 @@ function updateAccessibility() {
 
     highlightAccessibleParks(selectedParkIds);
 
+    showAccessibleAccessPoints(walkingTime);
+
 
     // Update table
 
@@ -445,6 +447,8 @@ async function initialiseAccessibilityPage() {
         null,
         selectNeighbourhoodFromMap
     );
+
+    await loadAccessPoints();
 
     loadBoundary();
 

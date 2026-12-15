@@ -14,11 +14,15 @@ PARK_TABLE_NAME = "FB_20261210_UGS_SCORES"
 POLYGON_TABLE_NAME = "FB_20261112_UGS_POLYGONS"
 
 SCORE_COLUMNS = [
-    "canopyscor",
-    "veghealth",
-    "canopycove",
-    "sp_count",
-    "mean_conne"
+   
+    "VEG_HEALTH",
+    "CANOPY_COVER",
+    "SPECIES_COUNT",
+    "MEAN_CONNECTIVITY",
+    "VEG_HEALTH_RANK",
+    "SPECIES_COUNT_RANK",
+    "AREA_RANK",
+    "CONNECTIVITY_RANK"
 ]
 
 #add the try statements back
@@ -38,12 +42,17 @@ with connect() as conn:
            
             SELECT
                 p.UGS_ID,
-                p.NAME,
-                p.CANOPY_SCORE,
+                p.UGS_NAME,
+                P.AREA_M2,
+                --.CANOPY_SCORE,
                 p.VEG_HEALTH,
                 p.CANOPY_COVER,
                 p.SPECIES_COUNT,
                 p.MEAN_CONNECTIVITY,
+                p.SPECIES_COUNT_RANK,
+                p.AREA_RANK,
+                p.VEG_HEALTH_RANK,
+                p.CONNECTIVITY_RANK,
                 g.GEOJSON
             FROM {table(PARK_TABLE_NAME)} p 
             JOIN {table(POLYGON_TABLE_NAME)} g
@@ -54,19 +63,23 @@ with connect() as conn:
         features = []
         
         #these columns you pull, have to match the number you return in the above SQL command
-        for ugs_id,name,canopyscor,veghealth,canopycove,sp_count,mean_conne,GEOJSON in cursor: #GEOMETRY,fid,ugs_id,pan65,name,area_m2,canopyscor,veghealth,canopycove,sp_count,mean_conne,WKT_COL,GEOJSON_COL in cursor:
+        for ugs_id,name,area,veghealth,canopycover,sp_count,mean_conne,sp_count_rank,area_rank,veg_health_rank,connectivity_rank,GEOJSON in cursor: #GEOMETRY,fid,ugs_id,pan65,name,area_m2,canopyscor,veghealth,canopycove,sp_count,mean_conne,WKT_COL,GEOJSON_COL in cursor:
             
             features.append(
                     create_feature(
                         GEOJSON,
             {
                     "id": ugs_id,
-                    "name": name,
-                    "canopyscor":canopyscor, #don't need to rename these - they get renamed in JS
+                    "name": name,#don't need to rename these - they get renamed in JS
+                    "area": area,
                     "veghealth":veghealth,
-                    "canopycove":canopycove,
+                    "canopycove":canopycover,
                     "sp_count":sp_count,
-                    "mean_conne":mean_conne
+                    "mean_conne":mean_conne,
+                    "sp_count_rank":sp_count_rank,
+                    "area_rank":area_rank,
+                    "veg_health_rank":veg_health_rank,
+                    "connectivity_rank":connectivity_rank
                 }
             )
             )

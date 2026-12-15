@@ -101,6 +101,10 @@ window.onPostcodeFound = async function (pc) {
 
         await getAccessibleParks(selectedNeighbourhood);
 
+        await loadAccessibleAccessPoints(selectedNeighbourhood);
+
+        
+
         updateAccessibility();
 
         appMap.flyTo([pc.lat, pc.lon], 14);
@@ -141,6 +145,8 @@ function updateAccessibility() {
     });
 
     highlightAccessibleParks(selectedParkIds);
+
+    showAccessibleAccessPoints(walkingTime);
     
 
     renderTable(
@@ -173,6 +179,20 @@ function updateAccessibility() {
     ).disabled = filteredParks.length === 0;
 
     
+
+}
+
+function clearAccessPoints() {
+
+    if (accessPointsLayer) {
+
+        appMap.removeLayer(accessPointsLayer);
+
+        accessPointsLayer = null;
+
+    }
+
+    accessPointsData = null;
 
 }
 
@@ -247,6 +267,8 @@ function clearAccessibility() {
     filteredParks = [];
     accessColumns = {};
 
+    clearAccessPoints();
+
 
 
     parksLayer.eachLayer(function (layer) {
@@ -275,6 +297,9 @@ async function initialiseAccessPage() {
     initialiseMap();
 
     await loadParks(createAccessParkPopup);
+
+    await loadAccessPoints();
+
 
     loadBoundary();
 

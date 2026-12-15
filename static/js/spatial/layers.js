@@ -1,6 +1,13 @@
 let parksLayer = null;
 let neighbourhoodsLayer = null;
 let boundaryLayer = null;
+let accessPointsLayer = null;
+
+let allAccessPointsData = null;
+
+
+let accessPointsData = null;
+
 
 let parkScoreRanges = {};
 
@@ -157,6 +164,72 @@ async function loadNeighbourhoods(
     }
 }
 
+async function loadAccessPoints(popupFunction = null) {
+
+    try {
+
+        const response = await fetch(
+            "../cgi-bin/get_access_points.py"
+        );
+
+        if (!response.ok) {
+
+            throw new Error("Failed to load access points");
+
+        }
+
+        const data = await response.json();
+
+        accessPointsLayer = L.geoJSON(data, {
+
+            pointToLayer: function (feature, latlng) {
+
+                return L.circleMarker(latlng, {
+
+                    radius: 5,
+                    color: "#ffffff",
+                    fillColor: "#2563eb",
+                    weight: 1.5,
+                    opacity: 1,
+                    fillOpacity: 1
+
+                });
+
+            },
+
+            onEachFeature: function (feature, layer) {
+
+                if (popupFunction) {
+
+                    layer.bindPopup(() => {
+
+                        return popupFunction(
+                            feature.properties
+                        );
+
+                    });
+
+                }
+
+            }
+
+        }).addTo(appMap);
+
+        accessPointsLayer.bringToFront();
+
+        console.log(
+            "Access points loaded:",
+            data.features.length
+        );
+
+    } catch (err) {
+
+        console.error("Error loading access points:", err);
+
+    }
+
+}
+
 async function loadBoundary() {
 
     try {
@@ -191,6 +264,143 @@ async function loadBoundary() {
         console.error("Error loading boundary:", err);
 
     }
+}
+
+function displayAccessPoints(data) {
+
+    if (accessPointsLayer) {
+
+        appMap.removeLayer(accessPointsLayer);
+
+    }
+
+    accessPointsLayer = L.geoJSON(data, {
+
+        pointToLayer: function (feature, latlng) {
+
+            return L.circleMarker(latlng, {
+
+                radius: 5,
+                color: "#ffffff",
+                fillColor: "#2563eb",
+                weight: 1.5,
+                opacity: 1,
+                fillOpacity: 1
+
+            });
+
+        }
+
+    }).addTo(appMap);
+
+    accessPointsLayer.bringToFront();
+
+}
+
+async function loadAccessPoints() {
+
+    try {
+
+        const response = await fetch(
+            "../cgi-bin/get_access_points.py"
+        );
+
+        if (!response.ok) {
+
+            throw new Error("Failed to load access points");
+
+        }
+
+        allAccessPointsData = await response.json();
+
+        displayAccessPoints(allAccessPointsData);
+
+        console.log(
+            "All access points loaded:",
+            allAccessPointsData.features.length
+        );
+
+    } catch (error) {
+
+        console.error(error);
+
+    }
+
+}
+
+async function loadAccessibleAccessPoints(datazone) {
+
+    const response = await fetch(
+        "../cgi-bin/get_accessible_access_points.py",
+        {
+            method: "POST",
+
+            headers: {
+                "Content-Type": "application/json"
+            },
+
+            body: JSON.stringify({
+                datazone: datazone
+            })
+        }
+    );
+
+    const data = await response.json();
+
+    if (!response.ok) {
+
+        throw new Error(data.error);
+
+    }
+
+    accessPointsData = data;
+
+    console.log(
+        "Accessible access points returned:",
+        data.features.length
+    );
+
+}
+
+function showAccessibleAccessPoints(walkingTime) {
+
+    if (!accessPointsData) {
+
+        return;
+
+    }
+
+    const filteredFeatures =
+        accessPointsData.features.filter(function (feature) {
+
+            return feature.properties.walking_minutes
+                <= walkingTime;
+
+        });
+
+    displayAccessPoints({
+
+        type: "FeatureCollection",
+        features: filteredFeatures
+
+    });
+
+}
+
+function resetAccessPoints() {
+
+    accessPointsData = null;
+
+    if (allAccessPointsData) {
+
+        displayAccessPoints(allAccessPointsData);
+
+    } else if (accessPointsLayer) {
+
+        accessPointsLayer.clearLayers();
+
+    }
+
 }
 
 function highlightFeatures(geojsonLayer, idColumn, selectedIds) {

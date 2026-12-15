@@ -11,10 +11,13 @@ NEIGHBOURHOOD_TABLE_NAME = "FB_20261209_NEIGHBOURHOODS_UPDATED_SIMD"
 
 features = []
 
-SCORE_COLUMNS = ["datazone","name","educations","employmen","health_","housing_","income_","simd_","crimes","meanveghe","meanspcou","meanarea_","meanconnct","meancanpy"]
+SCORE_COLUMNS = ["DATAZONE","NEIGHBOURHOOD_NAME","EDUCATION",
+"EMPLOYMENT","HEALTH","HOUSING","INCOME","SIMD",
+"CRIME","MEAN_5MIN_VEGHEALTH","MEAN_5MIN_SP_COUNT",
+"MEAN_5MIN_AREA","MEAN_5MIN_CONNECTIVITY",
+"MEAN_5MIN_CANOPY","GEOJSON"]
 
-
-
+ 
 #try:
 
 with connect() as conn:
@@ -28,28 +31,29 @@ with connect() as conn:
         cursor.execute(f"""
             SELECT
                 n.DATAZONE,
-                n.NAME,
+                n.NEIGHBOURHOOD_NAME,
                 n.EDUCATION,
                 n.EMPLOYMENT,
                 n.HEALTH,
                 n.HOUSING,
                 n.INCOME,
                 n.SIMD,
+                n.SERVICES_ACCESS,
                 n.CRIME,
                 n.MEAN_5MIN_VEGHEALTH,
                 n.MEAN_5MIN_SP_COUNT,
                 n.MEAN_5MIN_AREA,
                 n.MEAN_5MIN_CONNECTIVITY,
                 n.MEAN_5MIN_CANOPY,
-                n.GEOJSON,
+                n.GEOJSON
 
             FROM {table(NEIGHBOURHOOD_TABLE_NAME)} n
-            WHERE GEOJSON IS NOT NULL
+            WHERE n.GEOJSON IS NOT NULL
         """)
 
 
 
-        for  datazone,name,educations,employmen,health_,housing_,income_,simd_,crimes,meanveghe,meanspcou,meanarea_,meanconnct,meancanpy, geojson in cursor:
+        for  datazone,name,educations,employmen,health_,housing_,income_,simd_,services_access,crimes,meanveghe,meanspcou,meanarea_,meanconnct,meancanpy, geojson in cursor:
 
             features.append(
                 create_feature(
@@ -63,6 +67,7 @@ with connect() as conn:
                         "housing_": housing_,
                         "income_": income_,
                         "simd_": simd_,
+                        "services_access": services_access,
                         "crimes": crimes,
                         "meanveghe": meanveghe,
                         "meanspcou": meanspcou,
