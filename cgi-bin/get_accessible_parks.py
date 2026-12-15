@@ -123,7 +123,7 @@ def send_response(data, status="200 OK"):
 with connect() as conn:
     with conn.cursor() as cursor:
 
-        datazone = 'S01008581'  #read_selection() #'S01008581' # Example datazone for testing
+        datazone =  read_selection() #'S01008581' # Example datazone for testing
 
         rows = query_accessible_parks(cursor, datazone)
 
