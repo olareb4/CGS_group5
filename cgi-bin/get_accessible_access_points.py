@@ -62,8 +62,7 @@ def query_access_points(cursor, datazone):
         ) m
         JOIN {table(ACCESS_TABLE_NAME)} a
             ON m.UGS_ID= a.UGS_ID
-        WHERE a.X IS NOT NULL
-        AND a.Y IS NOT NULL
+        WHERE LOCATION_SOURCE = 'FB_20261123_UpdatedAccesses_wParks'
         ORDER BY m.walking_minutes
     """
 

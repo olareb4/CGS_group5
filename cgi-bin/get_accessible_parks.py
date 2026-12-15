@@ -52,29 +52,33 @@ def query_accessible_parks(cursor, datazone):
     sql = f"""
         SELECT
             p.UGS_ID,
-            p."name",
+            p.UGS_NAME,
             m.walking_minutes,
-            p."area_m2",
-            p."canopyscor",
-            p."veghealth",
-            p."canopycove",
-            p."sp_count",
-            p."mean_conne"
+            p.AREA_M2,
+            
+            p.VEG_HEALTH,
+            p.CANOPY_COVER,
+            p.SPECIES_COUNT,
+            p.MEAN_CONNECTIVITY,
+            p.SPECIES_COUNT_RANK,
+            p.AREA_RANK,
+            p.VEG_HEALTH_RANK,
+            p.CONNECTIVITY_RANK
 
         FROM (
             SELECT
                 UGS_ID,
-                MIN(TO_NUMBER(TIME_M)) AS walking_minutes
+                MIN(TO_NUMBER(TIME_MIN)) AS walking_minutes
 
             FROM {table(MATRIX_TABLE_NAME)}
 
-            WHERE "neighbourhood_id" = :datazone --this :datazone is pulled from selection
-
-            GROUP BY "greenspace_id"
+            WHERE DATAZONE = :datazone --this :datazone is pulled from selection
+            
+            GROUP BY UGS_ID
         ) m
 
         JOIN {table(PARK_TABLE_NAME)} p
-            ON m."greenspace_id" = p."ugs_id"
+            ON m.UGS_ID = p.UGS_ID
 
         WHERE m.walking_minutes <= 30
 
@@ -119,7 +123,7 @@ def send_response(data, status="200 OK"):
 with connect() as conn:
     with conn.cursor() as cursor:
 
-        datazone = read_selection() #'S01008581' # Example datazone for testing
+        datazone = 'S01008581'  #read_selection() #'S01008581' # Example datazone for testing
 
         rows = query_accessible_parks(cursor, datazone)
 

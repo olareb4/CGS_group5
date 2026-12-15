@@ -164,6 +164,8 @@ async function selectNeighbourhood(datazone) {
 
         accessColumns = data.columns;
 
+        await loadAccessibleAccessPoints(datazone);
+
         updateAccessibility();
 
     } catch (err) {
@@ -448,7 +450,7 @@ async function initialiseAccessibilityPage() {
         selectNeighbourhoodFromMap
     );
 
-    await loadAccessPoints();
+    //await loadAccessPoints();
 
     loadBoundary();
 

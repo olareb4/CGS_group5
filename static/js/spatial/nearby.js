@@ -298,7 +298,7 @@ async function initialiseAccessPage() {
 
     await loadParks(createAccessParkPopup);
 
-    await loadAccessPoints();
+    //await loadAccessPoints();
 
 
     loadBoundary();

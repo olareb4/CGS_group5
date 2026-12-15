@@ -59,6 +59,7 @@ with connect() as conn:
             
             ON p.UGS_ID = g.UGS_ID
             WHERE g.GEOJSON IS NOT NULL
+            AND p.UGS_CATEGORY NOT IN ('Allotments','Private Pleasure Gardens')
         """)
         features = []
         

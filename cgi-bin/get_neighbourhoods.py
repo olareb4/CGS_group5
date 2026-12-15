@@ -59,7 +59,7 @@ with connect() as conn:
                 create_feature(
                     geojson,
                     {
-                        "Datazone": datazone,
+                        "datazone": datazone,
                         "name": name,
                         "educations": educations,
                         "employmen": employmen,
