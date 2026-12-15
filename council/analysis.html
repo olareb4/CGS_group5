@@ -18,18 +18,23 @@
 <body data-site="council" data-page="analysis" data-root="../">
   <div id="site-header"></div>
 
-  <main id="main">
+<main id="main">
 
-      <div class="container">
-        <h1>Analysis &amp; Statistics</h1>
+  <div class="page-head">
+    <div class="container pb-2">
+      <h1>Analysis &amp; Statistics</h1>
+      <p class="measure">
+        Understanding how ecological values were calculated.
+      </p>
+    </div>
+  </div>
 
-        <p class="container">
-          Understanding how ecological values were calculated.
-        </p>
-      </div>
 
-      <div class="analysis-intro">
+</main>
 
+  <div class="container pb-2"> 
+    
+    <div class="analysis-intro">
         <p>
           Each publicly accessible greenspace was assessed using five
           ecological proxies: canopy cover, connectivity, extent,
@@ -75,8 +80,12 @@
           <h3>Selection of greenspaces</h3>
 
           <p class="mb-0">
-            Only publicly accessible greenspaces were included
-            in the analysis. Add golf courses etc here?
+           Only publicly accessible greenspaces, with no financial barrier to entry were selected for this analysis. 
+           This decision was guided by the Edinburgh City Council Open Space Audit, where access was indicated within 
+           the dataset. Golf courses were retained in the analysis, as a wealth of observational data can be obtained 
+           from these spaces due to the <a href="https://www.legislation.gov.uk/asp/2003/2/section/1?googsrc=ai-uk">Scottish Outdoor Access</a> laws in Scotland, meaning a visitor is free to pass through, whereas 
+           allotments, bowling greens and private leisure gardens were excluded, due to limited access, usually requiring 
+           membership or a key.  
           </p>
 
         </div>
@@ -323,7 +332,7 @@
       </section>
 
 
-      <!-- SECTION 4: DATA SOURCES -->
+      <!-- SECTION 4: DATA SOURCES - AI used to alphabetise -->
 
       <section id="data" class="analysis-section">
 
@@ -344,18 +353,18 @@
             <div class="method-body mt-3">
 
               <ul>
-                <li>Greenspace boundaries and access points: Ordnance Survey. (Accessible <a href="https://osdatahub.os.uk/data/downloads/open/OpenGreenspace?lang=en" target="_blank" rel="noopener noreferrer">here</a>)</li>
-                <li>Public accessibility: Edinburgh Open Space Audit.</li>
+                <li>Birds and insects observations: Global Biodiversity Information Facility (Accessible <a href="https://www.gbif.org/">here</a>)</li>
+                <li>Biodiversity sites: Edinburgh City Council Local Biodiversity Sites.(Accessible <a href="https://city-of-edinburgh-council-open-spatial-data-cityofedinburgh.hub.arcgis.com/datasets/cityofedinburgh::local-biodiversity-sites-2/explore?location=55.944035%2C-3.310923%2C1.00" target="_blank" rel="noopener noreferrer">here</a>)</li>
+                <li>Buildings: EDINA Digimap. (Accessible <a href="https://digimap.edina.ac.uk/roam/map/os" target="_blank" rel="noopener noreferrer">here</a>)</li>
                 <li>Canopy cover (DSM and DTM): Scottish LiDAR dataset. (Accessible <a href="https://remotesensingdata.gov.scot/data#/map" target="_blank" rel="noopener noreferrer">here</a>)</li>
-                <li>Vegetation health (B4 and B8): Sentinel-2 satellite imagery.(Accessible <a href="https://browser.dataspace.copernicus.eu/?zoom=5&lat=50.16282&lng=20.78613&demSource3D=%22MAPZEN%22&cloudCoverage=30&dateMode=SINGLE&panel=layers" target="_blank" rel="noopener noreferrer">here</a>)</li>
-                <li>Birds and insects observations: <a href="https://www.gbif.org/" target="_blank" rel="noopener noreferrer">GBIF</a>)</li>
-                <li>Tree records: Edinburgh City Council. (Accessible <a href="https://data.edinburghcouncilmaps.info/datasets/cityofedinburgh::trees/explore?location=55.909959%2C-3.269209%2C0.00" target="_blank" rel="noopener noreferrer">here</a>)</li>
+                <li>Greenspace boundaries and access points: Ordnance Survey. (Accessible <a href="https://osdatahub.os.uk/data/downloads/open/OpenGreenspace?lang=en" target="_blank" rel="noopener noreferrer">here</a>)</li>
                 <li>Neighbourhood deprivation: Scottish Index of Multiple Deprivation.(Accessible <a href="https://simd.scot/#/simd2020/BTTTFTT/13/-3.1985/55.9444/" target="_blank" rel="noopener noreferrer">here</a>)</li>
-                <li>Biodiversity sites: Edinburgh Local Biodiversity Sites.(Accessible <a href="https://city-of-edinburgh-council-open-spatial-data-cityofedinburgh.hub.arcgis.com/datasets/cityofedinburgh::local-biodiversity-sites-2/explore?location=55.944035%2C-3.310923%2C1.00" target="_blank" rel="noopener noreferrer">here</a>)</li>
-                <li>Buildings: Digimap. (Accessible <a href="https://digimap.edina.ac.uk/roam/map/os" target="_blank" rel="noopener noreferrer">here</a>)</li>
+                <li>Postcodes: Postcodes.io (Accessible <a href="https://postcodes.io/">here</a>)</li> 
+                <li>Public accessibility: Edinburgh City Council Open Space Audit. (Accessible <a href="https://data.edinburghcouncilmaps.info/datasets/cityofedinburgh::open-space-audit-2016/explore?showTable=true"> here</a>)</li>
                 <li>Roads: Ordnance Survey. (Accessible <a href="https://osdatahub.os.uk/data/downloads/open/OpenRoads" target="_blank" rel="noopener noreferrer">here</a>)</li>
+                <li>Tree records: Edinburgh City Council. (Accessible <a href="https://data.edinburghcouncilmaps.info/datasets/cityofedinburgh::trees/explore?location=55.909959%2C-3.269209%2C0.00" target="_blank" rel="noopener noreferrer">here</a>)</li>
+                <li>Vegetation health (B4 and B8): Sentinel-2 satellite imagery.(Accessible <a href="https://browser.dataspace.copernicus.eu/?zoom=5&lat=50.16282&lng=20.78613&demSource3D=%22MAPZEN%22&cloudCoverage=30&dateMode=SINGLE&panel=layers" target="_blank" rel="noopener noreferrer">here</a>)</li>
               </ul>
-
             </div>
 
           </details>
@@ -391,7 +400,7 @@
       </section>
 
 
-      <!-- REFERENCES -->
+      <!-- REFERENCES, AI used to tidy up link display -->
 
       <section id="references" class="analysis-section">
 
@@ -405,20 +414,19 @@
 
           <details>
 
-            <summary>View academic references</summary>
+            <summary>View main academic references</summary>
 
             <div class="method-body mt-3">
 
-              <ul>
-                <li>Beninde, J., Veith, M. and Hochkirch, A. (2015).</li>
-                <li>Casalegno et al. (2017).</li>
-                <li>Grafius et al. (2017).</li>
-                <li>King and Eckersley (2019).</li>
-                <li>Koen et al. (2014).</li>
-                <li>Li et al. (2019).</li>
-                <li>Pettorelli et al. (2005).</li>
-                <li>Rouse et al. (1974).</li>
-              </ul>
+            <ul>
+              <li>Beninde, J., Veith, M. and Hochkirch, A. (2015) 'Biodiversity in cities needs space: a meta-analysis of factors determining intra-urban biodiversity variation', <em>Ecology Letters</em>, 18(6), pp. 581–592. Accessible at: <a href="https://doi.org/10.1111/ele.12427" target="_blank" rel="noopener noreferrer">https://doi.org/10.1111/ele.12427</a></li>
+              <li>Casalegno, S., Anderson, K., Hancock, S., & Gaston, K. J. (2017). Improving models of urban greenspace: From vegetation surface cover to volumetric survey, using waveform laser scanning. <em>Methods in Ecology and Evolution</em>, 8(11), 1443-1452. Accessible at: <a href="https://doi.org/10.1111/2041-210x.12794" target="_blank" rel="noopener noreferrer">https://doi.org/10.1111/2041-210x.12794</a></li>
+              <li>Grafius, D.R., Corstanje, R., Siriwardena, G.M., Plummer, K.E. and Harris, J.A. (2017) 'A bird's eye view: using circuit theory to study urban landscape connectivity for birds', <em>Landscape Ecology</em>, 32(9), pp. 1771–1787. Accessible at: <a href="https://doi.org/10.1007/s10980-017-0548-1" target="_blank" rel="noopener noreferrer">https://doi.org/10.1007/s10980-017-0548-1</a></li>
+              <li>Li, E., Parker, S.S., Pauly, G.B., Randall, J.M., Brown, B.V. and Cohen, B.S. (2019) 'An urban biodiversity assessment framework that combines an urban habitat classification scheme and citizen science data', <em>Frontiers in Ecology and Evolution</em>, 7, article 277. Accessible at: <a href="https://doi.org/10.3389/fevo.2019.00277" target="_blank" rel="noopener noreferrer">https://doi.org/10.3389/fevo.2019.00277</a></li>
+              <li>Pettorelli, N., Vik, J. O., Mysterud, A., Gaillard, J.-M., Tucker, C. J., & Stenseth, N. Chr. (2005). Using the satellite-derived NDVI to assess ecological responses to environmental change. <em>Trends in Ecology & Evolution</em>, 20(9), 503–510. Accessible at: <a href="https://doi.org/10.1016/j.tree.2005.05.011" target="_blank" rel="noopener noreferrer">https://doi.org/10.1016/j.tree.2005.05.011</a></li>
+              <li>Rouse, J. W., Haas, R. H., Deering, D. W., Schell, J. A., & Harlan, J. C. (1974). Monitoring the vernal advancement and retrogradation (green wave effect) of natural vegetation. <em>NTRS NASA</em>. Accessible at: <a href="https://ntrs.nasa.gov/citations/19750020419" target="_blank" rel="noopener noreferrer">https://ntrs.nasa.gov/citations/19750020419</a></li>
+            </ul>
+
 
             </div>
 
