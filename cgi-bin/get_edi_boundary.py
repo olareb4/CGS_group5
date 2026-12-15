@@ -7,7 +7,7 @@ from get_json import (
     create_feature_collection
 )
 
-BOUNDARY_TABLE_NAME = "FB_20261211_EDINBURGH_BOUNDARY_TILED"
+BOUNDARY_TABLE_NAME = "FB_20261211_EDINBURGH_BOUNDARY"
 
 features = []
 

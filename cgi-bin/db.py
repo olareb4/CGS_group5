@@ -26,7 +26,7 @@ def table(name,column = None):
     if column == None:
         return TABLE_OWNER + "." + name
     else:
-        return TABLE_OWNER +"."+name+'."'+column+'"' #note the speech marks - important for the column name!
+        return TABLE_OWNER +"."+name+'.'+column 
 
 def get_param(name, default=None):
     
