@@ -27,24 +27,23 @@ with connect() as conn:
        
         cursor.execute(f"""
             SELECT
-                {table(NEIGHBOURHOOD_TABLE_NAME, "datazone")},
-                {table(NEIGHBOURHOOD_TABLE_NAME, "name")},
-                {table(NEIGHBOURHOOD_TABLE_NAME, "educations")},
-                {table(NEIGHBOURHOOD_TABLE_NAME, "employmen")},
-                {table(NEIGHBOURHOOD_TABLE_NAME, "health_")},
-                {table(NEIGHBOURHOOD_TABLE_NAME, "housing_")},
-                {table(NEIGHBOURHOOD_TABLE_NAME, "income_")},
-                {table(NEIGHBOURHOOD_TABLE_NAME, "simd_")},
-                {table(NEIGHBOURHOOD_TABLE_NAME, "crimes")},
-                {table(NEIGHBOURHOOD_TABLE_NAME, "meanveghe")},
-                {table(NEIGHBOURHOOD_TABLE_NAME, "meanspcou")},
-                {table(NEIGHBOURHOOD_TABLE_NAME, "meanarea_")},
-                {table(NEIGHBOURHOOD_TABLE_NAME, "meanconnct")},
-                {table(NEIGHBOURHOOD_TABLE_NAME, "meancanpy")},
+                n.DATAZONE,
+                n.NAME,
+                n.EDUCATION,
+                n.EMPLOYMENT,
+                n.HEALTH,
+                n.HOUSING,
+                n.INCOME,
+                n.SIMD,
+                n.CRIME,
+                n.MEAN_5MIN_VEGHEALTH,
+                n.MEAN_5MIN_SP_COUNT,
+                n.MEAN_5MIN_AREA,
+                n.MEAN_5MIN_CONNECTIVITY,
+                n.MEAN_5MIN_CANOPY,
+                n.GEOJSON,
 
-        
-                GEOJSON
-            FROM {table(NEIGHBOURHOOD_TABLE_NAME)}
+            FROM {table(NEIGHBOURHOOD_TABLE_NAME)} n
             WHERE GEOJSON IS NOT NULL
         """)
 
@@ -56,7 +55,7 @@ with connect() as conn:
                 create_feature(
                     geojson,
                     {
-                        "datazone": datazone,
+                        "Datazone": datazone,
                         "name": name,
                         "educations": educations,
                         "employmen": employmen,

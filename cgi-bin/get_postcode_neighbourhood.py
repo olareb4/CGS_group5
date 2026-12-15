@@ -41,11 +41,11 @@ def query_neighbourhood(cursor, postcode):
 
     sql = f"""
         SELECT DISTINCT
-            {table(POSTCODE_TABLE_NAME,"DataZone")}
+            p.DATAZONE
 
-        FROM {table(POSTCODE_TABLE_NAME)}
+        FROM {table(POSTCODE_TABLE_NAME)} p
 
-        WHERE REPLACE(UPPER("Name"), ' ', '') = :postcode
+        WHERE REPLACE(UPPER(p.POSTCODE), ' ', '') = :postcode
     """
 
     

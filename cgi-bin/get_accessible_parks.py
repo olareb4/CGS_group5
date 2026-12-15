@@ -51,7 +51,7 @@ def query_accessible_parks(cursor, datazone):
 
     sql = f"""
         SELECT
-            p."ugs_id",
+            p.UGS_ID,
             p."name",
             m.walking_minutes,
             p."area_m2",
@@ -63,8 +63,8 @@ def query_accessible_parks(cursor, datazone):
 
         FROM (
             SELECT
-                "greenspace_id",
-                MIN(TO_NUMBER("time_m")) AS walking_minutes
+                UGS_ID,
+                MIN(TO_NUMBER(TIME_M)) AS walking_minutes
 
             FROM {table(MATRIX_TABLE_NAME)}
 

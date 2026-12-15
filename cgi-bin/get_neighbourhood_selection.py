@@ -73,19 +73,19 @@ def query_selection(cursor, ids):
 
     sql = f"""
         SELECT
-            n."datazone",
-            n."name",
-            n."simd_",
-            n."meanveghe",
-            n."meancanpy",
-            n."meanconnct",
-            n."meanspcou"
+            n.DATAZONE,
+            n.NAME,
+            n.SIMD,
+            n.MEAN_5MIN_VEGHEALTH,
+            n.MEAN_5MIN_CANOPY,
+            n.MEAN_5MIN_CONNECTIVITY,
+            n.MEAN_5MIN_SP_COUNT
 
         FROM {table(NEIGHBOURHOOD_TABLE_NAME)} n
 
-        WHERE n."datazone" IN ({bind_values})
+        WHERE n.DATAZONE IN ({bind_values})
 
-        ORDER BY n."name"
+        ORDER BY n.NAME
     """
 
     print("SQL:", sql, file=sys.stderr)

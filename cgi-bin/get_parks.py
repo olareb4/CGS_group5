@@ -10,7 +10,7 @@ from get_json import (
     create_feature_collection
 )
 
-PARK_TABLE_NAME =    "FB_20261210_UGS_SCORES"
+PARK_TABLE_NAME = "FB_20261210_UGS_SCORES"
 POLYGON_TABLE_NAME = "FB_20261112_UGS_POLYGONS"
 
 SCORE_COLUMNS = [
@@ -37,18 +37,18 @@ with connect() as conn:
             
            
             SELECT
-                p."ugs_id",
-                p."name",
-                p."canopyscor",
-                p."veghealth",
-                p."canopycove",
-                p."sp_count",
-                p."mean_conne",
+                p.UGS_ID,
+                p.NAME,
+                p.CANOPY_SCORE,
+                p.VEG_HEALTH,
+                p.CANOPY_COVER,
+                p.SPECIES_COUNT,
+                p.MEAN_CONNECTIVITY,
                 g.GEOJSON
             FROM {table(PARK_TABLE_NAME)} p 
             JOIN {table(POLYGON_TABLE_NAME)} g
             
-            ON p."ugs_id" = g.UGS_ID
+            ON p.UGS_ID = g.UGS_ID
             WHERE g.GEOJSON IS NOT NULL
         """)
         features = []
