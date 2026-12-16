@@ -1,5 +1,10 @@
 let areaLayer = null;  // the current postcode marker
   
+
+//on the community's home page, 
+// we use these postcode functions, 
+// but we don't have a map. This
+//function accounts for that
 function hasMap() {
 
     return typeof appMap !== "undefined" && appMap !== null;
@@ -33,6 +38,7 @@ async function lookupPostcode(postcode) {
 async function showPostcodeOnMap(postcode) {
   const pc = await lookupPostcode(postcode);
 
+  //this is the red symbol pointer for the postcode
   if (areaLayer) { appMap.removeLayer(areaLayer); }
       const postcodeIcon = L.divIcon({
 
@@ -99,11 +105,6 @@ function showCurrentArea(postcode) {
     if (areaLayer) { appMap.removeLayer(areaLayer); areaLayer = null; }
     if (typeof window.onPostcodeCleared === "function") { window.onPostcodeCleared(); }
     
-    if (typeof window.onPostcodeCleared === "function") {
-
-        window.onPostcodeCleared();
-
-    }
     appMap.fitBounds(EDINBURGH_BOUNDS);
     note.remove();
   });

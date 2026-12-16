@@ -41,7 +41,7 @@ function createScoreBar(label, value, min, max, reverse = false) {
     // Ranks do not need decimal places
     const decimals = reverse ? 0 : 2;
 
-    // Red = poor, yellow = middle, green = good
+    //Text of labels
     const colour = "#262927";//`hsl(${percentage * 1.2}, 65%, 35%)`;
 
     return `
@@ -72,6 +72,8 @@ function createScoreBar(label, value, min, max, reverse = false) {
     `;
 }
 
+//these our our popups when a user clicks on a park
+
 function createAccessParkPopup(properties, ranges) {
 
     const metrics = {
@@ -81,96 +83,32 @@ function createAccessParkPopup(properties, ranges) {
         mean_conne: "Connectivity"
     };
 
-    const popup = createScorePopup(
-        properties,
-        ranges,
-        metrics,
-        "Greenspace"
-    );
+    const popup = document.createElement("div");
+    popup.className = "park-popup";
 
+    // Greenspace name
+    const heading = document.createElement("h3");
+    heading.textContent = properties.name || "Greenspace";
+    popup.appendChild(heading);
+
+    // Greenspace area
     const area = document.createElement("p");
     area.className = "park-area";
 
     area.textContent = properties.area == null
         ? "Area: No data"
-        : "Area: " + (Number(properties.area)).toFixed(2) + " m²";
+        : "Area: " + Number(properties.area).toFixed(2) + " m²";
 
-    popup.querySelector("h3").after(area);
+    popup.appendChild(area);
 
-    return popup;
-}
-
-function createParkPopup(properties, ranges) {
-
-    const metrics = {
-        canopyscor: "Canopy score",
-        veghealth: "Vegetation health",
-        canopycove: "Canopy coverage",
-        sp_count: "Species count",
-        mean_conne: "Mean connectivity",
-        area_m2: "Extent"
-    };
-
-    return createScorePopup(
-        properties,
-        ranges,
-        metrics,
-        "Unnamed park"
-    );
-}
-
-function createNeighbourhoodPopup(properties, ranges) {
-
-    const metrics = {
-        canopyscor: "Canopy score",
-        veghealth: "Vegetation health",
-        canopycove: "Canopy coverage",
-        sp_count: "Species count",
-        mean_conne: "Mean connectivity"
-    };
-
-    const popup = createScorePopup(
-        properties,
-        ranges,
-        metrics,
-        "Unnamed neighbourhood"
-    );
-
-    // Add SIMD information
-    const simdHeading = document.createElement("p");
-    simdHeading.className = "park-subtitle";
-    simdHeading.textContent = "Socioeconomic context";
-    popup.appendChild(simdHeading);
-
-    const simd = document.createElement("p");
-
-    simd.textContent = properties.simd_decile == null
-        ? "SIMD: No data"
-        : "SIMD decile: " + properties.simd_decile + " / 10";
-
-    popup.appendChild(simd);
-
-    return popup;
-}
-
-
-function createScorePopup(properties, ranges, metrics, fallbackName) {
-
-    const popup = document.createElement("div");
-    popup.className = "park-popup";
-
-    const heading = document.createElement("h3");
-    heading.textContent = properties.name || fallbackName;
-    popup.appendChild(heading);
-
+    // Subtitle
     const subtitle = document.createElement("p");
     subtitle.className = "park-subtitle";
     subtitle.textContent = "Greenspace Performance:";
     popup.appendChild(subtitle);
 
+    // Generate ecological score bars
     for (const [key, label] of Object.entries(metrics)) {
-
-        const reverse = key.endsWith("_rank");
 
         popup.insertAdjacentHTML(
             "beforeend",
@@ -178,11 +116,13 @@ function createScorePopup(properties, ranges, metrics, fallbackName) {
                 label,
                 properties[key],
                 ranges?.[key]?.min,
-                ranges?.[key]?.max,
-                reverse
+                ranges?.[key]?.max
             )
         );
+
     }
 
     return popup;
+
 }
+

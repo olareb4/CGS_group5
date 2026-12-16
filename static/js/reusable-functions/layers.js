@@ -1,10 +1,7 @@
+//these are all the layers we show on the map
 let parksLayer = null;
 let neighbourhoodsLayer = null;
 let boundaryLayer = null;
-
-let allAccessPointsData = null;
-
-
 let accessPointsData = null;
 
 
@@ -12,34 +9,14 @@ let parkScoreRanges = {};
 
 let accessPointsLayer = L.featureGroup();
 
-//delay the label
-function bindDelayedTooltip(layer, label, delay = 1000) {
 
-    let hoverTimer = null;
+//for the map layer controller -we give the layer a name
+function registerMapLayer(layer, name) {
 
-    const tooltip = L.tooltip({
-        direction: "center",
-        permanent: false,
-        interactive: false
-    }).setContent(label);
+    if (layerControl) {
 
-    layer.on("mouseover", function (e) {
-
-        clearTimeout(hoverTimer);
-
-        hoverTimer = setTimeout(function () {
-            tooltip.setLatLng(e.latlng);
-            tooltip.addTo(appMap);
-        }, delay);
-
-    });
-
-    layer.on("mouseout click remove", function () {
-
-        clearTimeout(hoverTimer);
-        tooltip.remove();
-
-    });
+        layerControl.addOverlay(layer, name);
+    }
 }
 
 //here we add the Parks Layer
@@ -48,8 +25,10 @@ async function loadParks(popupFunction = null) {
 
 
     try {
+        //here we fetch the results of our get_parks.py which queried the SQL database
         const response = await fetch("../cgi-bin/get_parks.py");
 
+        
         if (!response.ok) {
             throw new Error("Failed to load parks");
         }
@@ -58,7 +37,7 @@ async function loadParks(popupFunction = null) {
 
         parkScoreRanges = data.score_ranges;
 		
-		/*updated to include score bar*/
+		//park symbology
         parksLayer = L.geoJSON(data, {
 
 			style: {
@@ -68,6 +47,7 @@ async function loadParks(popupFunction = null) {
 				fillOpacity: 0.5
 			},
 
+            //popup function using score ranges- for ecological scores
 			onEachFeature: function (feature, layer) {
 
                  if (popupFunction) {
@@ -87,25 +67,21 @@ async function loadParks(popupFunction = null) {
 
                 }
 
-				/*const popup = createParkPopup(
-					feature.properties,
-					data.score_ranges
-				);
 
-				layer.bindPopup(popup, {
-					minWidth: 260,
-					maxWidth: 340,
-					className: "park-score-popup"
-				});*/
-
+                //this is for the label
 				const label = document.createElement("span");
                 label.textContent = feature.properties.name;
 
-                bindDelayedTooltip(layer, label);
+                layer.bindTooltip(label, {
+                    direction: "center",
+                    permanent: false
+                });
 
 			}
 
 		}).addTo(appMap);
+
+        //we register for the layout controller
         registerMapLayer(
             parksLayer,
             "Greenspaces"
@@ -117,19 +93,12 @@ async function loadParks(popupFunction = null) {
     }
 }
 
-//for the map legend
-function registerMapLayer(layer, name) {
 
-    if (layerControl) {
-
-        layerControl.addOverlay(layer, name);
-    }
-}
-
+//this function gets our neighbourhoods
 async function loadNeighbourhoods(
     popupFunction = null,
     clickFunction = null
-) {
+    ) {
 
     try {
 
@@ -203,7 +172,7 @@ async function loadNeighbourhoods(
     }
 }
 
-
+//this function gets our boundary
 async function loadBoundary() {
 
     try {
@@ -230,8 +199,6 @@ async function loadBoundary() {
             interactive: false
 
         }).addTo(appMap);
-
-    
 
     } catch (err) {
 
@@ -260,6 +227,7 @@ function displayAccessPoints(data) {
 
     });
 
+    //our access points layer is linked to our parks layer, so we put it in the parks function
     accessPointsLayer.addLayer(points);
 
     if (!appMap.hasLayer(accessPointsLayer)) {
@@ -268,6 +236,7 @@ function displayAccessPoints(data) {
 
     }
 
+    //always in front - as first layer
     accessPointsLayer.bringToFront();
 
 }
@@ -290,6 +259,10 @@ async function loadAccessibleAccessPoints(selectedIds) {
 
     }
 
+    //unlike the previous layers, this layer sends a POST request, 
+    // since we are sending to Python the ids of all the greenspaces 
+    // we have selected/showing on the screen, and then 
+    // these IDs are used to query and return access points from python
     const response = await fetch(
         "../cgi-bin/get_accessible_access_points.py",
         {
@@ -321,38 +294,10 @@ async function loadAccessibleAccessPoints(selectedIds) {
 
     displayAccessPoints(data);
 
-    console.log(
-        "Access points displayed:",
-        data.features.length
-    );
 
 }
 
-function showAccessibleAccessPoints(walkingTime) {
-
-    if (!accessPointsData) {
-
-        return;
-
-    }
-
-    const filteredFeatures =
-        accessPointsData.features.filter(function (feature) {
-
-            return feature.properties.walking_minutes
-                <= walkingTime;
-
-        });
-
-    displayAccessPoints({
-
-        type: "FeatureCollection",
-        features: filteredFeatures
-
-    });
-
-}
-
+//here we clear access points
 function resetAccessPoints() {
 
     accessPointRequest++;
@@ -361,6 +306,7 @@ function resetAccessPoints() {
 
 }
 
+//this function highlights features as selected in from our tables on the html page
 function highlightFeatures(geojsonLayer, idColumn, selectedIds) {
 
     const ids = new Set(selectedIds);
@@ -371,6 +317,7 @@ function highlightFeatures(geojsonLayer, idColumn, selectedIds) {
 
         if (ids.has(id)) {
 
+            //this is our selection colour
             layer.setStyle({
 
                 color: "#ada316",
@@ -391,7 +338,7 @@ function highlightFeatures(geojsonLayer, idColumn, selectedIds) {
 }
 
 
-
+//as above - we zoom to the feature if clicked on the table
 function focusFeature(geojsonLayer, idColumn, selectedId) {
 
     geojsonLayer.eachLayer(function (layer) {

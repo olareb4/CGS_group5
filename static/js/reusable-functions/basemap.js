@@ -2,8 +2,9 @@ console.log("basemap.js loaded");
 
 let appMap = null;     // the Leaflet map, if this page has <div id="map">
 
-let layerControl = null;
+let layerControl = null; //layer control for leaflet
 
+//this centres the map on a bouding box around edinburgh
 const EDINBURGH_BOUNDS = L.latLngBounds([55.86, -3.5], [56.02, -3.05]);
 
 
@@ -29,7 +30,7 @@ appMap = L.map("map", {
     attribution: "&copy; OpenStreetMap contributors"
   }).addTo(appMap);
 
-  layerControl = L.control.layers(
+  layerControl = L.control.layers( //empty layer controller initialised
         {},
         {},
         {
@@ -38,7 +39,7 @@ appMap = L.map("map", {
         }
     ).addTo(appMap);
 
-    appMap.on("overlayadd", function (event) {
+    appMap.on("overlayadd", function (event) { //add parks and neighbourhood to layer controller
 
         if (event.layer === parksLayer) {
 
@@ -54,11 +55,4 @@ appMap = L.map("map", {
 
     });
 
-    // Register access points
-    
-    
-  
-   //loadParks();//here we load the parks
-   //loadNeighbourhoods();
-   //loadMapLayers(); //load both layers and add the layer control
 }
