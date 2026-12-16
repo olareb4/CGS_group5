@@ -12,6 +12,35 @@ let accessPointsData = null;
 let parkScoreRanges = {};
 
 
+//delay the label
+function bindDelayedTooltip(layer, label, delay = 1000) {
+
+    let hoverTimer = null;
+
+    const tooltip = L.tooltip({
+        direction: "center",
+        permanent: false,
+        interactive: false
+    }).setContent(label);
+
+    layer.on("mouseover", function (e) {
+
+        clearTimeout(hoverTimer);
+
+        hoverTimer = setTimeout(function () {
+            tooltip.setLatLng(e.latlng);
+            tooltip.addTo(appMap);
+        }, delay);
+
+    });
+
+    layer.on("mouseout click remove", function () {
+
+        clearTimeout(hoverTimer);
+        tooltip.remove();
+
+    });
+}
 
 //here we add the Parks Layer
 async function loadParks(popupFunction = null) {
@@ -70,12 +99,9 @@ async function loadParks(popupFunction = null) {
 				});*/
 
 				const label = document.createElement("span");
-				label.textContent = feature.properties.name;
+                label.textContent = feature.properties.name;
 
-				layer.bindTooltip(label, {
-					direction: "center",
-					permanent: false
-				});
+                bindDelayedTooltip(layer, label);
 
 			}
 
@@ -280,10 +306,10 @@ function displayAccessPoints(data) {
 
             return L.circleMarker(latlng, {
 
-                radius: 5,
-                color: "#ffffff",
-                fillColor: "#2563eb",
-                weight: 1.5,
+                radius: 3,
+                color: "#050101",
+                fillColor: "#fafafa",
+                weight: 0.75,
                 opacity: 1,
                 fillOpacity: 1
 
@@ -437,10 +463,10 @@ function highlightFeatures(geojsonLayer, idColumn, selectedIds) {
 
             layer.setStyle({
 
-                color: "#15803d",
-                fillColor: "#22c55e",
+                color: "#ada316",
+                fillColor: "#ffd900",
                 fillOpacity: 0.4,
-                weight: 3
+                weight: 2
 
             });
 
@@ -453,6 +479,8 @@ function highlightFeatures(geojsonLayer, idColumn, selectedIds) {
     });
 
 }
+
+
 
 function focusFeature(geojsonLayer, idColumn, selectedId) {
 
