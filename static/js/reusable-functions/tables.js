@@ -17,8 +17,7 @@ function renderTable(
     tbody.replaceChildren();
 
 
-    // Create the column headings
-
+    //create the column headings
     const headerRow = document.createElement("tr");
 
     for (const key in columns) {
@@ -34,8 +33,7 @@ function renderTable(
     thead.appendChild(headerRow);
 
 
-    // Create the data rows
-
+    //create the data rows
     for (const row of rows) {
 
         const tr = document.createElement("tr");
@@ -52,7 +50,7 @@ function renderTable(
 
                 td.textContent = "—";
 
-            // Apply decimal precision
+            //apply decimal precision based on parameter
 
             } else if (
                 key in precision &&

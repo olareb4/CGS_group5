@@ -284,53 +284,7 @@ function updateAccessibility() {
     showAccessibilityAverages();
 }
 
-//controls visibility f greenspaces
-function highlightAccessibleParks(selectedIds) {
-
-    const ids = new Set(
-        selectedIds.map(id => String(id).trim())
-    );
-
-    const displayedParkIds = new Set();
-
-    parksLayer.eachLayer(function (layer) {
-
-        const id = String(
-            layer.feature.properties.id
-        ).trim();
-
-        
-            //if park has an id from our list... then we display them
-        if (ids.has(id)) {
-
-            displayedParkIds.add(id);
-
-            layer.setStyle({
-                color: "#166534",
-                fillColor: "#22c55e",
-                opacity: 1,
-                fillOpacity: 0.65,
-                weight: 2
-            });
-
-            layer.bringToFront();
-
-        } else {
-            //rather than deleting non-needed parks, we just change them to be invisible/transaprent
-            layer.setStyle({
-                opacity: 0,
-                fillOpacity: 0
-            });
-
-        }
-
-    });
-
-    parksLayer.bringToFront();
-
-    return Array.from(displayedParkIds);
-
-}
+/
 
 //this function gets our weighted mean average scores
 function showAccessibilityAverages() {
@@ -545,8 +499,7 @@ async function initialiseAccessibilityPage() {
     });
 
 
-    // Clear selection
-
+    //clear selection
     document.getElementById(
         "clear-access"
     ).addEventListener("click", clearAccessibility);

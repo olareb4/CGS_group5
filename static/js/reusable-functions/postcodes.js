@@ -11,12 +11,14 @@ function hasMap() {
 
 }
 
-// uses postcodes from postcodes.io
+// uses postcodes from postcodes.io - turns it into geographical coordinates
 async function lookupPostcode(postcode) {
   const clean = postcode.trim().replace(/\s+/g, "");
   if (!clean) { throw new Error("Enter a postcode, for example EH8 8AS."); }
 
   let data;
+
+  //here we query API
   try {
     const response = await fetch("https://api.postcodes.io/postcodes/" + encodeURIComponent(clean));
     data = await response.json();
@@ -24,10 +26,15 @@ async function lookupPostcode(postcode) {
     throw new Error("The postcode service can't be reached. Check your connection and try again.");
   }
 
+  //here we validate API response
   if (data.status !== 200 || data.result.latitude === null) {
     throw new Error("That postcode wasn't found. Check it and try again.");
   }
+
+  //here we extract information from API - just long and lat is eesesntial, as well as the postcode
   const result = { postcode: data.result.postcode, lat: data.result.latitude, lon: data.result.longitude };
+  
+  //check that the above result is in Edinburghbounds
   if (!EDINBURGH_BOUNDS.contains([result.lat, result.lon])) {
     throw new Error(result.postcode + " is outside Edinburgh. Try an EH postcode in the city.");
   }
@@ -36,9 +43,11 @@ async function lookupPostcode(postcode) {
 
 // shows postcode on map
 async function showPostcodeOnMap(postcode) {
+
+  //retrieve the coordinates from earlier
   const pc = await lookupPostcode(postcode);
 
-  //this is the red symbol pointer for the postcode
+  //this is the red symbol pointer for the postcode. we remove it first if it already exists
   if (areaLayer) { appMap.removeLayer(areaLayer); }
       const postcodeIcon = L.divIcon({
 
@@ -69,6 +78,7 @@ async function showPostcodeOnMap(postcode) {
 
     });
 
+    //add marker to map
     areaLayer = L.marker([pc.lat, pc.lon], {
 
         icon: postcodeIcon,
@@ -77,6 +87,7 @@ async function showPostcodeOnMap(postcode) {
     }).addTo(appMap);
   areaLayer.bindPopup("<h3>" + pc.postcode + "</h3><p class='mb-0'>Your search location</p>", { maxWidth: 320 });
 
+  //here we trigger the accessibility analysis - if a postcode is found, onPostcodeFound function is triggered
   if (typeof window.onPostcodeFound === "function") {
     try { await window.onPostcodeFound(pc); } catch (err) { console.error(err); }
   } else {
@@ -84,21 +95,29 @@ async function showPostcodeOnMap(postcode) {
     areaLayer.openPopup();
   }
 
+  //we store the postcode in sessinostorage
   try { sessionStorage.setItem("lastPostcode", pc.postcode); } catch (err) {}
   showCurrentArea(pc.postcode);
   return pc;
 }
 
+
 function showCurrentArea(postcode) {
+
+  //this is the postcode search form
   const panelSearch = document.querySelector(".map-panel .js-postcode-search");
   if (!panelSearch) { return; }
   let note = document.getElementById("currentArea");
+
+  //if no note, we create one
   if (!note) {
     note = document.createElement("p");
     note.id = "currentArea";
     note.className = "current-area";
     panelSearch.parentElement.appendChild(note);
   }
+
+  //this note includes the clear area button
   note.innerHTML = "Showing <strong>" + postcode + "</strong>. <button type='button' class='btn btn-link p-0 align-baseline' id='clearArea'>Clear</button>";
   document.getElementById("clearArea").addEventListener("click", function () {
     try { sessionStorage.removeItem("lastPostcode"); } catch (err) {}
@@ -110,17 +129,22 @@ function showCurrentArea(postcode) {
   });
 }
 
+//this sets up postcode functionality when page loads
 function initialisePostcodes() {//we wrap it in 1 function
 
     
-    // search form
+    // search form query
     document.querySelectorAll(".js-postcode-search").forEach(function (form) {
     form.addEventListener("submit", async function (e) {
+
+      //we prevent default so page doesnt reload
         e.preventDefault();
         const input = form.querySelector("input");
         const message = form.parentElement.querySelector(".js-search-message");
         if (message) { message.textContent = "Searching…"; message.className = "js-search-message small mt-2 text-muted-strong"; }
         try {
+
+          //based on earlire function - if our page has a map in it, we run below code, else we redirect to nearby.html
         if (hasMap()) {
             await showPostcodeOnMap(input.value);
             if (message) { message.textContent = ""; }
@@ -134,11 +158,12 @@ function initialisePostcodes() {//we wrap it in 1 function
     });
     });
 
+    //restores postcode form previous session or page url
     let startPostcode = null;
     if (hasMap()) {
-    let remembered = null;
+      let remembered = null;
     try { remembered = sessionStorage.getItem("lastPostcode"); } catch (err) {}
-    startPostcode = new URLSearchParams(window.location.search).get("postcode") || remembered;
+     startPostcode = new URLSearchParams(window.location.search).get("postcode") || remembered;
 
     if (startPostcode) {
         const panelInput = document.querySelector(".js-postcode-search input");
@@ -150,7 +175,7 @@ function initialisePostcodes() {//we wrap it in 1 function
     }
     }
 
-
+    //here we configure the welcome modal of the postcode
     const modalEl = document.getElementById("postcodeModal");
     if (modalEl) {
     const modal = bootstrap.Modal.getOrCreateInstance(modalEl);
