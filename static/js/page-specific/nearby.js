@@ -268,51 +268,6 @@ function createAccessParkPopup(properties, ranges) {
 
 }
 
-function highlightAccessibleParks(selectedIds) {
-
-    const ids = new Set(
-        selectedIds.map(id => String(id).trim())
-    );
-
-    const displayedParkIds = new Set();
-
-    parksLayer.eachLayer(function (layer) {
-
-        const id = String(
-            layer.feature.properties.id
-        ).trim();
-
-        if (ids.has(id)) {
-
-            displayedParkIds.add(id);
-
-            layer.setStyle({
-                color: "#166534",
-                fillColor: "#22c55e",
-                opacity: 1,
-                fillOpacity: 0.65,
-                weight: 2
-            });
-
-            layer.bringToFront();
-
-        } else {
-
-            layer.setStyle({
-                opacity: 0,
-                fillOpacity: 0
-            });
-
-        }
-
-    });
-
-    parksLayer.bringToFront();
-
-    return Array.from(displayedParkIds);
-
-}
-
 
 
 function clearAccessibility() {

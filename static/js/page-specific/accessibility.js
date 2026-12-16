@@ -1,15 +1,8 @@
 let selectedNeighbourhood = null;
-
 let accessibleParks = [];
-
 let filteredParks = [];
-
 let accessColumns = {};
-
 let walkingTime = 5;
-
-let accessPopup = null;
-
 let accessRequest = 0;
 
 
@@ -26,7 +19,7 @@ const ACCESS_PRECISION = {
 
 };
 
-
+//what we show on the popup
 const ACCESS_METRICS = {
 
    
@@ -42,18 +35,21 @@ const ACCESS_METRICS = {
 
 };
 
+
+//populates the neighbourhood dropdown with list of neighbourhoods 
 function populateNeighbourhoodDropdown() {
 
     const dropdown = document.getElementById(
         "neighbourhood-select"
     );
 
+    //here we loop through a created JS Map structure and populate it with neighbourhood information
     const neighbourhoods = new Map();
 
     neighbourhoodsLayer.eachLayer(function (layer) {
 
         const properties = layer.feature.properties;
-
+            //set removes duplicates
         neighbourhoods.set(
             properties.datazone,
             properties.name
@@ -69,26 +65,28 @@ function populateNeighbourhoodDropdown() {
 
     });
 
+    //here we loop through and create html option for each neighbourhood
     for (const [id, name] of sortedNeighbourhoods) {
 
         const option = document.createElement("option");
 
         option.value = id;
-
         option.textContent = name;
-
         dropdown.appendChild(option);
 
     }
 
 }
 
+
+//selects enighbourhood after user clicks
 function selectNeighbourhoodFromMap(feature, layer) {
 
     selectNeighbourhood(feature.properties.datazone);
 
 }
 
+//function to select neighbourhood
 async function selectNeighbourhood(datazone) {
 
     if (!datazone) {
@@ -96,37 +94,32 @@ async function selectNeighbourhood(datazone) {
         clearAccessibility();
 
         return;
-
     }
-
+    //we need ot keep track of requests, in case user keeps clicking
     const requestId = ++accessRequest;
 
     selectedNeighbourhood = datazone;
 
     document.getElementById(
         "neighbourhood-select"
-    ).value = datazone;
+    ).value = datazone;selected
 
+    //clear everything before we start the query
     accessibleParks = [];
     filteredParks = [];
     accessColumns = {};
 
    
     renderTable("access-table", {}, []);
-
     highlightAccessibleParks([]);
-
-    loadAccessibleAccessPoints([])
-        .catch(console.error);
-
+    loadAccessibleAccessPoints([]).catch(console.error);
     hideAccessibilityAverages();
 
     document.getElementById(
         "download-access"
     ).disabled = true;
 
-    // Highlight selected neighbourhood
-
+    //highlight selected neighbourhood
     highlightFeatures(
         neighbourhoodsLayer,
         "datazone",
@@ -137,7 +130,7 @@ async function selectNeighbourhood(datazone) {
         "access-status"
     ).textContent = "Retrieving accessible parks...";
 
-
+    //here we communicate with python to get the queried parks
     try {
         console.log("Sending to Python:", JSON.stringify({
         datazone: datazone
@@ -171,20 +164,15 @@ async function selectNeighbourhood(datazone) {
        // console.log("Returned parks:", data.rows);
         //console.log("Number of parks:", data.rows.length);
 
-
-        // Ignore outdated responses
-
         if (requestId !== accessRequest) {
 
             return;
 
         }
 
+        //here we store results
         accessibleParks = data.rows;
-
         accessColumns = data.columns;
-
-       
 
         updateAccessibility();
 
@@ -206,16 +194,15 @@ async function selectNeighbourhood(datazone) {
 
 }
 
+//this updates our accessibility based on selected walking time
 function updateAccessibility() {
 
     if (!selectedNeighbourhood) {
-
         return;
 
     }
 
-
-    // Filter the existing Oracle results
+    //filter existing db results
 
     filteredParks = accessibleParks.filter(function (park) {
 
@@ -225,12 +212,9 @@ function updateAccessibility() {
     });
 
 
-    // Highlight accessible parks
-
+    //highlight accessible parks based on greenspace ugs_id
     const selectedParkIds = filteredParks.map(function (park) {
-
         return park.ugs_id;
-
     });
 
     const displayedParkIds =
@@ -244,11 +228,12 @@ function updateAccessibility() {
     console.log("Number of matrix parks:", selectedParkIds.length);
     console.log("Number of displayed parks:", displayedParkIds.length);
 
+
     loadAccessibleAccessPoints(displayedParkIds)
     .catch(console.error);
 
 
-    // Update table
+    //update HTML
 
     renderTable(
 
@@ -280,7 +265,7 @@ function updateAccessibility() {
     );
 
 
-    // Update status
+    //update file name
 
     document.getElementById(
         "access-status"
@@ -291,8 +276,7 @@ function updateAccessibility() {
         " minutes.";
 
 
-    // Update download button
-
+    //update download button
     document.getElementById(
         "download-access"
     ).disabled = filteredParks.length === 0;
@@ -300,6 +284,7 @@ function updateAccessibility() {
     showAccessibilityAverages();
 }
 
+//controls visibility f greenspaces
 function highlightAccessibleParks(selectedIds) {
 
     const ids = new Set(
@@ -315,7 +300,7 @@ function highlightAccessibleParks(selectedIds) {
         ).trim();
 
         
-
+            //if park has an id from our list... then we display them
         if (ids.has(id)) {
 
             displayedParkIds.add(id);
@@ -331,7 +316,7 @@ function highlightAccessibleParks(selectedIds) {
             layer.bringToFront();
 
         } else {
-
+            //rather than deleting non-needed parks, we just change them to be invisible/transaprent
             layer.setStyle({
                 opacity: 0,
                 fillOpacity: 0
@@ -347,15 +332,18 @@ function highlightAccessibleParks(selectedIds) {
 
 }
 
+//this function gets our weighted mean average scores
 function showAccessibilityAverages() {
 
     if (!selectedNeighbourhood) return;
 
     const panel = document.getElementById("access-averages");
 
+    //reset averages panel/clear their contents
     panel.innerHTML = "";
     panel.hidden = false;
 
+    //using statistic from statistics.js
     const averages = calculateWeightedMeans(
     filteredParks,
     Object.keys(ACCESS_METRICS),
@@ -375,14 +363,6 @@ function showAccessibilityAverages() {
 
     panel.appendChild(subtitle);
 
-    console.log("Metric keys:", Object.keys(ACCESS_METRICS));
-
-    console.log("Park properties:", filteredParks[0]);
-
-    console.log("Score range keys:", Object.keys(parkScoreRanges));
-
-    console.log("Averages:", averages);
-
     if (filteredParks.length === 0) {
 
         const message = document.createElement("p");
@@ -396,6 +376,7 @@ function showAccessibilityAverages() {
 
     }
 
+    // we then loop through our chosen metrics and display them
     for (const key in ACCESS_METRICS) {
 
         const value = averages[key];
@@ -431,6 +412,7 @@ function showAccessibilityAverages() {
 
 }
 
+//this hides the averages panel if necessary
 function hideAccessibilityAverages() {
 
     const panel = document.getElementById("access-averages");
@@ -440,16 +422,14 @@ function hideAccessibilityAverages() {
 
 }
 
+//clears all accessibility
 function clearAccessibility() {
 
     accessRequest++;
 
     selectedNeighbourhood = null;
-
     accessibleParks = [];
-
     filteredParks = [];
-
     accessColumns = {};
 
     document.getElementById(
@@ -488,6 +468,7 @@ async function initialiseAccessibilityPage() {
 
     initialiseMap();
 
+    //we have a splash to help the layers load in the background
     const welcomeModal = new bootstrap.Modal(
         document.getElementById("accessWelcome")
         );
@@ -495,10 +476,8 @@ async function initialiseAccessibilityPage() {
     setTimeout(function () {
         welcomeModal.show();
     }, 2500);
-    // Load map layers
 
-   
-    // Load spatial layers simultaneously
+    //load spatial layers simultaneously
     await Promise.all([
         loadParks(createAccessParkPopup),
         loadNeighbourhoods(
@@ -512,8 +491,7 @@ async function initialiseAccessibilityPage() {
     populateNeighbourhoodDropdown();
 
 
-    // Walking time slider
-
+    //walking time slider
     const slider = document.getElementById(
         "walking-time"
     );
@@ -533,7 +511,7 @@ async function initialiseAccessibilityPage() {
     });
 
 
-    // Neighbourhood dropdown
+    //neighbourhood dropdown
 
     document.getElementById(
         "neighbourhood-select"
@@ -544,7 +522,7 @@ async function initialiseAccessibilityPage() {
     });
 
 
-    // Download CSV
+    //download CSV
 
     document.getElementById(
         "download-access"
