@@ -1,6 +1,18 @@
+
+
+
+
 //creating HTML table
 
-function renderTable(tableId, columns, rows,clickFunction = null) {
+// Creating HTML table
+
+function renderTable(
+    tableId,
+    columns,
+    rows,
+    clickFunction = null,
+    precision = {}
+) {
 
     const table = document.getElementById(tableId);
 
@@ -38,39 +50,65 @@ function renderTable(tableId, columns, rows,clickFunction = null) {
 
             const td = document.createElement("td");
 
-            td.textContent = row[key] ?? "—";
+            const value = row[key];
+
+            // Handle missing values
+
+            if (value == null) {
+
+                td.textContent = "—";
+
+            // Apply decimal precision
+
+            } else if (
+                key in precision &&
+                value !== "" &&
+                Number.isFinite(Number(value))
+            ) {
+
+                td.textContent = Number(value).toFixed(precision[key]);
+
+            } else {
+
+                td.textContent = value;
+
+            }
 
             tr.appendChild(td);
 
         }
 
+
+        // Make rows clickable
+
         if (clickFunction) {
 
-        tr.classList.add("clickable-row");
+            tr.classList.add("clickable-row");
 
-        tr.addEventListener("click", function () {
+            tr.addEventListener("click", function () {
 
-            // Remove previous row highlighting
+                // Remove previous row highlighting
 
-            tbody.querySelectorAll("tr").forEach(function (r) {
+                tbody.querySelectorAll("tr").forEach(function (r) {
 
-                r.classList.remove("active-row");
+                    r.classList.remove("active-row");
+
+                });
+
+                // Highlight the clicked row
+
+                tr.classList.add("active-row");
+
+                clickFunction(row);
 
             });
 
-            // Highlight the clicked row
+        }
 
-            tr.classList.add("active-row");
-
-            clickFunction(row);
-
-        });
+        tbody.appendChild(tr);
 
     }
 
-    tbody.appendChild(tr);
-
-}
 }
 
 function downloadCSV(columns, rows, filename = "results.csv") {

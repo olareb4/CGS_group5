@@ -13,6 +13,7 @@ PARK_TABLE_NAME = "FB_20261210_UGS_SCORES"
 COLUMNS = {
 
     "name": "Greenspace",
+    "ugs_category": "Greenspace Category",
     "walking_minutes": "Walking time (min)",
     "area_m2": "Area (m²)",
     "veghealth": "Vegetation health",
@@ -53,6 +54,7 @@ def query_accessible_parks(cursor, datazone):
         SELECT
             p.UGS_ID,
             p.UGS_NAME,
+            p.UGS_CATEGORY,
             m.walking_minutes,
             p.AREA_M2,
             
@@ -82,6 +84,8 @@ def query_accessible_parks(cursor, datazone):
 
         WHERE m.walking_minutes <= 30
 
+        AND p.UGS_CATEGORY NOT IN ('Allotments','Private Pleasure Gardens')
+
         ORDER BY m.walking_minutes
     """
 
@@ -94,17 +98,19 @@ def query_accessible_parks(cursor, datazone):
         rows.append({
             "ugs_id": row[0],
             "name": row[1],
-            "walking_minutes": row[2],
-            "area_m2": row[3],
+            "ugs_category":row[2],
+            "walking_minutes": row[3],
+            "area_m2": row[4],
+            
 
-            "veghealth": row[4],
-            "canopycove": row[5],
-            "sp_count": row[6],
-            "mean_conne": row[7],
-            "species_rank":row[8],
-            "area_rank":row[9],
-            "veg_health_rank":row[10],
-            "connecti_rank":row[11]
+            "veghealth": row[5],
+            "canopycove": row[6],
+            "sp_count": row[7],
+            "mean_conne": row[8],
+            "species_rank":row[9],
+            "area_rank":row[10],
+            "veg_health_rank":row[11],
+            "connecti_rank":row[12]
 
         })
 
@@ -128,7 +134,7 @@ def send_response(data, status="200 OK"):
 with connect() as conn:
     with conn.cursor() as cursor:
 
-        datazone =  read_selection() #'S01008581' # Example datazone for testing
+        datazone = 'S01008581'# read_selection() #'S01008581' # Example datazone for testing
 
         rows = query_accessible_parks(cursor, datazone)
 

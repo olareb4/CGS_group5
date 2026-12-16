@@ -8,6 +8,25 @@ let walkingTime = 15; //this is our default
 
 let selectedPostcode = null;
 
+//this is for the  CSV table - how many decimal places
+const ACCESS_PRECISION = {
+
+    walking_minutes: 1,
+
+    area_m2: 0,
+
+    veg_health_rank: 0,
+
+    canopycove: 2,
+
+    species_rank: 0,
+
+    connectivity_rank: 0,
+
+    area_rank: 0
+
+};
+
 
 async function getPostcodeNeighbourhood(postcode) {
     
@@ -71,6 +90,16 @@ async function getAccessibleParks(datazone) {
 
     accessibleParks = data.rows;
     accessColumns = data.columns;
+
+    accessColumns = {
+    name: "Greenspace",
+    walking_minutes: "Walking time (min)",
+    area_rank: "Area rank",
+    veg_health_rank: "Vegetation health rank",
+    canopycove: "Canopy coverage (%)",
+    species_rank: "Species count rank",
+    connecti_rank: "Connectivity rank"
+    };
     
     delete accessColumns.ugs_id; //because we dont want to show ID in the table
 
@@ -168,7 +197,8 @@ function updateAccessibility() {
 
             }
 
-        }
+        },
+        ACCESS_PRECISION
     );
 
     // Update status
@@ -194,19 +224,42 @@ function updateAccessibility() {
 function createAccessParkPopup(properties, ranges) {
 
     const metrics = {
-        //canopyscor: "Canopy score",
-        veghealth: "Vegetation health",
-        canopycove: "Canopy coverage",
-        sp_count: "Species count",
-        mean_conne: "Mean connectivity"
+
+        veg_health_rank: "Vegetation health rank",
+
+        canopycove: "Canopy coverage (%)",
+
+        sp_count_rank: "Species count rank",
+
+        connectivity_rank: "Connectivity rank",
+
+        area_rank: "Greenspace area rank"
+
     };
 
-    return createScorePopup(
+    const popup = createScorePopup(
         properties,
         ranges,
         metrics,
         "Unnamed park"
     );
+
+     // Display the park area
+
+    const area = document.createElement("p");
+
+    area.className = "park-area";
+
+    area.textContent = properties.area == null
+        ? "Area: No data"
+        : "Area: " + (Number(properties.area) ).toFixed(0) + " m2";
+
+    const heading = popup.querySelector("h3");
+
+    heading.after(area);
+
+    return popup;
+
 }
 
 function highlightAccessibleParks(selectedIds) {

@@ -13,6 +13,19 @@ let accessPopup = null;
 let accessRequest = 0;
 
 
+//decimal places for the csv
+const ACCESS_PRECISION = {
+
+    walking_minutes: 2,
+    area_m2: 1,
+    veghealth: 2,
+    canopycove: 2,
+    sp_count: 0,
+    mean_conne: 2
+
+};
+
+
 const ACCESS_METRICS = {
 
    
@@ -259,6 +272,7 @@ function updateAccessibility() {
             }
 
         }
+        ,ACCESS_PRECISION
 
     );
 

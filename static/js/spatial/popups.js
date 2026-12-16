@@ -1,11 +1,13 @@
 /*this is for the score bar*/
-function createScoreBar(label, value, min, max) {
+function createScoreBar(label, value, min, max, reverse = false) {
 
     if (
         value == null ||
         min == null ||
         max == null ||
-        !Number.isFinite(Number(value))
+        !Number.isFinite(Number(value)) ||
+        !Number.isFinite(Number(min)) ||
+        !Number.isFinite(Number(max))
     ) {
         return `
             <div class="score-row">
@@ -20,14 +22,26 @@ function createScoreBar(label, value, min, max) {
     max = Number(max);
 
     // Calculate position along the bar
-    const percentage = max === min
+    let percentage = max === min
         ? 50
         : Math.max(0, Math.min(
             100,
             ((value - min) / (max - min)) * 100
         ));
 
-    // Red = low, yellow = middle, green = high
+    // Reverse the position for ranks
+    if (reverse) {
+        percentage = 100 - percentage;
+    }
+
+    // Set the endpoint labels
+    const leftLabel = reverse ? max : min;
+    const rightLabel = reverse ? min : max;
+
+    // Ranks do not need decimal places
+    const decimals = reverse ? 0 : 2;
+
+    // Red = poor, yellow = middle, green = good
     const colour = `hsl(${percentage * 1.2}, 65%, 35%)`;
 
     return `
@@ -37,7 +51,7 @@ function createScoreBar(label, value, min, max) {
                 <span>${label}</span>
 
                 <strong style="color: ${colour}">
-                    ${value.toFixed(2)}
+                    ${value.toFixed(decimals)}
                 </strong>
             </div>
 
@@ -50,8 +64,8 @@ function createScoreBar(label, value, min, max) {
             </div>
 
             <div class="score-range">
-                <span>${min.toFixed(2)}</span>
-                <span>${max.toFixed(2)}</span>
+                <span>${leftLabel.toFixed(decimals)}</span>
+                <span>${rightLabel.toFixed(decimals)}</span>
             </div>
 
         </div>
@@ -122,10 +136,12 @@ function createScorePopup(properties, ranges, metrics, fallbackName) {
 
     const subtitle = document.createElement("p");
     subtitle.className = "park-subtitle";
-    subtitle.textContent = "Environmental performance";
+    subtitle.textContent = "Greenspace Performance:";
     popup.appendChild(subtitle);
 
     for (const [key, label] of Object.entries(metrics)) {
+
+        const reverse = key.endsWith("_rank");
 
         popup.insertAdjacentHTML(
             "beforeend",
@@ -133,7 +149,8 @@ function createScorePopup(properties, ranges, metrics, fallbackName) {
                 label,
                 properties[key],
                 ranges?.[key]?.min,
-                ranges?.[key]?.max
+                ranges?.[key]?.max,
+                reverse
             )
         );
     }
