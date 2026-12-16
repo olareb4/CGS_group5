@@ -1,6 +1,10 @@
 let areaLayer = null;  // the current postcode marker
   
+function hasMap() {
 
+    return typeof appMap !== "undefined" && appMap !== null;
+
+}
 
 // uses postcodes from postcodes.io
 async function lookupPostcode(postcode) {
@@ -61,7 +65,11 @@ function showCurrentArea(postcode) {
     if (areaLayer) { appMap.removeLayer(areaLayer); areaLayer = null; }
     if (typeof window.onPostcodeCleared === "function") { window.onPostcodeCleared(); }
     
-    clearAccessibility();
+    if (typeof window.onPostcodeCleared === "function") {
+
+        window.onPostcodeCleared();
+
+    }
     appMap.fitBounds(EDINBURGH_BOUNDS);
     note.remove();
   });
@@ -78,7 +86,7 @@ function initialisePostcodes() {//we wrap it in 1 function
         const message = form.parentElement.querySelector(".js-search-message");
         if (message) { message.textContent = "Searching…"; message.className = "js-search-message small mt-2 text-muted-strong"; }
         try {
-        if (appMap) {
+        if (hasMap()) {
             await showPostcodeOnMap(input.value);
             if (message) { message.textContent = ""; }
         } else {
@@ -92,7 +100,7 @@ function initialisePostcodes() {//we wrap it in 1 function
     });
 
     let startPostcode = null;
-    if (appMap) {
+    if (hasMap()) {
     let remembered = null;
     try { remembered = sessionStorage.getItem("lastPostcode"); } catch (err) {}
     startPostcode = new URLSearchParams(window.location.search).get("postcode") || remembered;
@@ -122,7 +130,7 @@ function initialisePostcodes() {//we wrap it in 1 function
         e.preventDefault();
         modalMessage.textContent = "";
         try {
-        if (appMap) {
+        if (hasMap()) {
             await showPostcodeOnMap(modalInput.value);
             modal.hide();
         } else {
@@ -135,7 +143,7 @@ function initialisePostcodes() {//we wrap it in 1 function
     });
 
     modalEl.addEventListener("hidden.bs.modal", function () {
-        if (appMap) { appMap.invalidateSize(); }
+    if (hasMap()) { appMap.invalidateSize(); }
     });
 
     // opens popups once per visit

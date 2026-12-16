@@ -146,6 +146,12 @@ window.onPostcodeFound = async function (pc) {
 
 };
 
+window.onPostcodeCleared = function () {
+
+    clearAccessibility();
+
+};
+
 function updateAccessibility() {
 
     if (!selectedNeighbourhood) return;
