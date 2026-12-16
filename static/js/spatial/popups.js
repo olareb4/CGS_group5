@@ -72,6 +72,34 @@ function createScoreBar(label, value, min, max, reverse = false) {
     `;
 }
 
+function createAccessParkPopup(properties, ranges) {
+
+    const metrics = {
+        veghealth: "Vegetation health",
+        canopycove: "Canopy coverage (%)",
+        sp_count: "Species count",
+        mean_conne: "Connectivity"
+    };
+
+    const popup = createScorePopup(
+        properties,
+        ranges,
+        metrics,
+        "Greenspace"
+    );
+
+    const area = document.createElement("p");
+    area.className = "park-area";
+
+    area.textContent = properties.area == null
+        ? "Area: No data"
+        : "Area: " + (Number(properties.area)).toFixed(2) + " m²";
+
+    popup.querySelector("h3").after(area);
+
+    return popup;
+}
+
 function createParkPopup(properties, ranges) {
 
     const metrics = {

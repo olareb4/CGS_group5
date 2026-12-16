@@ -488,7 +488,7 @@ async function initialiseAccessibilityPage() {
 
     // Load map layers
 
-    await loadParks();
+    await loadParks(createAccessParkPopup);
 
     await loadNeighbourhoods(
         null,
