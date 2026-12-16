@@ -101,10 +101,6 @@ window.onPostcodeFound = async function (pc) {
 
         await getAccessibleParks(selectedNeighbourhood);
 
-        await loadAccessibleAccessPoints(selectedNeighbourhood);
-
-        
-
         updateAccessibility();
 
         appMap.flyTo([pc.lat, pc.lon], 14);
@@ -132,22 +128,25 @@ function updateAccessibility() {
 
     });
 
-    console.log("Selected walking time:", walkingTime);
-
-    console.log("Number of filtered parks:", filteredParks.length);
-
-    console.table(filteredParks);
-
     const selectedParkIds = filteredParks.map(function (park) {
 
         return park.ugs_id;
 
     });
 
-    highlightAccessibleParks(selectedParkIds);
+    const displayedParkIds =
+        highlightAccessibleParks(selectedParkIds);
 
-    showAccessibleAccessPoints(walkingTime);
-    
+    console.log("Matrix park IDs:", selectedParkIds);
+    console.log("Map park IDs:", displayedParkIds);
+
+    console.log("Number of matrix parks:", selectedParkIds.length);
+    console.log("Number of displayed parks:", displayedParkIds.length);
+
+    loadAccessibleAccessPoints(displayedParkIds)
+        .catch(console.error);
+
+    // Update table
 
     renderTable(
         "access-table",
@@ -159,12 +158,20 @@ function updateAccessibility() {
 
             focusFeature(
                 parksLayer,
-                "ugs_id",
+                "id",
                 row.ugs_id
             );
 
+            if (accessPointsLayer) {
+
+                accessPointsLayer.bringToFront();
+
+            }
+
         }
     );
+
+    // Update status
 
     document.getElementById(
         "access-status"
@@ -174,27 +181,15 @@ function updateAccessibility() {
         walkingTime +
         " minutes.";
 
+    // Update download button
+
     document.getElementById(
         "download-access"
     ).disabled = filteredParks.length === 0;
 
-    
-
 }
 
-function clearAccessPoints() {
 
-    if (accessPointsLayer) {
-
-        appMap.removeLayer(accessPointsLayer);
-
-        accessPointsLayer = null;
-
-    }
-
-    accessPointsData = null;
-
-}
 
 function createAccessParkPopup(properties, ranges) {
 
@@ -216,23 +211,21 @@ function createAccessParkPopup(properties, ranges) {
 
 function highlightAccessibleParks(selectedIds) {
 
-    const ids = new Set(selectedIds);
+    const ids = new Set(
+        selectedIds.map(id => String(id).trim())
+    );
 
-    console.log("Highlighting accessible parks with IDs:", Array.from(ids));
+    const displayedParkIds = new Set();
 
     parksLayer.eachLayer(function (layer) {
 
-        console.log("Feature:", layer.feature);
-        console.log("Properties:", layer.feature.properties);
-        console.log("Property names:", Object.keys(layer.feature.properties)); 
-
-        const id = layer.feature.properties.id;
-
-        console.log("Checking feature with ID:", id);
+        const id = String(
+            layer.feature.properties.id
+        ).trim();
 
         if (ids.has(id)) {
 
-           
+            displayedParkIds.add(id);
 
             layer.setStyle({
                 color: "#166534",
@@ -255,6 +248,10 @@ function highlightAccessibleParks(selectedIds) {
 
     });
 
+    parksLayer.bringToFront();
+
+    return Array.from(displayedParkIds);
+
 }
 
 
@@ -262,14 +259,11 @@ function highlightAccessibleParks(selectedIds) {
 function clearAccessibility() {
 
     selectedNeighbourhood = null;
+    selectedPostcode = null;
 
     accessibleParks = [];
     filteredParks = [];
     accessColumns = {};
-
-    clearAccessPoints();
-
-
 
     parksLayer.eachLayer(function (layer) {
 
@@ -277,8 +271,7 @@ function clearAccessibility() {
 
     });
 
-
-
+    resetAccessPoints();
 
     renderTable("access-table", {}, []);
 

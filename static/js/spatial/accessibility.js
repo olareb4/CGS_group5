@@ -6,7 +6,7 @@ let filteredParks = [];
 
 let accessColumns = {};
 
-let walkingTime = 15;
+let walkingTime = 5;
 
 let accessPopup = null;
 
