@@ -12,18 +12,22 @@ let activePointer = null;
 //this functin sets up our variables to read 'event's i.e. the user moving their mouse when drawing
 function initialiseSelection(queryFunction) {
 
+    //we firstly create an empty feature group on leaflet
     drawnAreas = L.featureGroup().addTo(appMap);
 
     const container = appMap.getContainer();
 
+    //these are the user events - user clicking mouse, moving it, releasing it, or leaving page
     container.addEventListener("pointerdown", startDrawing);
     container.addEventListener("pointermove", continueDrawing);
     container.addEventListener("pointerup", finishDrawing);
     container.addEventListener("pointercancel", cancelDrawing);
 
+    //start drawing button
     document.getElementById("start-selection")
         .addEventListener("click", startSelection);
 
+    //finish drawing button -after user clicks finish, the drawings are converted to geojson
     document.getElementById("finish-selection")
         .addEventListener("click", async function () {
 
@@ -38,7 +42,7 @@ function initialiseSelection(queryFunction) {
             updateSelectionStatus();
 
             try {
-
+                //drawn areas converted to geojson
                 const selection = drawnAreas.toGeoJSON();
 
                 await queryFunction(selection);
@@ -69,14 +73,16 @@ function initialiseSelection(queryFunction) {
 
 }
 
+
 function startSelection() {
 
     selectionMode = true;
-
+    //we disable moving around the map and other mouse interactions
     appMap.dragging.disable();
     appMap.doubleClickZoom.disable();
     appMap.scrollWheelZoom.disable();
 
+    //change mouse pointer to look like selection
     appMap.getContainer().classList.add("selection-mode");
 
     updateSelectionStatus();
@@ -90,6 +96,7 @@ function stopSelection() {
 
     cancelDrawing();
 
+    //restore map properties
     appMap.dragging.enable();
     appMap.doubleClickZoom.enable();
     appMap.scrollWheelZoom.enable();
@@ -101,12 +108,12 @@ function stopSelection() {
 //these below functions handle oour drawing
 function startDrawing(event) {
 
+    //check if you can draw
     if (!selectionMode || isDrawing || event.button !== 0) {
         return;
     }
 
-    // Ignore clicks on map controls
-
+    // ignore clicks on map controls
     if (event.target.closest(".leaflet-control")) {
         return;
     }
@@ -121,15 +128,18 @@ function startDrawing(event) {
 
     drawingCoordinates = [];
 
+    //mouse point captured in terms of screen position in pixels
     lastPoint = appMap.mouseEventToContainerPoint(event);
 
+    //geographical positiion
     const latlng = appMap.mouseEventToLatLng(event);
 
     drawingCoordinates.push(latlng);
 
+    //this is our orange drawing line
     previewLine = L.polyline(drawingCoordinates, {
 
-        color: "#d97706",
+        color: "#df7b0a",
         weight: 3,
         interactive: false
 
@@ -139,6 +149,7 @@ function startDrawing(event) {
 
 }
 
+//this function runs during drawing mode
 function continueDrawing(event) {
 
     if (!isDrawing || event.pointerId !== activePointer) {
@@ -147,8 +158,7 @@ function continueDrawing(event) {
 
     const point = appMap.mouseEventToContainerPoint(event);
 
-    // Only record a point every 5 pixels
-
+    //only record a point every 5 pixels - otherwise we would have too many points on screen!
     if (point.distanceTo(lastPoint) < 5) {
         return;
     }
@@ -157,12 +167,14 @@ function continueDrawing(event) {
 
     const latlng = appMap.mouseEventToLatLng(event);
 
+    //existing layer is updated
     drawingCoordinates.push(latlng);
 
     previewLine.setLatLngs(drawingCoordinates);
 
 }
 
+//when mouse is released
 function finishDrawing(event) {
 
     if (!isDrawing || event.pointerId !== activePointer) {
@@ -178,61 +190,51 @@ function finishDrawing(event) {
      if (coordinates.length === 1) { //this allows for single clicking
 
         selection = L.circleMarker(coordinates[0], {
-
             radius: 5,
-            color: "#d97706",
-            fillColor: "#fbbf24",
+            color: "#d4770c",
+            fillColor: "#f7bd2b",
             fillOpacity: 1,
             weight: 2,
             interactive: false
-
         });
-
     }
 
-     // Click and drag: create a polygon
-
+     //click and drag creates polygon
     else if (coordinates.length >= 3) {
 
         selection = L.polygon(coordinates, {
-
             color: "#d97706",
             fillColor: "#fbbf24",
             fillOpacity: 0.2,
             weight: 2,
             interactive: false
-
         });
-
     }
 
-    // Incomplete polygon
-
+    //incomplete polygon
     else {
 
         updateSelectionStatus();
         return;
 
     }
-
+    //once finished, we add the drawing to completed sections
     drawnAreas.addLayer(selection);
 
+    //fire the selection
     appMap.fire("selection:changed");
 
     updateSelectionStatus();
-
 }
 
+//used at end of drawing to clean up
 function cancelDrawing() {
 
     isDrawing = false;
 
     if (previewLine) {
-
         appMap.removeLayer(previewLine);
-
         previewLine = null;
-
     }
 
     const container = appMap.getContainer();
@@ -252,37 +254,37 @@ function cancelDrawing() {
 
 }
 
+
 function undoLastArea() {
 
     const layers = drawnAreas.getLayers();
 
     if (layers.length > 0) {
-
+        //we remove the last layer
         drawnAreas.removeLayer(layers[layers.length - 1]);
 
     }
 
     appMap.fire("selection:changed");
-
     updateSelectionStatus();
 
 }
 
-
+//remove all selections
 function clearSelection() {
-
     cancelDrawing();
 
+    //we set drawn areas to be 0
     drawnAreas.clearLayers();
-
     appMap.fire("selection:changed");
-
     updateSelectionStatus();
 
 }
 
+//controls whether select buttons are enabled/disabled
 function updateSelectionButtons() {
 
+    //counts how many have been completed, then sets the buttons accordingly
     const count = drawnAreas.getLayers().length;
 
     document.getElementById("start-selection").disabled =
@@ -297,7 +299,6 @@ function updateSelectionButtons() {
 
     document.getElementById("clear-selection").disabled =
         selectionBusy;
-
 }
 
 
@@ -311,10 +312,10 @@ function setNeighbourhoodSelection(ids) {
     );
 
     focusedNeighbourhoodId = null;
-
     updateNeighbourhoodSymbology();
 }
 
+//this function calculates which geographical features intersect our user's drawn selection areas
 function getSelectedFeatureIds(
     selection,
     geojsonLayer,
@@ -330,7 +331,7 @@ function getSelectedFeatureIds(
         for (const area of selection.features) {
 
 
-                //this function uses the Turf library to check how we intersect with an area
+            //this function uses the Turf library to check how we intersect with an area
             if (turf.booleanIntersects(feature, area)) {
 
                 selectedIds.add(
@@ -354,18 +355,9 @@ function updateSelectionStatus() {
     const count = drawnAreas.getLayers().length;
 
     document.getElementById("selection-status").textContent =
-        count + " selctions drawn.";
+        count + " selections drawn.";
 
     updateSelectionButtons();
 
 }
 
-//records slsection of neighbourhoods from the drawing - for symbology
-function setNeighbourhoodSelection(ids) {
-    selectedNeighbourhoodIds = new Set(
-        ids.map(id => String(id))
-    );
-    focusedNeighbourhoodId = null;
-    updateNeighbourhoodSymbology();
-
-}
