@@ -171,27 +171,65 @@ function finishDrawing(event) {
 
     cancelDrawing();
 
-    if (coordinates.length < 3) {
-        updateSelectionStatus();
-        return;
+    let selection;
+
+     if (coordinates.length === 1) { //this allows for single clicking
+
+        selection = L.circleMarker(coordinates[0], {
+
+            radius: 5,
+            color: "#d97706",
+            fillColor: "#fbbf24",
+            fillOpacity: 1,
+            weight: 2,
+            interactive: false
+
+        });
+
     }
 
-    const polygon = L.polygon(coordinates, {
+     // Click and drag: create a polygon
 
-        color: "#d97706",
-        fillColor: "#fbbf24",
-        fillOpacity: 0.2,
-        weight: 2,
-        interactive: false
+    else if (coordinates.length >= 3) {
 
-    });
+        selection = L.polygon(coordinates, {
 
-    drawnAreas.addLayer(polygon);
+            color: "#d97706",
+            fillColor: "#fbbf24",
+            fillOpacity: 0.2,
+            weight: 2,
+            interactive: false
+
+        });
+
+    }
+
+    // Incomplete polygon
+
+    else {
+
+        updateSelectionStatus();
+        return;
+
+    }
+
+    drawnAreas.addLayer(selection);
 
     appMap.fire("selection:changed");
 
     updateSelectionStatus();
 
+}
+
+function setNeighbourhoodSelection(ids) {
+
+    selectedNeighbourhoodIds = new Set(
+        ids.map(id => String(id))
+    );
+
+    focusedNeighbourhoodId = null;
+
+    updateNeighbourhoodSymbology();
 }
 
 function getSelectedFeatureIds(
@@ -309,7 +347,7 @@ function updateSelectionStatus() {
     const count = drawnAreas.getLayers().length;
 
     document.getElementById("selection-status").textContent =
-        count + " areas drawn.";
+        count + " selctions drawn.";
 
     updateSelectionButtons();
 
