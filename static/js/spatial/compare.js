@@ -3,7 +3,18 @@ let currentColumns = {};
 let currentRows = [];
 
 initialiseComparePage();
-loadParks();
+
+
+
+
+//decimal places for the csv
+const COMPARE_PRECISION = {
+    simd_: 0,
+    meanveghe: 3,
+    meancanpy: 2,
+    meanconnct: 3,
+    meanspcou: 1
+};
 
 async function queryNeighbourhoods(selection) {
 
@@ -118,6 +129,8 @@ async function queryNeighbourhoods(selection) {
 
         }
 
+        ,COMPARE_PRECISION
+
     );
 
 
@@ -156,6 +169,8 @@ function focusFeature(geojsonLayer, idColumn, selectedId) {
 async function initialiseComparePage() {
 
     initialiseMap();
+
+    await loadParks(createAccessParkPopup);
 
     await loadNeighbourhoods();
 
