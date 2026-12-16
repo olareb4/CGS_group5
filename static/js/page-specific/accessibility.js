@@ -485,25 +485,26 @@ async function initialiseAccessibilityPage() {
 
     initialiseMap();
 
+    const welcomeModal = new bootstrap.Modal(
+        document.getElementById("accessWelcome")
+        );
 
+    setTimeout(function () {
+        welcomeModal.show();
+    }, 2500);
     // Load map layers
 
-    await loadParks(createAccessParkPopup);
-
-    await loadNeighbourhoods(
+   
+    // Load spatial layers simultaneously
+    await Promise.all([
+        loadParks(createAccessParkPopup),
+        loadNeighbourhoods(
         null,
         selectNeighbourhoodFromMap
-    );
+        ),
+        loadBoundary()
+    ]);
 
-    //await loadAccessPoints();
-
-    loadBoundary();
-
-    if (!parksLayer || !neighbourhoodsLayer) {
-
-        throw new Error("Unable to load map layers");
-
-    }
 
     populateNeighbourhoodDropdown();
 

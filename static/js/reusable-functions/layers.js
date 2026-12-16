@@ -1,7 +1,6 @@
 let parksLayer = null;
 let neighbourhoodsLayer = null;
 let boundaryLayer = null;
-let accessPointsLayer = null;
 
 let allAccessPointsData = null;
 
@@ -11,6 +10,7 @@ let accessPointsData = null;
 
 let parkScoreRanges = {};
 
+let accessPointsLayer = L.featureGroup();
 
 //delay the label
 function bindDelayedTooltip(layer, label, delay = 1000) {
@@ -118,15 +118,11 @@ async function loadParks(popupFunction = null) {
 }
 
 //for the map legend
-function registerMapLayer(layer, name, symbol) {
+function registerMapLayer(layer, name) {
 
     if (layerControl) {
 
-        layerControl.addOverlay(
-            layer,
-            symbol + " " + name
-        );
-
+        layerControl.addOverlay(accessPointsLayer, "Access points");
     }
 }
 
@@ -212,71 +208,6 @@ async function loadNeighbourhoods(
     }
 }
 
-async function loadAccessPoints(popupFunction = null) {
-
-    try {
-
-        const response = await fetch(
-            "../cgi-bin/get_access_points.py"
-        );
-
-        if (!response.ok) {
-
-            throw new Error("Failed to load access points");
-
-        }
-
-        const data = await response.json();
-
-        accessPointsLayer = L.geoJSON(data, {
-
-            pointToLayer: function (feature, latlng) {
-
-                return L.circleMarker(latlng, {
-
-                    radius: 5,
-                    color: "#ffffff",
-                    fillColor: "#2563eb",
-                    weight: 1.5,
-                    opacity: 1,
-                    fillOpacity: 1
-
-                });
-
-            },
-
-            onEachFeature: function (feature, layer) {
-
-                if (popupFunction) {
-
-                    layer.bindPopup(() => {
-
-                        return popupFunction(
-                            feature.properties
-                        );
-
-                    });
-
-                }
-
-            }
-
-        }).addTo(appMap);
-
-        accessPointsLayer.bringToFront();
-
-        console.log(
-            "Access points loaded:",
-            data.features.length
-        );
-
-    } catch (err) {
-
-        console.error("Error loading access points:", err);
-
-    }
-
-}
 
 async function loadBoundary() {
 
@@ -316,13 +247,9 @@ async function loadBoundary() {
 
 function displayAccessPoints(data) {
 
-    if (accessPointsLayer) {
+    accessPointsLayer.clearLayers();
 
-        appMap.removeLayer(accessPointsLayer);
-
-    }
-
-    accessPointsLayer = L.geoJSON(data, {
+    const points = L.geoJSON(data, {
 
         pointToLayer: function (feature, latlng) {
 
@@ -339,40 +266,9 @@ function displayAccessPoints(data) {
 
         }
 
-    }).addTo(appMap);
-
-    accessPointsLayer.bringToFront();
-
-}
-
-async function loadAccessPoints() {
-
-    try {
-
-        const response = await fetch(
-            "../cgi-bin/get_access_points.py"
-        );
-
-        if (!response.ok) {
-
-            throw new Error("Failed to load access points");
-
-        }
-
-        allAccessPointsData = await response.json();
-
-        displayAccessPoints(allAccessPointsData);
-
-        console.log(
-            "All access points loaded:",
-            allAccessPointsData.features.length
-        );
-
-    } catch (error) {
-
-        console.error(error);
-
-    }
+    })
+    accessPointsLayer.addLayer(points);
+    
 
 }
 

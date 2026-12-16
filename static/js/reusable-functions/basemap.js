@@ -37,6 +37,10 @@ appMap = L.map("map", {
             collapsed: true
         }
     ).addTo(appMap);
+
+    // Register access points
+    layerControl.addOverlay(accessPointsLayer, "Access points");
+    accessPointsLayer.addTo(appMap);
   
    //loadParks();//here we load the parks
    //loadNeighbourhoods();
