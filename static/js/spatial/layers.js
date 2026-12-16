@@ -134,11 +134,11 @@ async function loadNeighbourhoods(
         neighbourhoodsLayer = L.geoJSON(data, {
 
             style: {
-                color: "#4575b4",
-                weight: 2,
+                color: "#060541",
+                weight: 0.75,
                 fillColor: "#91bfdb",
                 fillOpacity: 0.1,
-                dashArray: "5, 5"
+                dashArray: null //"5, 5"
             },
 
             onEachFeature: function (feature, layer) {

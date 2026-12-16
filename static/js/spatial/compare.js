@@ -32,11 +32,7 @@ async function queryNeighbourhoods(selection) {
 
     // Highlight selected neighbourhoods
 
-    highlightFeatures(
-        neighbourhoodsLayer,
-        "datazone",
-        selectedIds
-    );
+    setNeighbourhoodSelection(selectedIds);
 
 
     // Avoid querying Oracle if nothing is selected
@@ -116,19 +112,9 @@ async function queryNeighbourhoods(selection) {
 
             // Restore the original selection colours
 
-            highlightFeatures(
-                neighbourhoodsLayer,
-                "datazone",
-                selectedIds
-            );
-
+            focusNeighbourhood(row.datazone);
             // Highlight the clicked neighbourhood
-
-            focusFeature(
-                neighbourhoodsLayer,
-                "datazone",
-                row.datazone
-            );
+ 
 
         }
 
@@ -177,6 +163,8 @@ async function initialiseComparePage() {
         throw new Error("Neighbourhood layer unavailable");
     }
 
+    initialiseNeighbourhoodSymbology();
+
     loadBoundary();
 
    
@@ -194,11 +182,7 @@ async function initialiseComparePage() {
 
         document.getElementById("download-selection").disabled = true;
 
-        highlightFeatures(
-            neighbourhoodsLayer,
-            "datazone",
-            []
-        );
+        setNeighbourhoodSelection([]);
 
         renderTable(
             "selection-table",

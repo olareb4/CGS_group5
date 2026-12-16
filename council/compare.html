@@ -32,6 +32,32 @@
    
       <div id="selection-controls">
 
+        <label for="neighbourhood-metric">
+            Colour neighbourhoods by:
+        </label>
+
+        <select id="neighbourhood-metric" class="form-select">
+
+          <option value="default">Default boundaries</option>
+
+          <option value="simd_">SIMD</option>
+
+          <option value="meanveghe">Vegetation health</option>
+
+          <option value="meancanpy">Canopy coverage</option>
+
+          <option value="meanspcou">Species count</option>
+
+          <option value="meanconnct">Connectivity</option>
+
+          <option value="meanarea_">Greenspace area</option>
+
+      </select>
+
+        <div id="neighbourhood-legend" hidden></div>
+
+        <hr>
+
           <button id="start-selection" class="btn btn-primary">
               Start selection
           </button>
@@ -108,11 +134,13 @@
 
   <script defer src="../static/js/spatial/popups.js"></script>
 <script defer src="../static/js/spatial/layers.js"></script>
-<script defer src="../static/js/spatial/compare.js"></script>
-
 
   <script defer src="../static/js/tables.js"></script>
 <script defer src="../static/js/spatial/selection.js"></script>
+<script defer src="../static/js/spatial/symbology.js"></script>
+<script defer src="../static/js/spatial/compare.js"></script>
+
+
 
 </body>
 </html>

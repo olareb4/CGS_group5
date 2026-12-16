@@ -123,7 +123,22 @@ h1, h2, h3, h4, .display-title {
     z-index: 2000;
 }
 
+/*Symbology*/
 
+.neighbourhood-ramp {
+    display: flex;
+    height: 14px;
+    border-radius: 3px;
+    overflow: hidden;
+    margin-top: 8px;
+}
+
+.neighbourhood-range {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    margin-top: 4px;
+}
 
 /*the actual score marker*/
 .score-marker {
