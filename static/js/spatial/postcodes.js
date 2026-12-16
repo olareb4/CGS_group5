@@ -34,7 +34,41 @@ async function showPostcodeOnMap(postcode) {
   const pc = await lookupPostcode(postcode);
 
   if (areaLayer) { appMap.removeLayer(areaLayer); }
-  areaLayer = L.marker([pc.lat, pc.lon]).addTo(appMap);
+      const postcodeIcon = L.divIcon({
+
+        className: "postcode-marker",
+
+        html: `
+            <svg width="22" height="29" viewBox="0 0 32 42">
+                <path
+                    d="M16 40 C12 32 2 23 2 16
+                      A14 14 0 1 1 30 16
+                      C30 23 20 32 16 40 Z"
+                    fill="#c46464"
+                    stroke="white"
+                    stroke-width="2"
+                />
+                <circle
+                    cx="16"
+                    cy="15"
+                    r="5"
+                    fill="white"
+                />
+            </svg>
+        `,
+
+        iconSize: [22, 29],
+        iconAnchor: [11, 28],
+        popupAnchor: [0, -28]
+
+    });
+
+    areaLayer = L.marker([pc.lat, pc.lon], {
+
+        icon: postcodeIcon,
+        zIndexOffset: 1000
+
+    }).addTo(appMap);
   areaLayer.bindPopup("<h3>" + pc.postcode + "</h3><p class='mb-0'>Your search location</p>", { maxWidth: 320 });
 
   if (typeof window.onPostcodeFound === "function") {

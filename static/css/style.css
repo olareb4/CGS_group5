@@ -95,6 +95,17 @@ h1, h2, h3, h4, .display-title {
     font-size: 18px;
 }
 
+/*postcode marker*/
+.postcode-marker {
+    background: transparent;
+    border: none;
+}
+
+.postcode-marker svg {
+    display: block;
+    overflow: visible;
+}
+
 /* the score marker bars*/
 .score-bar {
     position: relative;
