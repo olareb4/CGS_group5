@@ -34,6 +34,17 @@ with connect() as conn:
             PARK_TABLE_NAME,
             SCORE_COLUMNS
         )
+
+        score_ranges = {
+            "veghealth": score_ranges["VEG_HEALTH"],
+            "canopycove": score_ranges["CANOPY_COVER"],
+            "sp_count": score_ranges["SPECIES_COUNT"],
+            "mean_conne": score_ranges["MEAN_CONNECTIVITY"],
+            "veg_health_rank": score_ranges["VEG_HEALTH_RANK"],
+            "sp_count_rank": score_ranges["SPECIES_COUNT_RANK"],
+            "area_rank": score_ranges["AREA_RANK"],
+            "connectivity_rank": score_ranges["CONNECTIVITY_RANK"]
+        }
         
     #next, we actually upload all the parks
     #here wejoin polygons to ugs ids

@@ -9,12 +9,12 @@ from db import table, connect
 MATRIX_TABLE_NAME = "FB_20261210_UGS_NEIGHB_DIST_MATRIX"
 PARK_TABLE_NAME = "FB_20261210_UGS_SCORES"
 
+#these columns are what show in the final csv downloadable
 COLUMNS = {
-    "ugs_id": "Greenspace ID",
+
     "name": "Greenspace",
     "walking_minutes": "Walking time (min)",
     "area_m2": "Area (m²)",
-    "canopyscor": "Canopy score",
     "veghealth": "Vegetation health",
     "canopycove": "Canopy coverage",
     "sp_count": "Species count",
@@ -96,11 +96,16 @@ def query_accessible_parks(cursor, datazone):
             "name": row[1],
             "walking_minutes": row[2],
             "area_m2": row[3],
-            "canopyscor": row[4],
-            "veghealth": row[5],
-            "canopycove": row[6],
-            "sp_count": row[7],
-            "mean_conne": row[8]
+
+            "veghealth": row[4],
+            "canopycove": row[5],
+            "sp_count": row[6],
+            "mean_conne": row[7],
+            "species_rank":row[8],
+            "area_rank":row[9],
+            "veg_health_rank":row[10],
+            "connecti_rank":row[11]
+
         })
 
     return rows

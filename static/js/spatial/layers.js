@@ -328,7 +328,23 @@ async function loadAccessPoints() {
 
 }
 
-async function loadAccessibleAccessPoints(datazone) {
+let accessPointRequest = 0;
+
+async function loadAccessibleAccessPoints(selectedIds) {
+
+    const requestId = ++accessPointRequest;
+
+    if (accessPointsLayer) {
+
+        accessPointsLayer.clearLayers();
+
+    }
+
+    if (selectedIds.length === 0) {
+
+        return;
+
+    }
 
     const response = await fetch(
         "../cgi-bin/get_accessible_access_points.py",
@@ -340,7 +356,7 @@ async function loadAccessibleAccessPoints(datazone) {
             },
 
             body: JSON.stringify({
-                datazone: datazone
+                ids: selectedIds
             })
         }
     );
@@ -353,10 +369,16 @@ async function loadAccessibleAccessPoints(datazone) {
 
     }
 
-    accessPointsData = data;
+    if (requestId !== accessPointRequest) {
+
+        return;
+
+    }
+
+    displayAccessPoints(data);
 
     console.log(
-        "Accessible access points returned:",
+        "Access points displayed:",
         data.features.length
     );
 
@@ -389,7 +411,7 @@ function showAccessibleAccessPoints(walkingTime) {
 
 function resetAccessPoints() {
 
-    accessPointsData = null;
+    accessPointRequest++;
 
     if (allAccessPointsData) {
 

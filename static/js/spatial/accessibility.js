@@ -15,8 +15,7 @@ let accessRequest = 0;
 
 const ACCESS_METRICS = {
 
-    canopyscor: "Mean canopy score",
-
+   
     veghealth: "Mean vegetation health",
 
     canopycove: "Mean canopy coverage",
@@ -101,6 +100,11 @@ async function selectNeighbourhood(datazone) {
 
     highlightAccessibleParks([]);
 
+    loadAccessibleAccessPoints([])
+        .catch(console.error);
+
+    hideAccessibilityAverages();
+
     document.getElementById(
         "download-access"
     ).disabled = true;
@@ -147,9 +151,9 @@ async function selectNeighbourhood(datazone) {
 
         const data = await response.json();
 
-        console.log("Oracle response:", data);
-        console.log("Returned parks:", data.rows);
-        console.log("Number of parks:", data.rows.length);
+        //console.log("Oracle response:", data);
+       // console.log("Returned parks:", data.rows);
+        //console.log("Number of parks:", data.rows.length);
 
 
         // Ignore outdated responses
@@ -164,7 +168,7 @@ async function selectNeighbourhood(datazone) {
 
         accessColumns = data.columns;
 
-        await loadAccessibleAccessPoints(datazone);
+       
 
         updateAccessibility();
 
@@ -213,9 +217,19 @@ function updateAccessibility() {
 
     });
 
+    const displayedParkIds =
     highlightAccessibleParks(selectedParkIds);
 
-    showAccessibleAccessPoints(walkingTime);
+    console.log("Displayed park IDs:", displayedParkIds);
+
+    console.log("Matrix park IDs:", selectedParkIds);
+    console.log("Map park IDs:", displayedParkIds);
+
+    console.log("Number of matrix parks:", selectedParkIds.length);
+    console.log("Number of displayed parks:", displayedParkIds.length);
+
+    loadAccessibleAccessPoints(displayedParkIds)
+    .catch(console.error);
 
 
     // Update table
@@ -234,9 +248,15 @@ function updateAccessibility() {
 
             focusFeature(
                 parksLayer,
-                "ugs_id",
+                "id",
                 row.ugs_id
             );
+
+            if (accessPointsLayer) {
+
+                accessPointsLayer.bringToFront();
+
+            }
 
         }
 
@@ -265,32 +285,29 @@ function updateAccessibility() {
 
 function highlightAccessibleParks(selectedIds) {
 
-    const ids = new Set(selectedIds);
+    const ids = new Set(
+        selectedIds.map(id => String(id).trim())
+    );
 
-    console.log("symbol ids",ids);
-
+    const displayedParkIds = new Set();
 
     parksLayer.eachLayer(function (layer) {
 
-        console.log("Feature:", layer.feature);
-        console.log("Properties:", layer.feature.properties);
-        console.log("Property names:", Object.keys(layer.feature.properties));
+        const id = String(
+            layer.feature.properties.id
+        ).trim();
 
-        const id = layer.feature.properties.id;
-        console.log("Checking park:", layer.feature.properties.ugs_id);
+        
 
         if (ids.has(id)) {
 
-            console.log("symbol id",id);
-
-            console.log("Park on map:", appMap.hasLayer(layer));
+            displayedParkIds.add(id);
 
             layer.setStyle({
                 color: "#166534",
                 fillColor: "#22c55e",
                 opacity: 1,
                 fillOpacity: 0.65,
-                opacity: 1,
                 weight: 2
             });
 
@@ -306,8 +323,10 @@ function highlightAccessibleParks(selectedIds) {
         }
 
     });
-    //neighbourhoodsLayer.bringToBack();
+
     parksLayer.bringToFront();
+
+    return Array.from(displayedParkIds);
 
 }
 
@@ -338,6 +357,14 @@ function showAccessibilityAverages() {
         dropdown.options[dropdown.selectedIndex].text;
 
     panel.appendChild(subtitle);
+
+    console.log("Metric keys:", Object.keys(ACCESS_METRICS));
+
+    console.log("Park properties:", filteredParks[0]);
+
+    console.log("Score range keys:", Object.keys(parkScoreRanges));
+
+    console.log("Averages:", averages);
 
     if (filteredParks.length === 0) {
 
@@ -423,6 +450,10 @@ function clearAccessibility() {
         parksLayer.resetStyle(layer);
 
     });
+
+    resetAccessPoints();
+
+    hideAccessibilityAverages();
 
     renderTable("access-table", {}, []);
 

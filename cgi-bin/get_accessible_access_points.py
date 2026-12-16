@@ -13,13 +13,13 @@ ACCESS_TABLE_NAME = "FB_20261214_UGS_ACCESS"
 MATRIX_TABLE_NAME = "FB_20261210_UGS_NEIGHB_DIST_MATRIX"
 
 
-def read_neighbourhood():
+def read_selection():
 
     content_length = int(
         os.environ.get("CONTENT_LENGTH", 0)
     )
 
-    if content_length <= 0 or content_length > 10000:
+    if content_length <= 0 or content_length > 500000:
 
         raise ValueError("Invalid request size")
 
@@ -27,51 +27,64 @@ def read_neighbourhood():
         sys.stdin.buffer.read(content_length)
     )
 
-    datazone = selection.get("datazone")
+    ids = selection.get("ids")
 
-    if not isinstance(datazone, str):
+    if not isinstance(ids, list):
 
-        raise ValueError("Invalid neighbourhood")
+        raise ValueError("Invalid park selection")
 
-    if not re.fullmatch(r"S[0-9]{8}", datazone):
+    if len(ids) > 1000:
 
-        raise ValueError("Invalid neighbourhood")
+        raise ValueError("Too many selected parks")
 
-    return datazone
+    if not all(isinstance(id, str) for id in ids):
+
+        raise ValueError("Invalid park ID")
+
+    return list(dict.fromkeys(ids))
 
 
-def query_access_points(cursor, datazone):
-    
+def query_access_points(cursor, ids):
+
+    if not ids:
+
+        return []
+
+    placeholders = []
+    parameters = {}
+
+    for i, ugs_id in enumerate(ids):
+
+        key = "id" + str(i)
+
+        placeholders.append(":" + key)
+
+        parameters[key] = ugs_id
+
+    bind_values = ", ".join(placeholders)
+
+    #print(bind_values)
+
     sql = f"""
         SELECT
-            a.UGS_ID,
-            a.PARK_ACCESS_NUM,
-            a.LOCATION_SOURCE,
-            a.ACCESS_ID,
-            a.X,
-            a.Y,
-            m.walking_minutes
-        FROM (
-            SELECT
-                UGS_ID,
-                MIN(TIME_MIN) AS walking_minutes
-            FROM {table(MATRIX_TABLE_NAME)}
-            WHERE DATAZONE = :datazone
-            AND TIME_MIN <= 30
-            GROUP BY UGS_ID
-        ) m
-        JOIN {table(ACCESS_TABLE_NAME)} a
-            ON m.UGS_ID= a.UGS_ID
-        WHERE LOCATION_SOURCE = 'FB_20261123_UpdatedAccesses_wParks'
-        ORDER BY m.walking_minutes
+            UGS_ID,
+            X,
+            Y
+
+        FROM {table(ACCESS_TABLE_NAME)}
+
+        WHERE UGS_ID IN ({bind_values})
+
+        AND LOCATION_SOURCE = 'FB_20261123_UpdatedAccesses_wParks'
     """
 
-    
+    #print("Received IDs:", ids, file=sys.stderr)
+    #print("Parameters:", parameters, file=sys.stderr)
+    #print("SQL:", sql, file=sys.stderr)
 
-    cursor.execute(sql, datazone=datazone)
+    cursor.execute(sql, parameters)
 
     return cursor.fetchall()
-
 
 def create_access_features(rows):
 
@@ -80,12 +93,9 @@ def create_access_features(rows):
     for row in rows:
 
         ugs_id = row[0]
-        park_access_num = row[1]
-        location_source = row[2]
-        access_id = row[3]
-        x = float(row[4])
-        y = float(row[5])
-        walking_minutes = float(row[6])
+        x = float(row[1])
+        y = float(row[2])
+         
 
         feature = {
             "type": "Feature",
@@ -97,10 +107,8 @@ def create_access_features(rows):
 
             "properties": {
                 "ugs_id": ugs_id,
-                "park_access_num": park_access_num,
-                "location_source": location_source,
-                "access_id": access_id,
-                "walking_minutes": walking_minutes
+  
+                
             }
         }
 
@@ -111,13 +119,19 @@ def create_access_features(rows):
 
 
 
-datazone = read_neighbourhood() #"S01008685" #r
+
+
+ids = read_selection() #"S01008685" #['e5aba56']#
 
 with connect() as conn:
 
     with conn.cursor() as cursor:
 
-        rows = query_access_points(cursor, datazone)
+        rows = query_access_points(cursor, ids)
+
+        #print("Returned rows:", rows, file=sys.stderr)
+
+        #print("Number of access points:", len(rows), file=sys.stderr)   
 
         features = create_access_features(rows)
 
@@ -125,4 +139,3 @@ send_json({
     "type": "FeatureCollection",
     "features": features
 })
-
