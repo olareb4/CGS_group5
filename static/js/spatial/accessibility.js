@@ -18,7 +18,7 @@ const ACCESS_PRECISION = {
 
     walking_minutes: 2,
     area_m2: 1,
-    veghealth: 2,
+    veghealth: 3,
     canopycove: 2,
     sp_count: 0,
     mean_conne: 2

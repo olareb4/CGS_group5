@@ -42,7 +42,7 @@ function createScoreBar(label, value, min, max, reverse = false) {
     const decimals = reverse ? 0 : 2;
 
     // Red = poor, yellow = middle, green = good
-    const colour = `hsl(${percentage * 1.2}, 65%, 35%)`;
+    const colour = "#262927";//`hsl(${percentage * 1.2}, 65%, 35%)`;
 
     return `
         <div class="score-row">
