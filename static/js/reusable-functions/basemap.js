@@ -4,6 +4,8 @@ let appMap = null;     // the Leaflet map, if this page has <div id="map">
 
 let layerControl = null;
 
+const EDINBURGH_BOUNDS = L.latLngBounds([55.86, -3.5], [56.02, -3.05]);
+
 
 function initialiseMap() {
 

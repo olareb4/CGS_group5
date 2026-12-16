@@ -6,6 +6,19 @@
 //
 // Each link is ["key", "Label", "file.html"]. The key matches data-page on the page.
 
+
+// lets user choose which persona they want
+(function () {
+  try {
+    if (sessionStorage.getItem("viewChosen") !== "yes") {
+      const root = document.body.dataset.root || "../";
+      window.location.replace(root + "index.html");
+    }
+  } catch (err) {
+    // If the browser blocks storage, don't lock the visitor out
+  }
+})();
+
 const SITES = {
   community: {
     label: "Community",
