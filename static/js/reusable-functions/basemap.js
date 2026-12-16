@@ -46,6 +46,12 @@ appMap = L.map("map", {
 
         }
 
+         if (event.layer === neighbourhoodsLayer) {
+
+            neighbourhoodsLayer.bringToBack();
+
+        }
+
     });
 
     // Register access points
