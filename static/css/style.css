@@ -63,6 +63,38 @@ h1, h2, h3, h4, .display-title {
   outline-offset: 2px;
 }
 
+/*Slider ticks*/
+.walking-time-labels {
+    position: relative;
+    height: 20px;
+    margin: 0 8px;
+    font-size: 18px;
+    color: #666;
+}
+
+.walking-time-labels span {
+    position: absolute;
+    transform: translateX(-50%);
+}
+
+.walking-time-labels span:nth-child(1) {
+    left: 0%;
+}
+
+.walking-time-labels span:nth-child(2) {
+    left: 44.44%;
+}
+
+.walking-time-labels span:nth-child(3) {
+    left: 100%;
+}
+
+.major-tick {
+    font-weight: bold;
+    color: #166534;
+    font-size: 18px;
+}
+
 /* the score marker bars*/
 .score-bar {
     position: relative;
