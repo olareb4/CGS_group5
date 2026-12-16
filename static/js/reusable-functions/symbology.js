@@ -80,7 +80,7 @@ function updateNeighbourhoodSymbology() {
 
     const metric = neighbourhoodMetric;
 
-    const ramp = metric === "simd"
+    const ramp = metric === "simd_"
         ? SIMD_RAMP
         : GREEN_RAMP;
 
@@ -150,6 +150,26 @@ function updateNeighbourhoodSymbology() {
     });
 
     updateNeighbourhoodLegend();
+}
+
+function focusNeighbourhood(id) {
+
+    focusedNeighbourhoodId = String(id);
+
+    updateNeighbourhoodSymbology();
+
+}
+
+function setNeighbourhoodSelection(ids) {
+
+    selectedNeighbourhoodIds = new Set(
+        ids.map(id => String(id))
+    );
+
+    focusedNeighbourhoodId = null;
+
+    updateNeighbourhoodSymbology();
+
 }
 
 

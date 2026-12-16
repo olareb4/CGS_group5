@@ -46,10 +46,11 @@ function calculateMeans(rows, columns) {
 
 }
 
+//taken from the literature
 function calculateWeightedMean(rows, column, walkingTime) {
 
-    let total = 0;
-    let count = 0;
+    let weightedTotal = 0;
+    let totalWeight = 0;
 
     for (const row of rows) {
 
@@ -60,22 +61,22 @@ function calculateWeightedMean(rows, column, walkingTime) {
         if (
             Number.isFinite(individual_eco_score) &&
             Number.isFinite(time_m) &&
+            time_m >= 0 &&
             time_m <= user_selected_time
         ) {
 
-            const weightedScore =
-                individual_eco_score *
-                ((user_selected_time + 0.1) - time_m) /
-                ((user_selected_time + 0.1) - time_m);
+            const weight = (user_selected_time + 0.1) - time_m;
 
-            total += weightedScore;
-            count++;
+            const weightedScore = individual_eco_score * weight;
+
+            weightedTotal += weightedScore;
+            totalWeight += weight;
 
         }
 
     }
 
-    return count === 0 ? null : total / count;
+    return totalWeight === 0 ? null : weightedTotal / totalWeight;
 
 }
 

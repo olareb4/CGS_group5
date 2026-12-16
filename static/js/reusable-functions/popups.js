@@ -107,7 +107,8 @@ function createParkPopup(properties, ranges) {
         veghealth: "Vegetation health",
         canopycove: "Canopy coverage",
         sp_count: "Species count",
-        mean_conne: "Mean connectivity"
+        mean_conne: "Mean connectivity",
+        area_m2: "Extent"
     };
 
     return createScorePopup(

@@ -13,7 +13,8 @@ const COMPARE_PRECISION = {
     meanveghe: 3,
     meancanpy: 2,
     meanconnct: 3,
-    meanspcou: 1
+    meanspcou: 1,
+    meanarea:2
 };
 
 async function queryNeighbourhoods(selection) {

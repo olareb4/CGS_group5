@@ -19,6 +19,7 @@ SCORE_COLUMNS = [
     "CANOPY_COVER",
     "SPECIES_COUNT",
     "MEAN_CONNECTIVITY",
+    "AREA_M2",
     "VEG_HEALTH_RANK",
     "SPECIES_COUNT_RANK",
     "AREA_RANK",
@@ -40,10 +41,12 @@ with connect() as conn:
             "canopycove": score_ranges["CANOPY_COVER"],
             "sp_count": score_ranges["SPECIES_COUNT"],
             "mean_conne": score_ranges["MEAN_CONNECTIVITY"],
+            "area_m2":score_ranges["AREA_M2"],
             "veg_health_rank": score_ranges["VEG_HEALTH_RANK"],
             "sp_count_rank": score_ranges["SPECIES_COUNT_RANK"],
             "area_rank": score_ranges["AREA_RANK"],
-            "connectivity_rank": score_ranges["CONNECTIVITY_RANK"]
+            "connectivity_rank": score_ranges["CONNECTIVITY_RANK"],
+            
         }
         
     #next, we actually upload all the parks

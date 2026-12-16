@@ -14,11 +14,13 @@ NEIGHBOURHOOD_TABLE_NAME = "FB_20261209_NEIGHBOURHOODS_UPDATED_SIMD"
 COLUMNS = {
     "datazone": "Datazone",
     "name": "Neighbourhood",
-    "simd_": "SIMD rank",
-    "meanveghe": "Mean vegetation health",
-    "meancanpy": "Mean canopy coverage",
-    "meanconnct": "Mean connectivity",
-    "meanspcou": "Mean species count"
+    "simd_": "SIMD Rank",
+    "meanveghe": "Mean Vegetation Health",
+    "meancanpy": "Mean Canopy coverage",
+    "meanconnct": "Mean Connectivity",
+    "meanspcou": "Mean Species Count",
+    "meanarea": "Mean Extent"
+
 }
 
 #recieve POST from the JS
@@ -79,7 +81,8 @@ def query_selection(cursor, ids):
             n.MEAN_5MIN_VEGHEALTH,
             n.MEAN_5MIN_CANOPY,
             n.MEAN_5MIN_CONNECTIVITY,
-            n.MEAN_5MIN_SP_COUNT
+            n.MEAN_5MIN_SP_COUNT,
+            n.MEAN_5MIN_AREA
 
         FROM {table(NEIGHBOURHOOD_TABLE_NAME)} n
 
@@ -105,7 +108,8 @@ def query_selection(cursor, ids):
             "meanveghe": row[3],
             "meancanpy": row[4],
             "meanconnct": row[5],
-            "meanspcou": row[6]
+            "meanspcou": row[6],
+            "meanarea":row[7]
         })
 
     print("Rows retrieved:", len(rows), file=sys.stderr)

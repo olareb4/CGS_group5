@@ -21,7 +21,8 @@ const ACCESS_PRECISION = {
     veghealth: 3,
     canopycove: 2,
     sp_count: 0,
-    mean_conne: 2
+    mean_conne: 2,
+     meanarea:2
 
 };
 
@@ -35,7 +36,9 @@ const ACCESS_METRICS = {
 
     sp_count: "Mean species count",
 
-    mean_conne: "Mean connectivity"
+    mean_conne: "Mean connectivity",
+
+     area_m2: "Mean extent (m²)"
 
 };
 
