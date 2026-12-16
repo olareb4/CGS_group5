@@ -180,7 +180,7 @@ async function initialiseComparePage() {
 
     setTimeout(function () {
         welcomeModal.show();
-    }, 1000);
+    }, 2500);
 
     // Load spatial layers simultaneously
     await Promise.all([
