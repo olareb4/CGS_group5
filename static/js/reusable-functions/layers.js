@@ -108,8 +108,8 @@ async function loadParks(popupFunction = null) {
 		}).addTo(appMap);
         registerMapLayer(
             parksLayer,
-            "Greenspaces",
-            '<span class="layer-symbol park-symbol"></span>'
+            "Greenspaces"
+            
         );
 
     } catch (err) {
@@ -122,7 +122,7 @@ function registerMapLayer(layer, name) {
 
     if (layerControl) {
 
-        layerControl.addOverlay(accessPointsLayer, "Access points");
+        layerControl.addOverlay(layer, name);
     }
 }
 
@@ -192,14 +192,9 @@ async function loadNeighbourhoods(
             }
 
         }).addTo(appMap);
-
+        registerMapLayer(neighbourhoodsLayer, "Neighbourhoods");
         neighbourhoodsLayer.bringToBack();
 
-        registerMapLayer(
-            neighbourhoodsLayer,
-            "Neighbourhoods",
-            '<span class="layer-symbol neighbourhood-symbol"></span>'
-        );
 
     } catch (err) {
 
@@ -244,7 +239,6 @@ async function loadBoundary() {
 
     }
 }
-
 function displayAccessPoints(data) {
 
     accessPointsLayer.clearLayers();
@@ -254,21 +248,27 @@ function displayAccessPoints(data) {
         pointToLayer: function (feature, latlng) {
 
             return L.circleMarker(latlng, {
-
                 radius: 3,
                 color: "#050101",
                 fillColor: "#fafafa",
                 weight: 0.75,
                 opacity: 1,
                 fillOpacity: 1
-
             });
 
         }
 
-    })
+    });
+
     accessPointsLayer.addLayer(points);
-    
+
+    if (!appMap.hasLayer(accessPointsLayer)) {
+
+        accessPointsLayer.addTo(appMap);
+
+    }
+
+    accessPointsLayer.bringToFront();
 
 }
 
@@ -357,15 +357,7 @@ function resetAccessPoints() {
 
     accessPointRequest++;
 
-    if (allAccessPointsData) {
-
-        displayAccessPoints(allAccessPointsData);
-
-    } else if (accessPointsLayer) {
-
-        accessPointsLayer.clearLayers();
-
-    }
+    accessPointsLayer.clearLayers();
 
 }
 
