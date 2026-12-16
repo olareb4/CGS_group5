@@ -15,9 +15,10 @@ function initialiseMap() {
 
 appMap = L.map("map", {
     maxBounds: EDINBURGH_BOUNDS.pad(0.05),
-    maxBoundsViscosity: 1.0,
+    maxBoundsViscosity: 0, //how strong users can go past bounds
     minZoom: 11,
-    zoomControl: false
+    zoomControl: false, // we add one later
+    preferCanvas: true
   }).fitBounds(EDINBURGH_BOUNDS);
 
   L.control.zoom({ position: "topright" }).addTo(appMap);

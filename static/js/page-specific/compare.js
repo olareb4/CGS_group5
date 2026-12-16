@@ -170,19 +170,27 @@ async function initialiseComparePage() {
 
     initialiseMap();
 
-    await loadParks(createAccessParkPopup);
 
-    await loadNeighbourhoods();
 
-    if (!neighbourhoodsLayer) {
-        throw new Error("Neighbourhood layer unavailable");
-    }
+
+
+    const welcomeModal = new bootstrap.Modal(
+    document.getElementById("compareWelcome")
+     );
+
+    setTimeout(function () {
+        welcomeModal.show();
+    }, 1000);
+
+    // Load spatial layers simultaneously
+    await Promise.all([
+        loadParks(createAccessParkPopup),
+        loadNeighbourhoods(),
+        loadBoundary()
+    ]);
 
     initialiseNeighbourhoodSymbology();
 
-    loadBoundary();
-
-   
 
     initialiseSelection(queryNeighbourhoods);
 
