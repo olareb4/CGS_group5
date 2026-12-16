@@ -8,8 +8,9 @@ let walkingTime = 15; //this is our default
 
 let selectedPostcode = null;
 
+//NOTE - 20261215 decided not to have CSV table in community page, but won't be removed in case minds are changed
 //this is for the  CSV table - how many decimal places
-const ACCESS_PRECISION = {
+/*const ACCESS_PRECISION = {
 
     walking_minutes: 1,
 
@@ -25,12 +26,12 @@ const ACCESS_PRECISION = {
 
     area_rank: 0
 
-};
+};*/
 
-
+//post request with postcodes to our neighbourhood-postcode matrix, to return releavant datazone/neighbourhood
 async function getPostcodeNeighbourhood(postcode) {
     
-    console.log("Postcode being sent to server:", postcode);
+    //console.log("Postcode being sent to server:", postcode);
 
     const response = await fetch(
         "../cgi-bin/get_postcode_neighbourhood.py",
@@ -49,20 +50,17 @@ async function getPostcodeNeighbourhood(postcode) {
 
     const data = await response.json();
 
-    console.log("Server response:", data);
-    console.log("Response status:", response.status);
-
     if (!response.ok) {
 
         throw new Error(data.error);
 
     }
-
+    //the associated Datazone ID is returned
     return data.datazone;
 
 }
    
-
+//this function takes the datazone, and queries all the parks and their distances
 async function getAccessibleParks(datazone) {
 
     const response = await fetch(
@@ -89,7 +87,6 @@ async function getAccessibleParks(datazone) {
     }
 
     accessibleParks = data.rows;
-    accessColumns = data.columns;
 
     accessColumns = {
     name: "Greenspace",
@@ -101,11 +98,10 @@ async function getAccessibleParks(datazone) {
     connecti_rank: "Connectivity rank"
     };
     
-    delete accessColumns.ugs_id; //because we dont want to show ID in the table
-
-    
 }
 
+
+//when we find a valid postode... this funciton sets off the previous functions e.g. get neighbourhood
 window.onPostcodeFound = async function (pc) {
 
     clearAccessibility();
@@ -121,17 +117,16 @@ window.onPostcodeFound = async function (pc) {
         selectedNeighbourhood =
             await getPostcodeNeighbourhood(pc.postcode);
 
-        console.log(
+        /*console.log(
             "Selected neighbourhood:",
             selectedNeighbourhood
-        );
-
-        
+        );*/
 
         await getAccessibleParks(selectedNeighbourhood);
 
         updateAccessibility();
 
+        //we zoom to where our postcode is located, at zoom level 14
         appMap.flyTo([pc.lat, pc.lon], 14);
 
     } catch (error) {
@@ -146,16 +141,17 @@ window.onPostcodeFound = async function (pc) {
 
 };
 
+//resets results when postcode is cleared
 window.onPostcodeCleared = function () {
-
     clearAccessibility();
-
 };
 
+//displayed the updated accessible greenspaces
 function updateAccessibility() {
 
     if (!selectedNeighbourhood) return;
 
+    //here we filter the greenspaces that are below are selected walking time
     filteredParks = accessibleParks.filter(function (park) {
 
         return park.walking_minutes !== null &&
@@ -163,26 +159,21 @@ function updateAccessibility() {
 
     });
 
+    //and based on that we return our greenspace IDs (UGS_ID)
     const selectedParkIds = filteredParks.map(function (park) {
 
         return park.ugs_id;
-
     });
 
+    //then we display our selected/highlighteed parks, and the associated access points
     const displayedParkIds =
         highlightAccessibleParks(selectedParkIds);
 
-    console.log("Matrix park IDs:", selectedParkIds);
-    console.log("Map park IDs:", displayedParkIds);
-
-    console.log("Number of matrix parks:", selectedParkIds.length);
-    console.log("Number of displayed parks:", displayedParkIds.length);
 
     loadAccessibleAccessPoints(displayedParkIds)
         .catch(console.error);
 
-    // Update table
-
+    //update table
     renderTable(
         "access-table",
         accessColumns,
@@ -207,7 +198,7 @@ function updateAccessibility() {
         ACCESS_PRECISION
     );
 
-    // Update status
+    //update status
 
     document.getElementById(
         "access-status"
@@ -217,32 +208,28 @@ function updateAccessibility() {
         walkingTime +
         " minutes.";
 
-    // Update download button
+    //update download button
 
-    document.getElementById(
+    /*document.getElementById(
         "download-access"
-    ).disabled = filteredParks.length === 0;
+    ).disabled = filteredParks.length === 0;*/
 
 }
 
 
 
 function createAccessParkPopup(properties, ranges) {
-
+    //these are our popup metrics to be displayed
     const metrics = {
 
         veg_health_rank: "Vegetation health rank",
-
         canopycove: "Canopy coverage (%)",
-
         sp_count_rank: "Species count rank",
-
         connectivity_rank: "Connectivity rank",
-
         area_rank: "Greenspace area rank"
 
     };
-
+    //passed to popup
     const popup = createScorePopup(
         properties,
         ranges,
@@ -269,7 +256,7 @@ function createAccessParkPopup(properties, ranges) {
 }
 
 
-
+//this resuts the accessibility/greenspace results by clearing everything
 function clearAccessibility() {
 
     selectedNeighbourhood = null;
@@ -289,9 +276,9 @@ function clearAccessibility() {
 
     renderTable("access-table", {}, []);
 
-    document.getElementById(
+    /*document.getElementById(
         "download-access"
-    ).disabled = true;
+    ).disabled = true;*/
 
     document.getElementById(
         "access-status"
@@ -303,20 +290,17 @@ async function initialiseAccessPage() {
 
     initialiseMap();
 
-    await loadParks(createAccessParkPopup);
-
-    //await loadAccessPoints();
-
-
-    loadBoundary();
+    //load them simultaneously
+    await Promise.all([
+        loadParks(createAccessParkPopup),
+        loadBoundary()
+    ]);
 
     const slider = document.getElementById(
         "walking-time"
     );
 
     walkingTime = Number(slider.value);
-
-    
 
     slider.addEventListener("input", function () {
 
@@ -334,7 +318,7 @@ async function initialiseAccessPage() {
         "clear-access"
     ).addEventListener("click", clearAccessibility);
 
-    document.getElementById("download-access")
+    /*document.getElementById("download-access")
     .addEventListener("click", function () {
 
         downloadCSV(
@@ -343,7 +327,7 @@ async function initialiseAccessPage() {
             `${selectedPostcode}_accessible_parks_${walkingTime}min.csv`
         );
 
-    });
+    });*/
 
     initialisePostcodes();
 

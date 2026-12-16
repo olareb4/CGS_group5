@@ -682,8 +682,7 @@ html.high-contrast :focus-visible {
     --bs-table-bg-state: #fef3c7;
 }
 
-/* Accessibility toolbar */
-
+/*Accessibility toolbar */
 #access-toolbar {
     position: absolute;
     top: 15px;
