@@ -1,10 +1,4 @@
-
-
-
-
 //creating HTML table
-
-// Creating HTML table
 
 function renderTable(
     tableId,
@@ -12,7 +6,7 @@ function renderTable(
     rows,
     clickFunction = null,
     precision = {}
-) {
+    ) {
 
     const table = document.getElementById(tableId);
 
@@ -79,7 +73,7 @@ function renderTable(
         }
 
 
-        // Make rows clickable
+        //make rows clickable - to work with our map
 
         if (clickFunction) {
 
@@ -87,7 +81,7 @@ function renderTable(
 
             tr.addEventListener("click", function () {
 
-                // Remove previous row highlighting
+                //remove previous row highlighting
 
                 tbody.querySelectorAll("tr").forEach(function (r) {
 
@@ -95,7 +89,7 @@ function renderTable(
 
                 });
 
-                // Highlight the clicked row
+                //highlight clicked row
 
                 tr.classList.add("active-row");
 
@@ -118,7 +112,7 @@ function downloadCSV(columns, rows, filename = "results.csv") {
     const csvRows = [];
 
 
-    // Add the column headings
+    //add column headings
 
     csvRows.push(
 
@@ -127,7 +121,7 @@ function downloadCSV(columns, rows, filename = "results.csv") {
     );
 
 
-    // Add the data rows
+    //add  data rows
 
     for (const row of rows) {
 
@@ -142,12 +136,8 @@ function downloadCSV(columns, rows, filename = "results.csv") {
     }
 
 
-    // Combine the rows into CSV text
-
+    //combine the rows into CSV text + create downloadable file
     const csv = csvRows.join("\r\n");
-
-
-    // Create the downloadable file
 
     const blob = new Blob(
         ["\uFEFF", csv],
@@ -157,7 +147,7 @@ function downloadCSV(columns, rows, filename = "results.csv") {
     const url = URL.createObjectURL(blob);
 
 
-    // Create a temporary download link
+    //create temporary download link
 
     const link = document.createElement("a");
 
@@ -177,19 +167,10 @@ function downloadCSV(columns, rows, filename = "results.csv") {
 
 }
 
-
+//prepare CSV for download
 function escapeCSV(value) {
 
     let text = String(value ?? "");
-
-    // Prevent spreadsheet formula interpretation
-
-    if (typeof value === "string" &&
-        /^[\s]*[=+\-@]|^[\t\r\n]/.test(text)) {
-
-        text = "'" + text;
-
-    }
 
     return '"' + text.replace(/"/g, '""') + '"';
 

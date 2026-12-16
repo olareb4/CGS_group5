@@ -4,7 +4,7 @@ import json
 import os
 import sys
 
-from db import table, connect
+from db import table, connect, send_json
 
 MATRIX_TABLE_NAME = "FB_20261210_UGS_NEIGHB_DIST_MATRIX"
 PARK_TABLE_NAME = "FB_20261210_UGS_SCORES"
@@ -117,20 +117,6 @@ def query_accessible_parks(cursor, datazone):
     return rows
 
 
-# Return JSON
-
-def send_response(data, status="200 OK"):
-
-    body = json.dumps(data)
-
-    print("Status: " + status)
-    print("Content-Type: application/json")
-    print()
-    print(body)
-
-
-# Execute script
-
 with connect() as conn:
     with conn.cursor() as cursor:
 
@@ -138,7 +124,7 @@ with connect() as conn:
 
         rows = query_accessible_parks(cursor, datazone)
 
-        send_response({
+        send_json({
             "columns": COLUMNS,
             "rows": rows
         })

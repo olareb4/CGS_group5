@@ -4,6 +4,8 @@ let selectedNeighbourhoodIds = new Set();
 
 let focusedNeighbourhoodId = null;
 
+
+//these are our colour ramps 
 const GREEN_RAMP = [
     "#f2e5ff",
     "#c9a8e3",
@@ -13,16 +15,16 @@ const GREEN_RAMP = [
 ];
 
 const SIMD_RAMP = [
-    "#f2e5ff",
-    "#c9a8e3",
-    "#9970bc",
-    "#704296",
-    "#48206e"
+    "#eff3ff",
+    "#bdd7e7",
+    "#6baed6",
+    "#3182bd",
+    "#08519c"
 ];
 
 let thematicRanges = {};
 
-
+//this generates a range for symbology
 function getNeighbourhoodRange(metric) {
 
     let min = Infinity;

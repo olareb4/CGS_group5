@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 
-from db import connect, table, send_json, send_error
+from db import connect, table, send_json
 
 from get_json import (
     create_feature,
@@ -13,6 +13,8 @@ features = []
 
 with connect() as conn:
     with conn.cursor() as cursor:
+
+        #we only care about the geometry of the edi border
 
         cursor.execute(f"""
             SELECT GEOJSON

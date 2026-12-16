@@ -6,9 +6,6 @@ import sys
 
 from db import table, connect
 
-connection = None
-cursor = None
-
 NEIGHBOURHOOD_TABLE_NAME = "FB_20261209_NEIGHBOURHOODS_UPDATED_SIMD"
 
 COLUMNS = {
@@ -23,7 +20,7 @@ COLUMNS = {
 
 }
 
-#recieve POST from the JS
+#recieve POST from the JS - since we are querying neighbourhoods based on selection from website
 
 def read_selection():
 
@@ -52,9 +49,6 @@ def read_selection():
     return list(dict.fromkeys(ids))
 
 
-#Query Oracle DB
-# Query Oracle DB
-
 def query_selection(cursor, ids):
 
     if not ids:
@@ -63,6 +57,7 @@ def query_selection(cursor, ids):
     placeholders = []
     parameters = {}
 
+    #again, we enumerate and bind to handle multiple values and prevent SQL injection
     for i, datazone in enumerate(ids):
 
         key = "id" + str(i)
@@ -116,48 +111,15 @@ def query_selection(cursor, ids):
 
     return rows
 
-#return JSON
-def send_response(data, status="200 OK"):
+ids = read_selection()  #['S01008775']  #TEST
 
-    body = json.dumps(data)
-
-    print("Status: " + status)
-    print("Content-Type: application/json")
-    print()
-    print(body)
-
-
-
-        
-#try:
-
-ids = read_selection()
-#ids = ['S01008775']  #TEST
 with connect() as conn:
     with conn.cursor() as cursor:
         rows = query_selection(cursor, ids)
 
 
-        send_response({
+        send_json({
             "columns": COLUMNS,
             "rows": rows
         })
-
-'''except ValueError as err:
-
-    send_response({
-        "error": str(err)
-    }, "400 Bad Request")
-
-except Exception as err:
-
-    print(err, file=sys.stderr)
-
-    send_response({
-        "error": "Unable to query neighbourhoods"
-    }, "500 Internal Server Error")'''
-
-#finally:
-#print("Closing cursor and connection")
-
 

@@ -26,8 +26,6 @@ SCORE_COLUMNS = [
     "CONNECTIVITY_RANK"
 ]
 
-#add the try statements back
-#try:
 with connect() as conn:
     with conn.cursor() as cursor:
         score_ranges = get_score_ranges(
@@ -100,6 +98,3 @@ with connect() as conn:
             )
 
 send_json(create_feature_collection(features, score_ranges))
-
-#except Exception:
-    #send_error("Failed to retrieve parks")

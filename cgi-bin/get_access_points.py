@@ -1,14 +1,13 @@
 #!/usr/bin/env python3
 
-import sys
+from db import connect, table, send_json
 
-from db import connect, table, send_json, send_error
-
+#this is the sql table of our access points
 ACCESS_TABLE_NAME = "FB_20261214_UGS_ACCESS"
 
 
 def query_access_points(cursor):
-
+    #we only require the X and Y coordinates, and the UGS_ID to connect to our other greenspaces
     sql = f"""
         SELECT
             UGS_ID,
@@ -50,9 +49,6 @@ def create_access_features(rows):
         features.append(feature)
 
     return features
-
-
-
 
 with connect() as conn:
 

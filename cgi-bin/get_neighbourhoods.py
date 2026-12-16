@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 
-from db import connect, table, send_json, send_error
+from db import connect, table, send_json
 from get_json import (
     get_score_ranges,
     create_feature,
@@ -11,21 +11,27 @@ NEIGHBOURHOOD_TABLE_NAME = "FB_20261209_NEIGHBOURHOODS_UPDATED_SIMD"
 
 features = []
 
-SCORE_COLUMNS = ["DATAZONE","NEIGHBOURHOOD_NAME","EDUCATION",
-"EMPLOYMENT","HEALTH","HOUSING","INCOME","SIMD",
-"CRIME","MEAN_5MIN_VEGHEALTH","MEAN_5MIN_SP_COUNT",
-"MEAN_5MIN_AREA","MEAN_5MIN_CONNECTIVITY",
-"MEAN_5MIN_CANOPY","GEOJSON"]
-
- 
-#try:
 
 with connect() as conn:
     with conn.cursor() as cursor:
         score_ranges = get_score_ranges(
             cursor,
             NEIGHBOURHOOD_TABLE_NAME,
-            SCORE_COLUMNS
+            "DATAZONE",
+            "NEIGHBOURHOOD_NAME",
+            "EDUCATION",
+            "EMPLOYMENT",
+            "HEALTH",
+            "HOUSING",
+            "INCOME",
+            "SIMD",
+            "CRIME",
+            "MEAN_5MIN_VEGHEALTH",
+            "MEAN_5MIN_SP_COUNT",
+            "MEAN_5MIN_AREA",
+            "MEAN_5MIN_CONNECTIVITY",
+            "MEAN_5MIN_CANOPY",
+            "GEOJSON"
         )
        
         cursor.execute(f"""
@@ -50,7 +56,6 @@ with connect() as conn:
             FROM {table(NEIGHBOURHOOD_TABLE_NAME)} n
             WHERE n.GEOJSON IS NOT NULL
         """)
-
 
 
         for  datazone,name,educations,employmen,health_,housing_,income_,simd_,services_access,crimes,meanveghe,meanspcou,meanarea_,meanconnct,meancanpy, geojson in cursor:
@@ -79,6 +84,3 @@ with connect() as conn:
             )
 
 send_json(create_feature_collection(features, score_ranges))
-
-#except Exception:
-   # send_error("Failed to retrieve neighbourhoods")

@@ -9,6 +9,7 @@ let drawingCoordinates = [];
 let lastPoint = null;
 let activePointer = null;
 
+//this functin sets up our variables to read 'event's i.e. the user moving their mouse when drawing
 function initialiseSelection(queryFunction) {
 
     drawnAreas = L.featureGroup().addTo(appMap);
@@ -97,6 +98,7 @@ function stopSelection() {
 
 }
 
+//these below functions handle oour drawing
 function startDrawing(event) {
 
     if (!selectionMode || isDrawing || event.button !== 0) {
@@ -221,49 +223,6 @@ function finishDrawing(event) {
 
 }
 
-function setNeighbourhoodSelection(ids) {
-
-    selectedNeighbourhoodIds = new Set(
-        ids.map(id => String(id))
-    );
-
-    focusedNeighbourhoodId = null;
-
-    updateNeighbourhoodSymbology();
-}
-
-function getSelectedFeatureIds(
-    selection,
-    geojsonLayer,
-    idColumn
-) {
-
-    const selectedIds = new Set();
-
-    geojsonLayer.eachLayer(function (layer) {
-
-        const feature = layer.feature;
-
-        for (const area of selection.features) {
-
-            if (turf.booleanIntersects(feature, area)) {
-
-                selectedIds.add(
-                    feature.properties[idColumn]
-                );
-
-                break;
-
-            }
-
-        }
-
-    });
-
-    return Array.from(selectedIds);
-
-}
-
 function cancelDrawing() {
 
     isDrawing = false;
@@ -341,6 +300,54 @@ function updateSelectionButtons() {
 
 }
 
+
+//these below functions set up our selection
+
+//this function sends ids for symbology as selection
+function setNeighbourhoodSelection(ids) {
+
+    selectedNeighbourhoodIds = new Set(
+        ids.map(id => String(id))
+    );
+
+    focusedNeighbourhoodId = null;
+
+    updateNeighbourhoodSymbology();
+}
+
+function getSelectedFeatureIds(
+    selection,
+    geojsonLayer,
+    idColumn
+    ) {
+
+    const selectedIds = new Set();
+
+    geojsonLayer.eachLayer(function (layer) {
+
+        const feature = layer.feature;
+
+        for (const area of selection.features) {
+
+
+                //this function uses the Turf library to check how we intersect with an area
+            if (turf.booleanIntersects(feature, area)) {
+
+                selectedIds.add(
+                    feature.properties[idColumn]
+                );
+
+                break;
+
+            }
+
+        }
+
+    });
+
+    return Array.from(selectedIds);
+
+}
 
 function updateSelectionStatus() {
 
