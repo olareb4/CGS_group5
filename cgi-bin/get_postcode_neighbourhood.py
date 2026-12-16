@@ -49,7 +49,7 @@ def query_neighbourhood(cursor, postcode):
 
     return rows[0][0]
 
-    try:
+try:
     with connect() as conn:
         with conn.cursor() as cursor:
 

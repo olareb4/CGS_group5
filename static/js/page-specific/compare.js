@@ -1,9 +1,5 @@
-
 let currentColumns = {};
 let currentRows = [];
-
-initialiseComparePage();
-
 
 
 
@@ -19,36 +15,17 @@ const COMPARE_PRECISION = {
 
 async function queryNeighbourhoods(selection) {
 
-    // Inspect the drawn geometries
-
-    console.log("Drawn selection:", selection);
-
-
-    // Identify intersecting neighbourhoods in the browser
-
+    //identify intersecting neighbourhoods in the browser - using function from seelction.js
     const selectedIds = getSelectedFeatureIds(
         selection,
         neighbourhoodsLayer,
         "datazone"
     );
 
-
-    // Debugging: inspect the selected IDs
-
-    console.log("Selected IDs:", selectedIds);
-
-    console.log("Request body:", JSON.stringify({
-        ids: selectedIds
-    }));
-
-
-    // Highlight selected neighbourhoods
-
+    //highlight selected neighbourhoods
     setNeighbourhoodSelection(selectedIds);
 
-
-    // Avoid querying Oracle if nothing is selected
-
+    //empty table if nothing selected
     if (selectedIds.length === 0) {
 
         renderTable("selection-table", {}, []);
@@ -61,8 +38,7 @@ async function queryNeighbourhoods(selection) {
     }
 
 
-    // Query Oracle
-
+    //query oracle db via python using these selections
     document.getElementById("selection-status").textContent =
         "Querying Oracle...";
 
@@ -77,7 +53,7 @@ async function queryNeighbourhoods(selection) {
                 "Content-Type": "application/json"
             },
 
-            body: JSON.stringify({
+            body: JSON.stringify({ //here we are sending multiple ids
                 ids: selectedIds
             })
         }
@@ -85,8 +61,7 @@ async function queryNeighbourhoods(selection) {
     );
 
 
-    // Check for server errors before parsing JSON
-
+    //error checking
     if (!response.ok) {
 
         console.error("Server response:", await response.text());
@@ -96,22 +71,21 @@ async function queryNeighbourhoods(selection) {
     }
 
 
-    // Read Oracle results
-
+    //read results from database
     const data = await response.json();
 
     currentColumns = data.columns;
 
     currentRows = data.rows;
 
+    //enable download button if there are any results (not 0)
     document.getElementById("download-selection").disabled =
         currentRows.length === 0;
 
     console.log("Oracle response:", data);
 
 
-    // Generate the table
-
+    //generate  table from results
     renderTable(
 
         "selection-table",
@@ -122,11 +96,7 @@ async function queryNeighbourhoods(selection) {
 
         function (row) {
 
-            // Restore the original selection colours
-
             focusNeighbourhood(row.datazone);
-            // Highlight the clicked neighbourhood
- 
 
         }
 
@@ -135,46 +105,19 @@ async function queryNeighbourhoods(selection) {
     );
 
 
-    // Update the status
+    //update status for our selection text
 
     document.getElementById("selection-status").textContent =
         data.rows.length + " neighbourhoods selected.";
 
 }
 
-function focusFeature(geojsonLayer, idColumn, selectedId) {
-
-    geojsonLayer.eachLayer(function (layer) {
-
-        const id = layer.feature.properties[idColumn];
-
-        if (id === selectedId) {
-
-            layer.setStyle({
-
-                color: "#d97706",
-                fillColor: "#fbbf24",
-                fillOpacity: 0.6,
-                weight: 4
-
-            });
-
-            layer.bringToFront();
-
-        }
-
-    });
-
-}
 
 async function initialiseComparePage() {
 
     initialiseMap();
 
-
-
-
-
+    //welcome splash
     const welcomeModal = new bootstrap.Modal(
     document.getElementById("compareWelcome")
      );
@@ -183,25 +126,24 @@ async function initialiseComparePage() {
         welcomeModal.show();
     }, 2500);
 
-    // Load spatial layers simultaneously
+    //load spatial layers simultaneously
     await Promise.all([
         loadParks(createAccessParkPopup),
         loadNeighbourhoods(),
         loadBoundary()
     ]);
 
+
     initialiseNeighbourhoodSymbology();
 
-
+    //we 'prime' the selection tools
     initialiseSelection(queryNeighbourhoods);
 
 
-    // Clear results when the selection changes
-
+    //clear results when the selection changes
     appMap.on("selection:changed", function () {
 
         currentColumns = {};
-
         currentRows = [];
 
         document.getElementById("download-selection").disabled = true;
@@ -228,3 +170,5 @@ async function initialiseComparePage() {
     });
 
 }
+
+initialiseComparePage().catch(console.error);

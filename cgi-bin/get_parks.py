@@ -27,7 +27,7 @@ SCORE_COLUMNS = [
 ]
 
 
-    try:
+try:
     with connect() as conn:
         with conn.cursor() as cursor:
             score_ranges = get_score_ranges(
