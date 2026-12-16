@@ -106,13 +106,29 @@ async function loadParks(popupFunction = null) {
 			}
 
 		}).addTo(appMap);
+        registerMapLayer(
+            parksLayer,
+            "Greenspaces",
+            '<span class="layer-symbol park-symbol"></span>'
+        );
 
     } catch (err) {
         console.error("Error loading parks:", err);
     }
 }
 
+//for the map legend
+function registerMapLayer(layer, name, symbol) {
 
+    if (layerControl) {
+
+        layerControl.addOverlay(
+            layer,
+            symbol + " " + name
+        );
+
+    }
+}
 
 async function loadNeighbourhoods(
     popupFunction = null,
@@ -182,6 +198,12 @@ async function loadNeighbourhoods(
         }).addTo(appMap);
 
         neighbourhoodsLayer.bringToBack();
+
+        registerMapLayer(
+            neighbourhoodsLayer,
+            "Neighbourhoods",
+            '<span class="layer-symbol neighbourhood-symbol"></span>'
+        );
 
     } catch (err) {
 

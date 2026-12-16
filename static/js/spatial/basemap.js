@@ -25,6 +25,15 @@ appMap = L.map("map", {
     maxZoom: 19,
     attribution: "&copy; OpenStreetMap contributors"
   }).addTo(appMap);
+
+  layerControl = L.control.layers(
+        {},
+        {},
+        {
+            position: "topright",
+            collapsed: true
+        }
+    ).addTo(appMap);
   
    //loadParks();//here we load the parks
    //loadNeighbourhoods();
