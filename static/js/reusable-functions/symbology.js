@@ -24,7 +24,7 @@ const SIMD_RAMP = [
 
 let thematicRanges = {};
 
-//this generates a range for symbology
+//this generates a value range (min and max) for the symbology
 function getNeighbourhoodRange(metric) {
 
     let min = Infinity;
@@ -50,8 +50,8 @@ function getNeighbourhoodRange(metric) {
     return { min: min, max: max };
 }
 
+//self explanatory! gets the colour of the range (what is should be)
 function getNeighbourhoodColour(value, range, ramp) {
-
     if (
         value == null ||
         value === "" ||
@@ -77,38 +77,30 @@ function getNeighbourhoodColour(value, range, ramp) {
     return ramp[index];
 }
 
-
+//aplies symbology to neighbourhood layer
 function updateNeighbourhoodSymbology() {
 
     const metric = neighbourhoodMetric;
-
     const ramp = metric === "simd_"
         ? SIMD_RAMP
         : GREEN_RAMP;
-
     const range = thematicRanges[metric];
 
     neighbourhoodsLayer.eachLayer(function (layer) {
 
         const properties = layer.feature.properties;
-
         const id = String(properties.datazone);
-
-        // Restore default styling
 
         neighbourhoodsLayer.resetStyle(layer);
 
-        // Apply thematic styling
-
+        //apply thematic styling
         if (metric !== "default") {
 
             layer.setStyle({
-
                 color: "#ffffff",
                 weight: 1,
                 dashArray: null,
                 opacity: 1,
-
                 fillColor: getNeighbourhoodColour(
                     properties[metric],
                     range,
@@ -120,10 +112,8 @@ function updateNeighbourhoodSymbology() {
             });
         }
 
-        // Selected neighbourhoods
-
+        //selected neighbourhoods
         if (selectedNeighbourhoodIds.has(id)) {
-
             layer.setStyle({
                 color: "#d4a017",
                 fillColor: "#ffdf00",
@@ -135,8 +125,7 @@ function updateNeighbourhoodSymbology() {
             layer.bringToFront();
         }
 
-        // Neighbourhood selected from the table
-
+        //neighbourhood selected from the table - overrides the colours
         if (id === focusedNeighbourhoodId) {
 
             layer.setStyle({
@@ -150,33 +139,17 @@ function updateNeighbourhoodSymbology() {
         }
 
     });
-
     updateNeighbourhoodLegend();
 }
 
 function focusNeighbourhood(id) {
-
     focusedNeighbourhoodId = String(id);
-
     updateNeighbourhoodSymbology();
 
 }
 
-function setNeighbourhoodSelection(ids) {
-
-    selectedNeighbourhoodIds = new Set(
-        ids.map(id => String(id))
-    );
-
-    focusedNeighbourhoodId = null;
-
-    updateNeighbourhoodSymbology();
-
-}
-
-
+//generates html legend based on selection
 function updateNeighbourhoodLegend() {
-
     const legend = document.getElementById(
         "neighbourhood-legend"
     );
@@ -209,14 +182,12 @@ function updateNeighbourhoodLegend() {
 
         swatch.style.backgroundColor = colour;
         swatch.style.flex = "1";
-
         colours.appendChild(swatch);
     }
 
     legend.appendChild(colours);
 
     const labels = document.createElement("div");
-
     labels.className = "neighbourhood-range";
 
     labels.innerHTML = `
@@ -234,6 +205,8 @@ function updateNeighbourhoodLegend() {
     legend.appendChild(missing);
 }
 
+
+// also creates event listener for changed symbology
 function initialiseNeighbourhoodSymbology() {
 
     const dropdown = document.getElementById(
@@ -241,18 +214,14 @@ function initialiseNeighbourhoodSymbology() {
     );
 
     for (const option of dropdown.options) {
-
         if (option.value !== "default") {
-
             thematicRanges[option.value] =
                 getNeighbourhoodRange(option.value);
         }
     }
 
     dropdown.addEventListener("change", function () {
-
         neighbourhoodMetric = this.value;
-
         updateNeighbourhoodSymbology();
     });
 

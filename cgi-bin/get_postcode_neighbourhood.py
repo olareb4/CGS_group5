@@ -49,20 +49,21 @@ def query_neighbourhood(cursor, postcode):
 
     return rows[0][0]
 
+    try:
+    with connect() as conn:
+        with conn.cursor() as cursor:
 
-with connect() as conn:
-    with conn.cursor() as cursor:
+            postcode = read_postcode() #'EH89QQ'#
 
-        postcode = read_postcode() #'EH89QQ'#
+            postcode = postcode.replace(" ", "").upper() # we remove spaces and make everything uppercase, to match the postcodes in postcode.io
 
-        postcode = postcode.replace(" ", "").upper() # we remove spaces and make everything uppercase, to match the postcodes in postcode.io
-
-        datazone = query_neighbourhood(cursor, postcode)
-
-
-        send_json({
-            "postcode": postcode,
-            "datazone": datazone
-        })
+            datazone = query_neighbourhood(cursor, postcode)
 
 
+            send_json({
+                "postcode": postcode,
+                "datazone": datazone
+            })
+
+except Exception as e:
+    send_error(str(e))

@@ -113,13 +113,16 @@ def query_selection(cursor, ids):
 
 ids = read_selection()  #['S01008775']  #TEST
 
-with connect() as conn:
-    with conn.cursor() as cursor:
-        rows = query_selection(cursor, ids)
+try:
+    with connect() as conn:
+        with conn.cursor() as cursor:
+            rows = query_selection(cursor, ids)
 
 
-        send_json({
-            "columns": COLUMNS,
-            "rows": rows
-        })
-
+            send_json({
+                "columns": COLUMNS,
+                "rows": rows
+            })
+            
+except Exception as e:
+    send_error(str(e))

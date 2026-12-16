@@ -116,15 +116,18 @@ def query_accessible_parks(cursor, datazone):
 
     return rows
 
+try:
+    with connect() as conn:
+        with conn.cursor() as cursor:
 
-with connect() as conn:
-    with conn.cursor() as cursor:
+            datazone = read_selection() #'S01008581' # Example datazone for testing
 
-        datazone = read_selection() #'S01008581' # Example datazone for testing
+            rows = query_accessible_parks(cursor, datazone)
 
-        rows = query_accessible_parks(cursor, datazone)
+            send_json({
+                "columns": COLUMNS,
+                "rows": rows
+            })
 
-        send_json({
-            "columns": COLUMNS,
-            "rows": rows
-        })
+except Exception as e:
+    send_error(str(e))

@@ -50,16 +50,19 @@ def create_access_features(rows):
 
     return features
 
-with connect() as conn:
+try:
+    with connect() as conn:
 
-    with conn.cursor() as cursor:
+        with conn.cursor() as cursor:
 
-        rows = query_access_points(cursor)
+            rows = query_access_points(cursor)
 
-        features = create_access_features(rows)
+            features = create_access_features(rows)
 
-send_json({
-    "type": "FeatureCollection",
-    "features": features
-})
-
+    send_json({
+        "type": "FeatureCollection",
+        "features": features
+    })
+    
+except Exception as e:
+    send_error(str(e))

@@ -359,3 +359,13 @@ function updateSelectionStatus() {
     updateSelectionButtons();
 
 }
+
+//records slsection of neighbourhoods from the drawing - for symbology
+function setNeighbourhoodSelection(ids) {
+    selectedNeighbourhoodIds = new Set(
+        ids.map(id => String(id))
+    );
+    focusedNeighbourhoodId = null;
+    updateNeighbourhoodSymbology();
+
+}

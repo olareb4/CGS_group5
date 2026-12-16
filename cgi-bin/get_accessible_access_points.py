@@ -112,17 +112,21 @@ def create_access_features(rows):
     return features
 
 
-ids = read_selection() #"S01008685" #['e5aba56']#
+try:
+    ids = read_selection() #"S01008685" #['e5aba56']#
 
-with connect() as conn:
+    with connect() as conn:
 
-    with conn.cursor() as cursor:
+        with conn.cursor() as cursor:
 
-        rows = query_access_points(cursor, ids) 
+            rows = query_access_points(cursor, ids) 
 
-        features = create_access_features(rows)
+            features = create_access_features(rows)
 
-send_json({
-    "type": "FeatureCollection",
-    "features": features
-})
+    send_json({
+        "type": "FeatureCollection",
+        "features": features
+    })
+
+except Exception as e:
+    send_error(str(e))
