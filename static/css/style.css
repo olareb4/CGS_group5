@@ -462,7 +462,7 @@ details.howto[open] summary { margin-bottom: 0.5rem; }
 }
 .download-meta { font-size: 0.9rem; color: var(--muted); margin-top: 0.4rem !important; }
 .btn[aria-disabled="true"] { opacity: 0.55; pointer-events: none; }
-@media (max-width: 575.98px) { .download-item { grid-template-columns: 1fr; } }"
+@media (max-width: 575.98px) { .download-item { grid-template-columns: 1fr; } }
 
 .view-switch {
   display: inline-flex;

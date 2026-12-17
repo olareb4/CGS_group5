@@ -284,7 +284,6 @@ function updateAccessibility() {
     showAccessibilityAverages();
 }
 
-/
 
 //this function gets our weighted mean average scores
 function showAccessibilityAverages() {

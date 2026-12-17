@@ -74,7 +74,7 @@ def query_accessible_parks(cursor, datazone):
 
             FROM {table(MATRIX_TABLE_NAME)}
 
-            WHERE DATAZONE = :datazone --this :datazone is pulled from selection
+            WHERE DATAZONE = :datazone --bind variable to prevent SQL injection :datazone is pulled from selection
             
             GROUP BY UGS_ID
         ) m
