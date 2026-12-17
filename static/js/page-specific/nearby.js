@@ -8,9 +8,9 @@ let walkingTime = 15; //this is our default
 
 let selectedPostcode = null;
 
-//NOTE - 20261215 decided not to have CSV table in community page, but won't be removed in case minds are changed
-//this is for the  CSV table - how many decimal places
-/*const ACCESS_PRECISION = {
+
+//this is for the  html table - how many decimal places
+const ACCESS_PRECISION = {
 
     walking_minutes: 1,
 
@@ -26,7 +26,7 @@ let selectedPostcode = null;
 
     area_rank: 0
 
-};*/
+};
 
 //post request with postcodes to our neighbourhood-postcode matrix, to return releavant datazone/neighbourhood
 async function getPostcodeNeighbourhood(postcode) {
@@ -208,6 +208,7 @@ function updateAccessibility() {
         walkingTime +
         " minutes.";
 
+        //NOTE - 20261215 decided not to have CSV table in community page, but won't be removed in case minds are changed
     //update download button
 
     /*document.getElementById(
