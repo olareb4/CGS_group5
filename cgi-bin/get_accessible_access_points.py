@@ -64,6 +64,8 @@ def query_access_points(cursor, ids):
 
     bind_values = ", ".join(placeholders)
 
+    #we only require the X and Y coordinates, and the UGS_ID to connect to our other greenspaces
+   
     sql = f"""
         SELECT
             UGS_ID,
@@ -74,7 +76,7 @@ def query_access_points(cursor, ids):
 
         WHERE UGS_ID IN ({bind_values})
 
-        AND LOCATION_SOURCE = 'FB_20261123_UpdatedAccesses_wParks'
+        AND LOCATION_SOURCE = 'FB_20261123_UpdatedAccesses_wParks'--we don't want to show the centroids
     """
 
     cursor.execute(sql, parameters)
