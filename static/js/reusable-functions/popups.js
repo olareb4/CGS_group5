@@ -72,7 +72,18 @@ function createScoreBar(label, value, min, max, reverse = false) {
     `;
 }
 
-//these our our popups when a user clicks on a park
+function createCommunityParkPopup(properties, ranges) {
+
+    const metrics = {
+        veg_health_rank: "Vegetation health rank",
+        canopycove: "Canopy coverage (%)",
+        sp_count_rank: "Species count rank",
+        connectivity_rank: "Connectivity rank",
+        area_rank: "Extent rank"
+    };
+
+    return createScorePopup(properties, ranges, metrics);
+}
 
 function createAccessParkPopup(properties, ranges) {
 
@@ -82,6 +93,14 @@ function createAccessParkPopup(properties, ranges) {
         sp_count: "Species count",
         mean_conne: "Connectivity"
     };
+
+    return createScorePopup(properties, ranges, metrics);
+}
+
+//these our our popups when a user clicks on a park
+
+function createScorePopup(properties, ranges,metrics) {
+
 
     const popup = document.createElement("div");
     popup.className = "park-popup";
@@ -116,7 +135,8 @@ function createAccessParkPopup(properties, ranges) {
                 label,
                 properties[key],
                 ranges?.[key]?.min,
-                ranges?.[key]?.max
+                ranges?.[key]?.max,
+                key.endsWith("_rank")
             )
         );
 

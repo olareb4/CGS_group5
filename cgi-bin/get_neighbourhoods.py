@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 
-from db import connect, table, send_json
+from db import connect, table, send_json, send_error
 from get_json import (
     get_score_ranges,
     create_feature,
@@ -18,7 +18,7 @@ try:
             score_ranges = get_score_ranges(
                 cursor,
                 NEIGHBOURHOOD_TABLE_NAME,
-                "DATAZONE",
+                ["DATAZONE",
                 "NEIGHBOURHOOD_NAME",
                 "EDUCATION",
                 "EMPLOYMENT",
@@ -32,7 +32,7 @@ try:
                 "MEAN_5MIN_AREA",
                 "MEAN_5MIN_CONNECTIVITY",
                 "MEAN_5MIN_CANOPY",
-                "GEOJSON"
+                "GEOJSON"]
             )
         
             cursor.execute(f"""

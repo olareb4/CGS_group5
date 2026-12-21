@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 
-from db import connect, table, send_json
+from db import connect, table, send_json, send_error
 
 from get_json import (
     create_feature,

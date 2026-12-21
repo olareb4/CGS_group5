@@ -102,7 +102,7 @@ async function selectNeighbourhood(datazone) {
 
     document.getElementById(
         "neighbourhood-select"
-    ).value = datazone;selected
+    ).value = datazone;
 
     //clear everything before we start the query
     accessibleParks = [];
@@ -432,7 +432,7 @@ async function initialiseAccessibilityPage() {
 
     //load spatial layers simultaneously
     await Promise.all([
-        loadParks(createAccessParkPopup),
+        loadParks(createAccessParkPopup), //we use a different popup compared to community
         loadNeighbourhoods(
         null,
         selectNeighbourhoodFromMap

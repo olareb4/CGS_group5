@@ -219,41 +219,17 @@ function updateAccessibility() {
 
 
 
-function createAccessParkPopup(properties, ranges) {
-    //these are our popup metrics to be displayed
-    const metrics = {
+function createCommunityParkPopup(properties, ranges) {
 
+    const metrics = {
         veg_health_rank: "Vegetation health rank",
         canopycove: "Canopy coverage (%)",
         sp_count_rank: "Species count rank",
         connectivity_rank: "Connectivity rank",
         area_rank: "Greenspace area rank"
-
     };
-    //passed to popup
-    const popup = createScorePopup(
-        properties,
-        ranges,
-        metrics,
-        "Unnamed park"
-    );
 
-     // Display the park area
-
-    const area = document.createElement("p");
-
-    area.className = "park-area";
-
-    area.textContent = properties.area == null
-        ? "Area: No data"
-        : "Area: " + (Number(properties.area) ).toFixed(0) + " m2";
-
-    const heading = popup.querySelector("h3");
-
-    heading.after(area);
-
-    return popup;
-
+    return createScorePopup(properties, ranges, metrics);
 }
 
 
@@ -293,7 +269,7 @@ async function initialiseAccessPage() {
 
     //load them simultaneously
     await Promise.all([
-        loadParks(createAccessParkPopup),
+        loadParks(createCommunityParkPopup),
         loadBoundary()
     ]);
 

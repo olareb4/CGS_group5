@@ -4,7 +4,7 @@ import json
 import os
 import sys
 
-from db import table, connect, send_json
+from db import table, connect, send_json, send_error
 
 MATRIX_TABLE_NAME = "FB_20261210_UGS_NEIGHB_DIST_MATRIX"
 PARK_TABLE_NAME = "FB_20261210_UGS_SCORES"
@@ -17,7 +17,7 @@ COLUMNS = {
     "walking_minutes": "Walking time (min)",
     "area_m2": "Area (m²)",
     "veghealth": "Vegetation health",
-    "canopycove": "Canopy coverage",
+    "canopycove": "Canopy coverage %",
     "sp_count": "Species count",
     "mean_conne": "Mean connectivity"
 }
