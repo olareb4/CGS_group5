@@ -147,7 +147,7 @@ function wireToggle(t) {
         "</div>" +
         '<div class="footer-bottom">' +
           '<p class="mb-1">&copy; 2026 Capital Greenspace, Group 5</p>' +
-          '<p class="footer-credits mb-0">Base map: &copy; OpenStreetMap contributors. Postcodes: postcodes.io.</p>' +
+          '<p class="footer-credits mb-0">Base map: &copy; OpenStreetMap contributors. ESRI World Imagery. Postcodes: postcodes.io.</p>' +
         "</div>" +
       "</div>" +
     "</footer>";

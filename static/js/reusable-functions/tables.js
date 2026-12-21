@@ -80,7 +80,6 @@ function renderTable(
             tr.addEventListener("click", function () {
 
                 //remove previous row highlighting
-
                 tbody.querySelectorAll("tr").forEach(function (r) {
 
                     r.classList.remove("active-row");
@@ -88,7 +87,6 @@ function renderTable(
                 });
 
                 //highlight clicked row
-
                 tr.classList.add("active-row");
 
                 clickFunction(row);
@@ -111,7 +109,6 @@ function downloadCSV(columns, rows, filename = "results.csv") {
 
 
     //add column headings
-
     csvRows.push(
 
         keys.map(key => escapeCSV(columns[key])).join(",")
@@ -120,7 +117,6 @@ function downloadCSV(columns, rows, filename = "results.csv") {
 
 
     //add  data rows
-
     for (const row of rows) {
 
         const values = keys.map(function (key) {
@@ -146,7 +142,6 @@ function downloadCSV(columns, rows, filename = "results.csv") {
 
 
     //create temporary download link
-
     const link = document.createElement("a");
 
     link.href = url;

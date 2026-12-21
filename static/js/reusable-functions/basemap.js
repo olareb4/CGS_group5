@@ -25,10 +25,38 @@ appMap = L.map("map", {
   L.control.zoom({ position: "topright" }).addTo(appMap);
 
   // Pplaceholder for the features
-  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
-    maxZoom: 19,
-    attribution: "&copy; OpenStreetMap contributors"
-  }).addTo(appMap);
+  // openStreetMap basemap
+const osm = L.tileLayer(
+    "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    {
+        maxZoom: 19,
+        attribution: "&copy; OpenStreetMap contributors"
+    }
+);
+
+//satellite imagery basemap
+const satellite = L.tileLayer(
+    "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+    {
+        maxZoom: 19,
+        attribution: "Tiles &copy; Esri and imagery contributors"
+    }
+);
+
+    //default basemap
+    osm.addTo(appMap);
+
+    //available basemaps
+    const baseMaps = {
+        "OpenStreetMap": osm,
+        "Satellite imagery": satellite
+    };
+
+    //layer control
+    layerControl = L.control.layers(baseMaps, {}, {
+        position: "topright",
+        collapsed: true
+    }).addTo(appMap);
 
   layerControl = L.control.layers( //empty layer controller initialised
         {},
